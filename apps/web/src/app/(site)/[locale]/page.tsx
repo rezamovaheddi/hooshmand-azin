@@ -60,12 +60,13 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
       {/* gentle readability scrim over the content zone — texture stays visible */}
       <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/45 via-black/20 to-transparent" aria-hidden="true" />
 
-      {/* FULL-SCREEN HERO — only the image before any scroll */}
+      {/* FULL-SCREEN HERO — glass over the continuum */}
       <section
-        className="relative flex min-h-svh flex-col"
+        className="relative flex min-h-svh flex-col border-b border-white/10 bg-white/[0.04]"
         aria-labelledby="hero-title"
       >
-        <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-24 text-center">
+        <div className="pointer-events-none absolute inset-0 bg-white/[0.06]" aria-hidden="true" />
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-24 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/80">
             {ui.brandPlaceholder[l]}
           </p>
@@ -90,7 +91,7 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
         <Link
           href="#cats"
           aria-label={tr(l, "اسکرول به پایین", "Scroll down", "Прокрутить вниз")}
-          className="absolute bottom-8 start-1/2 -translate-x-1/2 text-white/70 transition hover:text-white rtl:translate-x-1/2"
+          className="absolute bottom-8 start-1/2 z-10 -translate-x-1/2 text-white/70 transition hover:text-white rtl:translate-x-1/2"
         >
           <svg viewBox="0 0 24 24" className="h-7 w-7 animate-bounce" fill="none" aria-hidden="true">
             <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -98,22 +99,13 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
         </Link>
       </section>
 
-      {/* PRODUCTS SHOWCASE — full-screen section with Shazam-style horizontal swipe */}
+      {/* PRODUCTS SHOWCASE — Shazam-style horizontal swipe, glass over the continuum */}
       <section
         id="products-showcase"
-        className="relative flex min-h-svh scroll-mt-20 flex-col justify-center overflow-hidden border-y border-white/15 bg-white/[0.06] py-16 backdrop-blur-xl sm:py-20"
+        className="relative flex min-h-svh scroll-mt-20 flex-col justify-center overflow-hidden border-y border-white/10 bg-white/[0.04] py-16 sm:py-20"
         aria-labelledby="products-showcase-title"
       >
-        <img
-          src="/images/dairy-bunk.webp"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/35"
-          aria-hidden="true"
-        />
+        <div className="pointer-events-none absolute inset-0 bg-white/[0.06]" aria-hidden="true" />
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 md:px-10">
           <h2 id="products-showcase-title" className="text-center text-2xl font-bold text-white sm:text-3xl">
             {tr(l, "محصولات", "Products", "Продукция")}
@@ -130,19 +122,25 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
               categoryName: p.category?.translations[0]?.name ?? null,
               photo: categoryImage(p.category?.slug ?? "other"),
               alt: p.translations[0]?.name ?? p.slug,
+              registrationNumber: p.registrationNumber,
             }))}
           />
         </div>
       </section>
 
-      {/* CATEGORIES — full-width expanding photo squares on the photo tail */}
-      <section id="cats" className="relative scroll-mt-20 py-20 sm:py-24" aria-labelledby="cats-title">
-        <Reveal className="mx-auto max-w-6xl px-4">
+      {/* CATEGORIES — glass panel over the continuum */}
+      <section
+        id="cats"
+        className="relative scroll-mt-20 border-y border-white/10 bg-white/[0.04] py-20 sm:py-24"
+        aria-labelledby="cats-title"
+      >
+        <div className="pointer-events-none absolute inset-0 bg-white/[0.06]" aria-hidden="true" />
+        <Reveal className="relative z-10 mx-auto max-w-6xl px-4">
           <h2 id="cats-title" className="text-center text-2xl font-bold text-white sm:text-3xl">
             {ui.home.categoriesTitle[l]}
           </h2>
         </Reveal>
-        <Reveal className="mt-10">
+        <Reveal className="relative z-10 mt-10">
           <CategoryShowcase
             locale={l}
             items={categories.map((c) => ({
@@ -156,9 +154,10 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
         </Reveal>
       </section>
 
-      {/* INTRO — three real lines about the company (owner-provided fact) */}
-      <section className="relative py-12 sm:py-16" aria-labelledby="intro-title">
-        <Reveal className="mx-auto max-w-2xl px-4 text-center">
+      {/* INTRO — glass panel over the continuum */}
+      <section className="relative scroll-mt-20 border-y border-white/10 bg-white/[0.04] py-12 sm:py-16" aria-labelledby="intro-title">
+        <div className="pointer-events-none absolute inset-0 bg-white/[0.06]" aria-hidden="true" />
+        <Reveal className="relative z-10 mx-auto max-w-2xl px-4 text-center">
           <h2 id="intro-title" className="text-2xl font-bold text-white">{ui.home.introTitle[l]}</h2>
           {content.introLines.map((line) => (
             <p key={line.slice(0, 24)} className="mt-4 leading-8 text-white/85">{line}</p>
@@ -170,9 +169,10 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
         </Reveal>
       </section>
 
-      {/* CONTACT CTA — formal, no box, on the photo tail */}
-      <section className="relative py-20 sm:py-28" aria-labelledby="cta-home">
-        <Reveal className="mx-auto max-w-2xl px-4 text-center">
+      {/* CONTACT CTA — glass panel over the continuum */}
+      <section className="relative scroll-mt-20 border-y border-white/10 bg-white/[0.04] py-20 sm:py-28" aria-labelledby="cta-home">
+        <div className="pointer-events-none absolute inset-0 bg-white/[0.06]" aria-hidden="true" />
+        <Reveal className="relative z-10 mx-auto max-w-2xl px-4 text-center">
           <h2 id="cta-home" className="text-2xl font-bold text-white sm:text-3xl">
             {ui.cta.bandTitle[l]}
           </h2>

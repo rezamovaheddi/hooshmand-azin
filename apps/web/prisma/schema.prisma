@@ -48,6 +48,7 @@ model Product {
   originCountry String?  // only published when owner-verified (9.1)
   grade         String?
   packaging     String? // bulk | bags | bigbag
+  registrationNumber String? // "شماره درج" shown on product cards
   storage       String?
   moq           String?
   shippingTerms String?
