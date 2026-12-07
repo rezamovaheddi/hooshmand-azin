@@ -1,0 +1,103 @@
+﻿url,language,page_type,equivalent_url,title_fa,title_en,index,status,notes
+/fa/,fa,page,/en/,"خانه","Home",Index,Planned,DEMO until owner inputs
+/en/,en,page,/fa/,"خانه","Home",Index,Planned,DEMO until owner inputs
+/fa/products/,fa,page,/en/products/,"محصولات","Products",Index,Planned,DEMO until owner inputs
+/en/products/,en,page,/fa/products/,"محصولات","Products",Index,Planned,DEMO until owner inputs
+/fa/about/,fa,page,/en/about/,"درباره ما","About Us",Index,Planned,DEMO until owner inputs
+/en/about/,en,page,/fa/about/,"درباره ما","About Us",Index,Planned,DEMO until owner inputs
+/fa/quality/,fa,page,/en/quality/,"کنترل کیفیت","Quality Control",Index,Planned,DEMO until owner inputs
+/en/quality/,en,page,/fa/quality/,"کنترل کیفیت","Quality Control",Index,Planned,DEMO until owner inputs
+/fa/logistics/,fa,page,/en/logistics/,"لجستیک و حمل","Logistics & Shipping",Index,Planned,DEMO until owner inputs
+/en/logistics/,en,page,/fa/logistics/,"لجستیک و حمل","Logistics & Shipping",Index,Planned,DEMO until owner inputs
+/fa/markets/,fa,page,/en/markets/,"بازارها و زنجیره تأمین","Markets & Supply Chain",Index,Planned,DEMO until owner inputs
+/en/markets/,en,page,/fa/markets/,"بازارها و زنجیره تأمین","Markets & Supply Chain",Index,Planned,DEMO until owner inputs
+/fa/insights/,fa,page,/en/insights/,"دانش و تحلیل","Insights",Index,Planned,DEMO until owner inputs
+/en/insights/,en,page,/fa/insights/,"دانش و تحلیل","Insights",Index,Planned,DEMO until owner inputs
+/fa/rfq/,fa,page,/en/rfq/,"درخواست استعلام","Request for Quotation",Index,Planned,DEMO until owner inputs
+/en/rfq/,en,page,/fa/rfq/,"درخواست استعلام","Request for Quotation",Index,Planned,DEMO until owner inputs
+/fa/suppliers/,fa,page,/en/suppliers/,"همکاری تأمین‌کنندگان","Supplier Partnership",Index,Planned,DEMO until owner inputs
+/en/suppliers/,en,page,/fa/suppliers/,"همکاری تأمین‌کنندگان","Supplier Partnership",Index,Planned,DEMO until owner inputs
+/fa/track/,fa,page,/en/track/,"پیگیری درخواست","Track Request",Index,Planned,DEMO until owner inputs
+/en/track/,en,page,/fa/track/,"پیگیری درخواست","Track Request",Index,Planned,DEMO until owner inputs
+/fa/faq/,fa,page,/en/faq/,"پرسش‌های متداول","FAQ",Index,Planned,DEMO until owner inputs
+/en/faq/,en,page,/fa/faq/,"پرسش‌های متداول","FAQ",Index,Planned,DEMO until owner inputs
+/fa/contact/,fa,page,/en/contact/,"تماس با ما","Contact Us",Index,Planned,DEMO until owner inputs
+/en/contact/,en,page,/fa/contact/,"تماس با ما","Contact Us",Index,Planned,DEMO until owner inputs
+/fa/search/,fa,page,/en/search/,"جست‌وجو","Search",Noindex,Planned,DEMO until owner inputs
+/en/search/,en,page,/fa/search/,"جست‌وجو","Search",Noindex,Planned,DEMO until owner inputs
+/fa/privacy/,fa,page,/en/privacy/,"سیاست حریم خصوصی","Privacy Policy",Index,Planned,DEMO until owner inputs
+/en/privacy/,en,page,/fa/privacy/,"سیاست حریم خصوصی","Privacy Policy",Index,Planned,DEMO until owner inputs
+/fa/terms/,fa,page,/en/terms/,"شرایط استفاده","Terms of Use",Index,Planned,DEMO until owner inputs
+/en/terms/,en,page,/fa/terms/,"شرایط استفاده","Terms of Use",Index,Planned,DEMO until owner inputs
+/fa/sitemap-html/,fa,page,/en/sitemap-html/,"نقشه سایت","Sitemap",Index,Planned,DEMO until owner inputs
+/en/sitemap-html/,en,page,/fa/sitemap-html/,"نقشه سایت","Sitemap",Index,Planned,DEMO until owner inputs
+/fa/products/cereals-pulse/,fa,category,/en/products/cereals-pulse/,"غلات و حبوبات","Cereals & Pulses",Index,Planned,DEMO until owner inputs
+/en/products/cereals-pulse/,en,category,/fa/products/cereals-pulse/,"غلات و حبوبات","Cereals & Pulses",Index,Planned,DEMO until owner inputs
+/fa/products/oilseeds/,fa,category,/en/products/oilseeds/,"دانه‌های روغنی","Oilseeds",Index,Planned,DEMO until owner inputs
+/en/products/oilseeds/,en,category,/fa/products/oilseeds/,"دانه‌های روغنی","Oilseeds",Index,Planned,DEMO until owner inputs
+/fa/products/plant-protein-meals/,fa,category,/en/products/plant-protein-meals/,"کنجاله‌ها و پروتئین‌های گیاهی","Oilseed Meals & Plant Proteins",Index,Planned,DEMO until owner inputs
+/en/products/plant-protein-meals/,en,category,/fa/products/plant-protein-meals/,"کنجاله‌ها و پروتئین‌های گیاهی","Oilseed Meals & Plant Proteins",Index,Planned,DEMO until owner inputs
+/fa/products/corn-byproducts/,fa,category,/en/products/corn-byproducts/,"محصولات جانبی فرآوری ذرت","Corn Processing By-products",Index,Planned,DEMO until owner inputs
+/en/products/corn-byproducts/,en,category,/fa/products/corn-byproducts/,"محصولات جانبی فرآوری ذرت","Corn Processing By-products",Index,Planned,DEMO until owner inputs
+/fa/products/other-ingredients/,fa,category,/en/products/other-ingredients/,"سایر نهاده‌ها","Other Feed Ingredients",Index,Planned,DEMO until owner inputs
+/en/products/other-ingredients/,en,category,/fa/products/other-ingredients/,"سایر نهاده‌ها","Other Feed Ingredients",Index,Planned,DEMO until owner inputs
+/fa/products/additives/,fa,category,/en/products/additives/,"افزودنی‌ها و مکمل‌ها","Additives & Supplements",Index,Planned,DEMO until owner inputs
+/en/products/additives/,en,category,/fa/products/additives/,"افزودنی‌ها و مکمل‌ها","Additives & Supplements",Index,Planned,DEMO until owner inputs
+/fa/products/cereals-pulse/feed-corn/,fa,product,/en/products/cereals-pulse/feed-corn/,"ذرت دامی","Feed Corn",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/cereals-pulse/feed-corn/,en,product,/fa/products/cereals-pulse/feed-corn/,"ذرت دامی","Feed Corn",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/cereals-pulse/feed-barley/,fa,product,/en/products/cereals-pulse/feed-barley/,"جو دامی","Feed Barley",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/cereals-pulse/feed-barley/,en,product,/fa/products/cereals-pulse/feed-barley/,"جو دامی","Feed Barley",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/cereals-pulse/feed-wheat/,fa,product,/en/products/cereals-pulse/feed-wheat/,"گندم دامی","Feed Wheat",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/cereals-pulse/feed-wheat/,en,product,/fa/products/cereals-pulse/feed-wheat/,"گندم دامی","Feed Wheat",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/cereals-pulse/sorghum/,fa,product,/en/products/cereals-pulse/sorghum/,"سورگوم","Sorghum",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/cereals-pulse/sorghum/,en,product,/fa/products/cereals-pulse/sorghum/,"سورگوم","Sorghum",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/cereals-pulse/oats/,fa,product,/en/products/cereals-pulse/oats/,"یولاف","Oats",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/cereals-pulse/oats/,en,product,/fa/products/cereals-pulse/oats/,"یولاف","Oats",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/oilseeds/soybeans/,fa,product,/en/products/oilseeds/soybeans/,"سویا","Soybeans",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/oilseeds/soybeans/,en,product,/fa/products/oilseeds/soybeans/,"سویا","Soybeans",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/oilseeds/rapeseed/,fa,product,/en/products/oilseeds/rapeseed/,"کلزا","Rapeseed",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/oilseeds/rapeseed/,en,product,/fa/products/oilseeds/rapeseed/,"کلزا","Rapeseed",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/oilseeds/canola/,fa,product,/en/products/oilseeds/canola/,"کانولا","Canola",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/oilseeds/canola/,en,product,/fa/products/oilseeds/canola/,"کانولا","Canola",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/oilseeds/sunflower-seeds/,fa,product,/en/products/oilseeds/sunflower-seeds/,"آفتابگردان (دانه)","Sunflower Seeds",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/oilseeds/sunflower-seeds/,en,product,/fa/products/oilseeds/sunflower-seeds/,"آفتابگردان (دانه)","Sunflower Seeds",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/plant-protein-meals/soybean-meal/,fa,product,/en/products/plant-protein-meals/soybean-meal/,"کنجاله سویا","Soybean Meal",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/plant-protein-meals/soybean-meal/,en,product,/fa/products/plant-protein-meals/soybean-meal/,"کنجاله سویا","Soybean Meal",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/plant-protein-meals/soybean-hulls/,fa,product,/en/products/plant-protein-meals/soybean-hulls/,"پوسته سویا","Soybean Hulls",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/plant-protein-meals/soybean-hulls/,en,product,/fa/products/plant-protein-meals/soybean-hulls/,"پوسته سویا","Soybean Hulls",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/plant-protein-meals/canola-meal/,fa,product,/en/products/plant-protein-meals/canola-meal/,"کنجاله کلزا","Canola Meal",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/plant-protein-meals/canola-meal/,en,product,/fa/products/plant-protein-meals/canola-meal/,"کنجاله کلزا","Canola Meal",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/plant-protein-meals/sunflower-meal/,fa,product,/en/products/plant-protein-meals/sunflower-meal/,"کنجاله آفتابگردان","Sunflower Meal",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/plant-protein-meals/sunflower-meal/,en,product,/fa/products/plant-protein-meals/sunflower-meal/,"کنجاله آفتابگردان","Sunflower Meal",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/plant-protein-meals/cottonseed-meal/,fa,product,/en/products/plant-protein-meals/cottonseed-meal/,"کنجاله پنبه‌دانه","Cottonseed Meal",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/plant-protein-meals/cottonseed-meal/,en,product,/fa/products/plant-protein-meals/cottonseed-meal/,"کنجاله پنبه‌دانه","Cottonseed Meal",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/corn-byproducts/corn-ddgs/,fa,product,/en/products/corn-byproducts/corn-ddgs/,"دی‌دی‌جی‌اس ذرت","Corn DDGS",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/corn-byproducts/corn-ddgs/,en,product,/fa/products/corn-byproducts/corn-ddgs/,"دی‌دی‌جی‌اس ذرت","Corn DDGS",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/corn-byproducts/corn-gluten-meal/,fa,product,/en/products/corn-byproducts/corn-gluten-meal/,"گلوتن میل ذرت","Corn Gluten Meal",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/corn-byproducts/corn-gluten-meal/,en,product,/fa/products/corn-byproducts/corn-gluten-meal/,"گلوتن میل ذرت","Corn Gluten Meal",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/corn-byproducts/corn-gluten-feed/,fa,product,/en/products/corn-byproducts/corn-gluten-feed/,"گلوتن فید ذرت","Corn Gluten Feed",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/corn-byproducts/corn-gluten-feed/,en,product,/fa/products/corn-byproducts/corn-gluten-feed/,"گلوتن فید ذرت","Corn Gluten Feed",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/corn-byproducts/corn-germ-meal/,fa,product,/en/products/corn-byproducts/corn-germ-meal/,"جرم میل ذرت","Corn Germ Meal",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/corn-byproducts/corn-germ-meal/,en,product,/fa/products/corn-byproducts/corn-germ-meal/,"جرم میل ذرت","Corn Germ Meal",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/corn-byproducts/corn-oil/,fa,product,/en/products/corn-byproducts/corn-oil/,"روغن ذرت","Corn Oil",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/corn-byproducts/corn-oil/,en,product,/fa/products/corn-byproducts/corn-oil/,"روغن ذرت","Corn Oil",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/other-ingredients/wheat-bran/,fa,product,/en/products/other-ingredients/wheat-bran/,"سبوس گندم","Wheat Bran",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/other-ingredients/wheat-bran/,en,product,/fa/products/other-ingredients/wheat-bran/,"سبوس گندم","Wheat Bran",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/other-ingredients/sugar-beet-pulp/,fa,product,/en/products/other-ingredients/sugar-beet-pulp/,"تفاله چغندرقند","Sugar Beet Pulp",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/other-ingredients/sugar-beet-pulp/,en,product,/fa/products/other-ingredients/sugar-beet-pulp/,"تفاله چغندرقند","Sugar Beet Pulp",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/other-ingredients/molasses/,fa,product,/en/products/other-ingredients/molasses/,"ملاس","Molasses",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/other-ingredients/molasses/,en,product,/fa/products/other-ingredients/molasses/,"ملاس","Molasses",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/other-ingredients/alfalfa-hay/,fa,product,/en/products/other-ingredients/alfalfa-hay/,"یونجه","Alfalfa (Hay)",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/other-ingredients/alfalfa-hay/,en,product,/fa/products/other-ingredients/alfalfa-hay/,"یونجه","Alfalfa (Hay)",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/additives/vitamins/,fa,product,/en/products/additives/vitamins/,"ویتامین‌ها","Vitamins",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/additives/vitamins/,en,product,/fa/products/additives/vitamins/,"ویتامین‌ها","Vitamins",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/additives/minerals/,fa,product,/en/products/additives/minerals/,"مواد معدنی","Minerals",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/additives/minerals/,en,product,/fa/products/additives/minerals/,"مواد معدنی","Minerals",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/additives/amino-acids/,fa,product,/en/products/additives/amino-acids/,"اسیدهای آمینه","Amino Acids",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/additives/amino-acids/,en,product,/fa/products/additives/amino-acids/,"اسیدهای آمینه","Amino Acids",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/additives/enzymes/,fa,product,/en/products/additives/enzymes/,"آنزیم‌ها","Enzymes",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/additives/enzymes/,en,product,/fa/products/additives/enzymes/,"آنزیم‌ها","Enzymes",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/additives/probiotics/,fa,product,/en/products/additives/probiotics/,"پروبیوتیک‌ها","Probiotics",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/additives/probiotics/,en,product,/fa/products/additives/probiotics/,"پروبیوتیک‌ها","Probiotics",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/fa/products/additives/antioxidants/,fa,product,/en/products/additives/antioxidants/,"آنتی‌اکسیدان‌ها","Antioxidants",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)
+/en/products/additives/antioxidants/,en,product,/fa/products/additives/antioxidants/,"آنتی‌اکسیدان‌ها","Antioxidants",Draft (noindex until published),Planned,DEMO - blocked from production until owner approves (8.3)

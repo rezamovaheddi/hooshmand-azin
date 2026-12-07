@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 84">
+  <!-- Concept 5 — horizontal directional lockups (brief §4, wordmark MANDATORY in lock)
+       REV2 (review fix): mark = ONE compound evenodd path (dome+stem union outline MINUS the wedge V-notch —
+       a true hole on every background, no painted backing color) + the grain as its own element.
+       Rows top->bottom: fa (mark right) / en (mark left) / ru (mark left) — the mark and the wordmark are never mirrored.
+       Mark height 16u (y 4..20) -> wordmark visual height ~= 10.5u = 66% (font-size 14.43u, cap ~= 0.727em);
+       baseline aligned to the grain bottom; gap 4u; safe space 8u (half mark height); minimum lockup render: 24px height.
+       fa: «هوشمند آذین» Vazirmatn 700, tracking 0. en/ru: "Hooshmand Azin" / «Хушманд Азин» Inter 600,
+       letter-spacing +2% = 0.29u @ 14.43u. Fonts declared with generic sans-serif fallback (standalone:
+       no external refs, no embedded rasters); widths budgeted from GDI+ bold @18px measure x1.12 scaled to 14.43/18.
+       Mono green; two-color allowed: gold grain over the green sprout+stem. -->
+  <g fill="#1C4A31">
+    <path fill-rule="evenodd" d="M7 9 A5 5 0 0 1 17 9 L13 9 L13 14 L11 14 L11 9 Z M12 9 L14 5 L10 5 Z" transform="translate(151,8)"/>
+    <path d="M12 12 L16 16 L12 20 L8 16 Z" transform="translate(151,8)"/>
+    <text x="154" y="28" direction="rtl" unicode-bidi="embed" text-anchor="start" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="14.43" letter-spacing="0">هوشمند آذین</text>
+    <path fill-rule="evenodd" d="M7 9 A5 5 0 0 1 17 9 L13 9 L13 14 L11 14 L11 9 Z M12 9 L14 5 L10 5 Z" transform="translate(8,32)"/>
+    <path d="M12 12 L16 16 L12 20 L8 16 Z" transform="translate(8,32)"/>
+    <text x="29" y="52" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="14.43" letter-spacing="0.29">Hooshmand Azin</text>
+    <path fill-rule="evenodd" d="M7 9 A5 5 0 0 1 17 9 L13 9 L13 14 L11 14 L11 9 Z M12 9 L14 5 L10 5 Z" transform="translate(8,56)"/>
+    <path d="M12 12 L16 16 L12 20 L8 16 Z" transform="translate(8,56)"/>
+    <text x="29" y="76" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="14.43" letter-spacing="0.29">Хушманд Азин</text>
+  </g>
+</svg>

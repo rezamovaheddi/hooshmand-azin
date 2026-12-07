@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="هوشمند آذین — از دانه تا جوانه">
+  <!-- Concept 5 — «از دانه تا جوانه» (minimal) — chain narrative "نهاده تا دام"
+       REV2 (review fix): the leaf-separator wedge is now a TRUE evenodd hole, not a painted backing color —
+       per the shared mono rule (negative space = real fill-rule="evenodd" hole, never constant paint) and the
+       brief's own "منفی / با رنگ زمینه" wording. Structure: one compound path = union outline of dome + stem
+       MINUS the wedge. Union outline: dome upper half-disk r=5u center (12,9) (arc fA=0/fS=1, apex (12,4),
+       diametric endpoints verified W3C) + stem x 11..13 down to y 14 (the stem band y 8..9 lies inside the
+       dome, so the visible union boundary runs 17,9 -> 13,9 -> 13,14 -> 11,14 -> 11,9). Wedge = (12,9)(14,5)(10,5):
+       corners 4.47u from the dome center (< 5u, inside the dome) so the notch leaves the leaves joined at the
+       top band y 4..5; the tip reaches 1u into the stem (y 9 vs stem top y 8) — the V-notch now cuts through
+       dome AND stem on every background.
+       Grain = diamond r=4u center (12,16), vertices (8,16)(16,16)(12,12)(12,20), painted on top as its own
+       element (covers the stem in y 12..14; kept separate so the two-color grain stays gold over green).
+       Bounds x 7..17 / y 4..20 (mark height 16u), margins 7/7/4/4u (>= 4u). Count: 3 primitive shapes
+       (dome, stem, grain) + 1 notch hole = 2 symbols; the grain is the sprout's origin, nothing floats.
+       Stem @16px = 1.33px >= 1px (computed; visual raster test pending).
+       Mono: full green / full ink / full white — the notch is a real hole on every background (dark variant
+       and favicon need no repaint). Two-color: sprout+stem green + gold grain (gold inside the mark only). -->
+  <path fill="#1C4A31" fill-rule="evenodd" d="M7 9 A5 5 0 0 1 17 9 L13 9 L13 14 L11 14 L11 9 Z M12 9 L14 5 L10 5 Z"/>
+  <path d="M12 12 L16 16 L12 20 L8 16 Z" fill="#1C4A31"/>
+</svg>

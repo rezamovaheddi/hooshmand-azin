@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="هوشمند آذین — دانهٔ لوزی">
+  <!-- Concept 1 — «دانهٔ لوزی» (ultra-minimal)
+       Diamond: rotated square, vertices (12,2)(22,12)(12,22)(2,12), diagonal 20u, margin 2u
+       Negative vesica seed: 12u high (y6->18) x 4u wide (x10->14 @y12) = 1:3, two arcs r=10u, centers (20,12)/(4,12), flags fA=0/fS=0
+       Tip-to-edge perpendicular distance 2.83u; groove @16px = 2.67px >= 1px (computed; visual 16/32/48 test not run)
+       One compound path, fill-rule evenodd — the seed is a true hole, independent of background
+       Mono: #1C4A31 (light) / #232A26 (print) / #FFFFFF on #143824 — two-color: diamond #1C4A31 + filled seed #C49227 (gold inside the mark only) -->
+  <path fill="#1C4A31" fill-rule="evenodd" d="M12 2 L22 12 L12 22 L2 12 Z M12 6 A10 10 0 0 0 12 18 A10 10 0 0 0 12 6 Z"/>
+</svg>

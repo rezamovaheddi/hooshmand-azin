@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="هوشمند آذین — کاروان دانه">
+  <!-- Concept 4 — «کاروان دانه» (minimal)
+       Two diamond grains, radius 5u: A center (9,15), vertices (4,15)(14,15)(9,10)(9,20);
+       B center (13,11), vertices (8,11)(18,11)(13,6)(13,16). Center distance 5.66u < sum of inscribed
+       radii 7.07u (5*sqrt2); point (11,13) lies inside both; B's bottom tip (13,16) touches A's edge
+       x+y=29 — a connected 45deg diagonal silhouette (grains drawn over the rail).
+       Rail = single base line rect x 4..20, y 19..21 (2u thick, max one base line per §2); A's bottom
+       vertex (9,20) sits inside the rail — volumetric joint at y19 where the grain is 2u wide (x 8..10).
+       Bounds x 4..20 / y 6..21, margins 4/4/6/3u (>= 3u). Count: 2 diamonds + 1 line = 3 shapes, 2 symbols.
+       Rail @16px = 1.33px >= 1px (computed; visual raster test pending).
+       Mono: full green / full ink / full white on deep green. Two-color: gold grains + green rail
+       (golden goods on the green corridor — grains over the rail). Favicon: white grains + rail on green square. -->
+  <rect x="4" y="19" width="16" height="2" fill="#1C4A31"/>
+  <path d="M4 15 L9 10 L14 15 L9 20 Z" fill="#1C4A31"/>
+  <path d="M8 11 L13 6 L18 11 L13 16 Z" fill="#1C4A31"/>
+</svg>

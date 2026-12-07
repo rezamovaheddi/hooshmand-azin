@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Env files — never commit secrets
+.env
+.env*.local
+
+# Database
+*.db
+*.db-journal
+
+# Vercel
+.vercel
+
+# Logs & temp
+npm-debug.log*
+*.log
+test-cookies.txt
+
+# OS
+.DS_Store
+Thumbs.db

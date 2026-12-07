@@ -1,0 +1,144 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { ui, tr, type Locale } from "@/lib/i18n";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
+
+// Smooth overlay header (owner feedback 2026-11-22, round 2):
+// - no CTA button in the header (contact lives in the 5 nav items)
+// - language switcher as plain "FA|EN" text — no box
+// - the 5 nav items are exactly centered on the page
+// - transparent over photo heroes, soft blurred surface on light pages / scroll
+
+export default function SiteHeader({ locale }: { locale: Locale }) {
+  const l = locale;
+  const pathname = usePathname() ?? `/${l}/`;
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  const overHero =
+    !scrolled &&
+    (normalized === `/${l}/` || /^\/(fa|en|ru)\/products\/[^/]+\/[^/]+\/$/.test(normalized));
+
+  const nav = [
+    { href: `/${l}/`, label: ui.nav.home[l] },
+    { href: `/${l}/products/`, label: ui.nav.products[l] },
+    { href: `/${l}/insights/`, label: ui.nav.insights[l] },
+    { href: `/${l}/about/`, label: ui.nav.about[l] },
+    { href: `/${l}/contact/`, label: ui.nav.contact[l] },
+  ];
+
+  const shell = overHero
+    ? "bg-transparent border-b border-transparent"
+    : "bg-surface/80 border-b border-line backdrop-blur-md";
+  const logoText = overHero ? "text-white" : "text-heading";
+  const navLink = overHero
+    ? "text-white/90 hover:text-white"
+    : "text-body hover:text-heading";
+  const underline = overHero ? "bg-white" : "bg-cta";
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${shell} ${scrolled ? "shadow-1" : ""}`}
+    >
+      <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
+        <Link href={`/${l}/`} className="flex items-center gap-2" aria-label={ui.brandPlaceholder[l]}>
+          <span
+            className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${overHero ? "bg-white/15 ring-1 ring-white/30" : "bg-cta"}`}
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
+              <path
+                d="M12 3v18M12 12c0-4 3-7 7-7 0 4-3 7-7 7Zm0 0c0-4-3-7-7-7 0 4 3 7 7 7Z"
+                stroke={overHero ? "#ffffff" : "#E3C978"}
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+          <span className={`text-lg font-extrabold transition-colors ${logoText}`}>
+            {ui.brandPlaceholder[l]}
+          </span>
+        </Link>
+
+        {/* 5 nav items — exactly centered on the page */}
+        <nav
+          aria-label={tr(l, "ناوبری اصلی", "Main navigation", "Основная навигация")}
+          className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1 md:flex"
+        >
+          {nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`group relative rounded-full px-3 py-2 text-sm font-semibold transition-colors duration-300 ${navLink}`}
+            >
+              {item.label}
+              <span
+                className={`absolute bottom-1 start-3 end-3 h-px origin-center scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${underline}`}
+                aria-hidden="true"
+              />
+            </Link>
+          ))}
+        </nav>
+
+        <div className="z-10 flex items-center gap-3 ms-auto">
+          <ThemeSwitcher locale={l} onHero={overHero} />
+          {/* language switcher — plain FA|EN|RU text, no box */}
+          <div className={`flex items-center gap-1 text-sm font-bold ${overHero ? "text-white" : "text-heading"}`}>
+            <Link
+              href="/fa/"
+              className={`transition ${l === "fa" ? "" : "opacity-55 hover:opacity-100"}`}
+              lang="fa"
+            >
+              FA
+            </Link>
+            <span className="opacity-50" aria-hidden="true">|</span>
+            <Link
+              href="/en/"
+              className={`transition ${l === "en" ? "" : "opacity-55 hover:opacity-100"}`}
+              lang="en"
+            >
+              EN
+            </Link>
+            <span className="opacity-50" aria-hidden="true">|</span>
+            <Link
+              href="/ru/"
+              className={`transition ${l === "ru" ? "" : "opacity-55 hover:opacity-100"}`}
+              lang="ru"
+            >
+              RU
+            </Link>
+          </div>
+        </div>
+      </div>
+      {/* mobile nav strip */}
+      <nav
+        aria-label={tr(l, "ناوبری موبایل", "Mobile navigation", "Мобильная навигация")}
+        className={`border-t px-4 py-2 md:hidden ${overHero ? "border-white/15" : "border-line"}`}
+      >
+        <ul className="flex items-center gap-5 overflow-x-auto text-sm font-semibold">
+          {nav.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className={`whitespace-nowrap transition ${overHero ? "text-white/90 hover:text-white" : "text-body hover:text-cta"}`}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+  );
+}

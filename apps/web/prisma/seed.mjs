@@ -1,0 +1,166 @@
+// seed.mjs — populates dev database with 6 categories and 29 DEMO products
+// All products: isDemo=true, status=Draft (blocked from production publishing, §9.4/§8.3).
+// Spec values are NEVER guessed: value=null + status="Unknown" => UI shows "contact us" (§9.2).
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import { PrismaClient } from "@prisma/client";
+
+// minimal .env loader (no extra dependency)
+const here = dirname(fileURLToPath(import.meta.url));
+try {
+  for (const line of readFileSync(join(here, "..", ".env"), "utf8").split(/\r?\n/)) {
+    const m = line.match(/^\s*([\w.]+)\s*=\s*"?([^"\r\n]*)"?$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
+  }
+} catch { /* .env optional */ }
+
+if (!process.env.DATABASE_URL) process.env.DATABASE_URL = "file:./dev.db";
+
+const db = new PrismaClient();
+
+const categories = [
+  { slug: "cereals-pulse", sortOrder: 1, fa: "غلات و حبوبات", en: "Cereals & Pulses",
+    faDesc: "منابع اصلی انرژی جیره دام و طیور.", enDesc: "Primary energy sources in animal and poultry rations.",
+    products: [
+      ["feed-corn", "ذرت دامی", "Feed Corn"],
+      ["feed-barley", "جو دامی", "Feed Barley"],
+      ["feed-wheat", "گندم دامی", "Feed Wheat"],
+      ["sorghum", "سورگوم", "Sorghum"],
+      ["oats", "یولاف", "Oats"],
+    ] },
+  { slug: "oilseeds", sortOrder: 2, fa: "دانه‌های روغنی", en: "Oilseeds",
+    faDesc: "ماده اولیه فرآوری روغن و منبع چربی جیره.", enDesc: "Raw material for oil processing and a fat source in rations.",
+    products: [
+      ["soybeans", "سویا", "Soybeans"],
+      ["rapeseed", "کلزا", "Rapeseed"],
+      ["canola", "کانولا", "Canola"],
+      ["sunflower-seeds", "آفتابگردان (دانه)", "Sunflower Seeds"],
+    ] },
+  { slug: "plant-protein-meals", sortOrder: 3, fa: "کنجاله‌ها و پروتئین‌های گیاهی", en: "Oilseed Meals & Plant Proteins",
+    faDesc: "منابع اصلی پروتئین جیره.", enDesc: "Primary protein sources in rations.",
+    products: [
+      ["soybean-meal", "کنجاله سویا", "Soybean Meal"],
+      ["soybean-hulls", "پوسته سویا", "Soybean Hulls"],
+      ["canola-meal", "کنجاله کلزا", "Canola Meal"],
+      ["sunflower-meal", "کنجاله آفتابگردان", "Sunflower Meal"],
+      ["cottonseed-meal", "کنجاله پنبه‌دانه", "Cottonseed Meal"],
+    ] },
+  { slug: "corn-byproducts", sortOrder: 4, fa: "محصولات جانبی فرآوری ذرت", en: "Corn Processing By-products",
+    faDesc: "محصولات حاصل از صنایع فرآوری ذرت.", enDesc: "Products of corn processing industries.",
+    products: [
+      ["corn-ddgs", "دی‌دی‌جی‌اس ذرت", "Corn DDGS"],
+      ["corn-gluten-meal", "گلوتن میل ذرت", "Corn Gluten Meal"],
+      ["corn-gluten-feed", "گلوتن فید ذرت", "Corn Gluten Feed"],
+      ["corn-germ-meal", "جرم میل ذرت", "Corn Germ Meal"],
+      ["corn-oil", "روغن ذرت", "Corn Oil"],
+    ] },
+  { slug: "other-ingredients", sortOrder: 5, fa: "سایر نهاده‌ها", en: "Other Feed Ingredients",
+    faDesc: "محصولات جانبی فرآوری و علوفه‌ای مکمل.", enDesc: "Processing by-products and complementary forages.",
+    products: [
+      ["wheat-bran", "سبوس گندم", "Wheat Bran"],
+      ["sugar-beet-pulp", "تفاله چغندرقند", "Sugar Beet Pulp"],
+      ["molasses", "ملاس", "Molasses"],
+      ["alfalfa-hay", "یونجه", "Alfalfa (Hay)"],
+    ] },
+  { slug: "additives", sortOrder: 6, fa: "افزودنی‌ها و مکمل‌ها", en: "Additives & Supplements",
+    faDesc: "مکمل‌های عملکردی، ایمنی جیره و سلامت.", enDesc: "Functional supplements for ration safety and health.",
+    products: [
+      ["vitamins", "ویتامین‌ها", "Vitamins"],
+      ["minerals", "مواد معدنی", "Minerals"],
+      ["amino-acids", "اسیدهای آمینه", "Amino Acids"],
+      ["enzymes", "آنزیم‌ها", "Enzymes"],
+      ["probiotics", "پروبیوتیک‌ها", "Probiotics"],
+      ["antioxidants", "آنتی‌اکسیدان‌ها", "Antioxidants"],
+    ] },
+];
+
+// Typical spec FIELD sets per product type — fields only, no values (taxonomy proposal §2)
+const specFields = {
+  grain: [["رطوبت", "Moisture", "%"], ["پروتئین خام", "Crude protein", "%"], ["نشاسته", "Starch", "%"], ["وزن هکتولیتر", "Test weight", "kg/hl"], ["ناخالصی", "Foreign matter", "%"], ["آفلاتوکسین B1", "Aflatoxin B1", "µg/kg"]],
+  oilseed: [["رطوبت", "Moisture", "%"], ["چربی خام", "Crude fat", "%"], ["پروتئین خام", "Crude protein", "%"], ["ناخالصی", "Foreign matter", "%"], ["آفلاتوکسین B1", "Aflatoxin B1", "µg/kg"]],
+  meal: [["پروتئین خام", "Crude protein", "%"], ["رطوبت", "Moisture", "%"], ["چربی خام", "Crude fat", "%"], ["فیبر خام", "Crude fiber", "%"], ["خاکستر", "Ash", "%"], ["آفلاتوکسین B1", "Aflatoxin B1", "µg/kg"]],
+  cornBy: [["پروتئین خام", "Crude protein", "%"], ["رطوبت", "Moisture", "%"], ["چربی خام", "Crude fat", "%"], ["خاکستر", "Ash", "%"]],
+  additive: [["ماده مؤثره و خلوص", "Active ingredient & purity", "%"], ["فرم فیزیکی", "Form", ""], ["شرایط نگهداری", "Storage conditions", ""]],
+};
+
+const specFor = {
+  "feed-corn": [...specFields.grain, ["فومونیزین", "Fumonisin", "µg/kg"]],
+  "feed-wheat": [...specFields.grain.slice(0, 2), ["داکسی‌نیوالنول", "DON", "µg/kg"], ...specFields.grain.slice(2)],
+  "corn-ddgs": [...specFields.cornBy, ["زئارالنون", "Zearalenone", "µg/kg"]],
+  "soybean-meal": [...specFields.meal, ["فعالیت اوره‌آز", "Urease activity", ""]],
+  "cottonseed-meal": [...specFields.meal, ["گوزیپول آزاد", "Free gossypol", "%"]],
+  "corn-oil": [["اسیدهای چرب آزاد", "FFA", "%"], ["رطوبت و مواد فرار", "Moisture & volatiles", "%"], ["ناخالصی", "Impurities", "%"]],
+  "alfalfa-hay": [["پروتئین خام", "Crude protein", "%"], ["رطوبت", "Moisture", "%"], ["ADF", "ADF", "%"], ["NDF", "NDF", "%"]],
+};
+
+function fieldsFor(slug, catSlug) {
+  if (specFor[slug]) return specFor[slug];
+  if (catSlug === "cereals-pulse") return specFields.grain;
+  if (catSlug === "oilseeds") return specFields.oilseed;
+  if (catSlug === "plant-protein-meals") return specFields.meal;
+  if (catSlug === "corn-byproducts") return specFields.cornBy;
+  return specFields.additive;
+}
+
+async function main() {
+  for (const c of categories) {
+    const cat = await db.productCategory.upsert({
+      where: { slug: c.slug },
+      update: { sortOrder: c.sortOrder },
+      create: { slug: c.slug, sortOrder: c.sortOrder,
+        translations: { create: [
+          { locale: "fa", name: c.fa, description: c.faDesc, status: "Draft" },
+          { locale: "en", name: c.en, description: c.enDesc, status: "Draft" },
+        ] } },
+    });
+    for (const [slug, faName, enName] of c.products) {
+      const product = await db.product.upsert({
+        where: { slug },
+        update: { categoryId: cat.id },
+        create: {
+          slug, categoryId: cat.id,
+          status: "Draft",
+          isDemo: true,
+          packaging: "bulk | bags | bigbag",
+          translations: { create: [
+            { locale: "fa", name: faName, status: "Draft",
+              shortIntro: `${faName} — داده نمونه (DEMO). مشخصات فنی پس از دریافت مدرک تکمیل می‌شود.` },
+            { locale: "en", name: enName, status: "Draft",
+              shortIntro: `${enName} — SAMPLE/DEMO data. Specifications pending verified evidence.` },
+          ] },
+        },
+      });
+      // specs: fields only, value=null, status=Unknown (hard rule §9.2)
+      const fields = fieldsFor(slug, c.slug);
+      for (let i = 0; i < fields.length; i++) {
+        const [fa, en, unit] = fields[i];
+        await db.productSpecification.upsert({
+          where: { id: -1 * product.id - i - 1 }, // never matches; idempotent via findFirst below
+          update: {},
+          create: {
+            productId: product.id, paramNameFa: fa, paramNameEn: en,
+            unit: unit || null, valueType: "typical",
+            value: null, status: "Unknown", sortOrder: i,
+          },
+        }).catch(async () => {
+          // upsert with impossible where fails on some providers — fall back to check
+          const exists = await db.productSpecification.findFirst({
+            where: { productId: product.id, paramNameFa: fa },
+          });
+          if (!exists) {
+            await db.productSpecification.create({
+              data: { productId: product.id, paramNameFa: fa, paramNameEn: en, unit: unit || null, valueType: "typical", value: null, status: "Unknown", sortOrder: i },
+            });
+          }
+        });
+      }
+    }
+  }
+  const cats = await db.productCategory.count();
+  const prods = await db.product.count();
+  const specs = await db.productSpecification.count();
+  console.log(`seed done: ${cats} categories, ${prods} products (all DEMO/Draft), ${specs} spec rows (all Unknown)`);
+}
+
+main().catch((e) => { console.error(e); process.exit(1); }).finally(() => db.$disconnect());

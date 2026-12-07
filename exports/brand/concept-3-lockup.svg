@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 106">
+  <!-- Concept 3 — horizontal directional lockups (brief §4, wordmark MANDATORY in lock)
+       REV2 (review fix): canvas height 104 -> 106 so the third row keeps the full 10u safe space below the
+       TRUE miter tip (row-3 tip at 72 + 23.505 = 95.505 -> bottom margin 10.495u >= 10u).
+       Horizontal mark<->wordmark gap = 4u measured to the shield's VISIBLE stroke edge (path +/- 1u):
+       fa row text x=191 vs shield visible left edge 195; en/ru rows text x=33 vs visible right edge 29.
+       Rows top->bottom: fa (mark right) / en (mark left) / ru (mark left) — the mark and the wordmark are never mirrored.
+       Stacked version allowed only in a square frame. Wordmark visual height ~= 13u = 65% of the ~20u shield;
+       baseline aligned to the shield centerline bottom; safe space 10u; minimum lockup render: 24px height.
+       fa: «هوشمند آذین» Vazirmatn 700, tracking 0. en/ru (Title Case): "Hooshmand Azin" / «Хушманд Азин» Inter 600,
+       letter-spacing +2% = 0.36u @ 18u. Fonts declared with generic sans-serif fallback (standalone: no external
+       refs, no embedded rasters); widths budgeted from GDI+ bold @18px measure x1.12.
+       Mark: shield outline (stroke-width 2, miter) below + wheat ear (3 triangles, bases 4/6/8u + stem 2x7) on top.
+       Mono green; two-color allowed: green outline + gold wheat inside the mark. -->
+  <g fill="#1C4A31">
+    <path d="M4 4 H20 V13 L12 22 L4 13 Z" fill="none" stroke="#1C4A31" stroke-width="2" stroke-linejoin="miter" transform="translate(192,8)"/>
+    <path d="M12 6 L14 10 L10 10 Z" transform="translate(192,8)"/>
+    <path d="M12 8 L15 12 L9 12 Z" transform="translate(192,8)"/>
+    <path d="M12 10 L16 14 L8 14 Z" transform="translate(192,8)"/>
+    <rect x="11" y="11" width="2" height="7" transform="translate(192,8)"/>
+    <text x="191" y="30" direction="rtl" unicode-bidi="embed" text-anchor="start" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="18" letter-spacing="0">هوشمند آذین</text>
+    <path d="M4 4 H20 V13 L12 22 L4 13 Z" fill="none" stroke="#1C4A31" stroke-width="2" stroke-linejoin="miter" transform="translate(8,40)"/>
+    <path d="M12 6 L14 10 L10 10 Z" transform="translate(8,40)"/>
+    <path d="M12 8 L15 12 L9 12 Z" transform="translate(8,40)"/>
+    <path d="M12 10 L16 14 L8 14 Z" transform="translate(8,40)"/>
+    <rect x="11" y="11" width="2" height="7" transform="translate(8,40)"/>
+    <text x="33" y="62" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="18" letter-spacing="0.36">Hooshmand Azin</text>
+    <path d="M4 4 H20 V13 L12 22 L4 13 Z" fill="none" stroke="#1C4A31" stroke-width="2" stroke-linejoin="miter" transform="translate(8,72)"/>
+    <path d="M12 6 L14 10 L10 10 Z" transform="translate(8,72)"/>
+    <path d="M12 8 L15 12 L9 12 Z" transform="translate(8,72)"/>
+    <path d="M12 10 L16 14 L8 14 Z" transform="translate(8,72)"/>
+    <rect x="11" y="11" width="2" height="7" transform="translate(8,72)"/>
+    <text x="33" y="94" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="18" letter-spacing="0.36">Хушманд Азин</text>
+  </g>
+</svg>

@@ -1,0 +1,191 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { db } from "@/lib/db";
+import { isLocale, ui, tr, type Locale } from "@/lib/i18n";
+import { categoryImage, categoryAlt } from "@/lib/category-images";
+import { getSiteContent, getSiteImages } from "@/lib/content";
+import Reveal from "@/components/Reveal";
+import CategoryShowcase from "@/components/CategoryShowcase";
+import ProductSwiper from "@/components/ProductSwiper";
+
+// Showcase home v3 (owner feedback 2026-11-29): ONE photo backs the whole page —
+// the opening view is its top slice (full-screen hero), and scrolling reveals the
+// photo's own continuous tail downward until the footer. No sharp photo→white
+// break, no gradient fade, no solid color, no repetition: literally the same
+// image continuing (object-cover on one wrapper-level layer). Text below the
+// hero renders light for readability on the dark photo texture. Content comes
+// from the admin content layer (DB overrides over i18n defaults) → dynamic.
+
+export const dynamic = "force-dynamic";
+
+export default async function LocaleHome({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const l = locale as Locale;
+
+  const categories = await db.productCategory.findMany({
+    orderBy: { sortOrder: "asc" },
+    include: { translations: { where: { locale: l } }, products: { where: { deletedAt: null } } },
+  });
+
+  const products = await db.product.findMany({
+    where: { deletedAt: null },
+    orderBy: { slug: "asc" },
+    include: {
+      translations: { where: { locale: l } },
+      category: { include: { translations: { where: { locale: l } } } },
+    },
+    take: 4,
+  });
+
+  const content = await getSiteContent(l);
+  const images = await getSiteImages();
+
+  return (
+    <div className="home-continuum relative overflow-hidden">
+      {/* THE ONE CONTINUOUS PHOTO — top slice = hero, tail flows to the footer */}
+      <img
+        src={images.hero}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover object-top"
+        fetchPriority="high"
+      />
+      <div
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(100deg, var(--c-hero-tint-from) 0%, var(--c-hero-tint-from) 45%, var(--c-hero-tint-to) 100%)" }}
+        aria-hidden="true"
+      />
+      {/* top scrim — overlay header readability */}
+      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" aria-hidden="true" />
+      {/* gentle readability scrim over the content zone — texture stays visible */}
+      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/45 via-black/20 to-transparent" aria-hidden="true" />
+
+      {/* FULL-SCREEN HERO — only the image before any scroll */}
+      <section
+        className="relative flex min-h-svh flex-col"
+        aria-labelledby="hero-title"
+      >
+        <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-24 text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/80">
+            {ui.brandPlaceholder[l]}
+          </p>
+          <h1
+            id="hero-title"
+            className="mx-auto mt-5 max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-5xl sm:leading-[1.25]"
+          >
+            {content.heroTitle}
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-white/85">{content.heroSubtitle}</p>
+          <div className="mt-9">
+            <Link
+              href={`/${l}/contact/`}
+              className="inline-block rounded-full bg-accent-solid px-9 py-3.5 font-bold text-heading transition hover:scale-[1.03]"
+            >
+              {ui.cta.contact[l]}
+            </Link>
+          </div>
+        </div>
+
+        {/* scroll cue */}
+        <Link
+          href="#cats"
+          aria-label={tr(l, "اسکرول به پایین", "Scroll down", "Прокрутить вниз")}
+          className="absolute bottom-8 start-1/2 -translate-x-1/2 text-white/70 transition hover:text-white rtl:translate-x-1/2"
+        >
+          <svg viewBox="0 0 24 24" className="h-7 w-7 animate-bounce" fill="none" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </Link>
+      </section>
+
+      {/* PRODUCTS SHOWCASE — full-screen section with 4 product cards */}
+      <section
+        id="products-showcase"
+        className="relative flex min-h-svh scroll-mt-20 flex-col justify-center overflow-hidden border-y border-white/15 bg-white/[0.06] py-16 backdrop-blur-xl sm:py-20"
+        aria-labelledby="products-showcase-title"
+      >
+        <img
+          src="/images/dairy-bunk.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/35"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 md:px-10">
+          <h2 id="products-showcase-title" className="text-center text-2xl font-bold text-white sm:text-3xl">
+            {tr(l, "محصولات", "Products", "Продукция")}
+          </h2>
+        </div>
+        <div className="relative z-10 mt-10 w-full">
+          <ProductSwiper
+            locale={l}
+            items={products.map((p) => ({
+              slug: p.slug,
+              categorySlug: p.category?.slug ?? null,
+              name: p.translations[0]?.name ?? p.slug,
+              subtitle: p.translations[0]?.shortIntro ?? null,
+              categoryName: p.category?.translations[0]?.name ?? null,
+              photo: categoryImage(p.category?.slug ?? "other"),
+              alt: p.translations[0]?.name ?? p.slug,
+            }))}
+          />
+        </div>
+      </section>
+
+      {/* CATEGORIES — full-width expanding photo squares on the photo tail */}
+      <section id="cats" className="relative scroll-mt-20 py-20 sm:py-24" aria-labelledby="cats-title">
+        <Reveal className="mx-auto max-w-6xl px-4">
+          <h2 id="cats-title" className="text-center text-2xl font-bold text-white sm:text-3xl">
+            {ui.home.categoriesTitle[l]}
+          </h2>
+        </Reveal>
+        <Reveal className="mt-10">
+          <CategoryShowcase
+            locale={l}
+            items={categories.map((c) => ({
+              slug: c.slug,
+              name: c.translations[0]?.name ?? c.slug,
+              photo: categoryImage(c.slug),
+              alt: categoryAlt(c.slug, l),
+              count: c.products.length,
+            }))}
+          />
+        </Reveal>
+      </section>
+
+      {/* INTRO — three real lines about the company (owner-provided fact) */}
+      <section className="relative py-12 sm:py-16" aria-labelledby="intro-title">
+        <Reveal className="mx-auto max-w-2xl px-4 text-center">
+          <h2 id="intro-title" className="text-2xl font-bold text-white">{ui.home.introTitle[l]}</h2>
+          {content.introLines.map((line) => (
+            <p key={line.slice(0, 24)} className="mt-4 leading-8 text-white/85">{line}</p>
+          ))}
+          <Link href={`/${l}/about/`} className="group mt-5 inline-flex items-center gap-2 text-sm font-bold text-gold-300">
+            {ui.nav.about[l]}
+            <span className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true">{tr(l, "←", "→", "→")}</span>
+          </Link>
+        </Reveal>
+      </section>
+
+      {/* CONTACT CTA — formal, no box, on the photo tail */}
+      <section className="relative py-20 sm:py-28" aria-labelledby="cta-home">
+        <Reveal className="mx-auto max-w-2xl px-4 text-center">
+          <h2 id="cta-home" className="text-2xl font-bold text-white sm:text-3xl">
+            {ui.cta.bandTitle[l]}
+          </h2>
+          <p className="mt-3 leading-8 text-white/85">{ui.cta.bandBody[l]}</p>
+          <Link
+            href={`/${l}/contact/`}
+            className="mt-7 inline-block rounded-full bg-accent-solid px-9 py-3.5 font-bold text-heading transition hover:scale-[1.03]"
+          >
+            {ui.cta.contact[l]}
+          </Link>
+        </Reveal>
+      </section>
+    </div>
+  );
+}

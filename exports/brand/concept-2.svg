@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="هوشمند آذین — جوانهٔ مدور">
+  <!-- Concept 2 — «جوانهٔ مدور» (ultra-minimal)
+       Disk: center (12,12) r=10u. Fully-negative two-leaf sprout: dome semicircle r=5u center (12,10)
+       + stem 2u (x 11..13, y 10..19) — a true evenodd hole in the disk, independent of background.
+       Separator wedge = triangle (12,10)(9,4)(15,4) painted in the DISK color: corner (9,4) is 6.71u from the
+       dome center (> 5u) so the wedge fully bisects the dome into two real leaves; farthest corner is 8.54u from
+       the disk center (< 10u) so the paint never spills outside the disk. Arc/wedge intersection P=(9.7639,5.5279).
+       Stem @16px = 1.33px >= 1px (computed; visual raster test pending).
+       Mono: disk+wedge #1C4A31 (light) / all #232A26 (print) / white disk on #143824, sprout = dark bg, wedge = white.
+       Two-color: disk #1C4A31 + gold wedge #C49227 (the golden core sits inside the mark).
+       Favicon: white disk on #1C4A31 square, sprout = square green, wedge = white (leaf-hole variant paths). -->
+  <path fill="#1C4A31" fill-rule="evenodd" d="M12 2 A10 10 0 1 0 12 22 A10 10 0 1 0 12 2 Z M7 10 A5 5 0 0 1 17 10 L13 10 L13 19 L11 19 L11 10 Z"/>
+  <path fill="#1C4A31" d="M12 10 L9 4 L15 4 Z"/>
+</svg>

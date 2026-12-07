@@ -1,0 +1,378 @@
+// Prisma schema — Agrifeed platform data model (mission brief §13.3)
+// Dev datasource: SQLite (zero-install local dev). Schema deliberately uses
+// SQLite+PostgreSQL-portable constructs (String-based JSON docs, no native enums)
+// so production can switch provider to PostgreSQL without model changes (D-015).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- Catalog ----------
+
+model ProductCategory {
+  id           Int                         @id @default(autoincrement())
+  slug         String                      @unique // latin slug shared across locales (D-013)
+  sortOrder    Int                         @default(0)
+  createdAt    DateTime                    @default(now())
+  updatedAt    DateTime                    @updatedAt
+  deletedAt    DateTime? // soft delete (13.3)
+  translations ProductCategoryTranslation[]
+  products     Product[]
+}
+
+model ProductCategoryTranslation {
+  id          Int      @id @default(autoincrement())
+  categoryId  Int
+  locale      String // "fa" | "en"
+  name        String
+  description String?
+  // Independent publish status per language (13.3)
+  status      String   @default("Draft") // Draft | Review | Approved | Published
+  category    ProductCategory @relation(fields: [categoryId], references: [id])
+  updatedAt   DateTime @updatedAt
+
+  @@unique([categoryId, locale])
+}
+
+model Product {
+  id            Int      @id @default(autoincrement())
+  slug          String   @unique
+  categoryId    Int
+  status        String   @default("Draft") // Draft | Review | Approved | Published (workflow gate)
+  isDemo        Boolean  @default(true) // DEMO content is blocked from production publishing (9.4)
+  originCountry String?  // only published when owner-verified (9.1)
+  grade         String?
+  packaging     String? // bulk | bags | bigbag
+  storage       String?
+  moq           String?
+  shippingTerms String?
+  sourceOfTruth String? // evidence source reference for specs (13.3)
+  verifiedAt    DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  deletedAt     DateTime?
+  category      ProductCategory     @relation(fields: [categoryId], references: [id])
+  translations  ProductTranslation[]
+  specifications ProductSpecification[]
+  documents     ProductDocument[]
+  inquiryItems  InquiryItem[]
+}
+
+model ProductTranslation {
+  id          Int      @id @default(autoincrement())
+  productId   Int
+  locale      String // "fa" | "en"
+  name        String
+  shortIntro  String?
+  description String?
+  usage       String? // applications (species mapping requires nutritionist approval — taxonomy proposal §5)
+  seoTitle    String?
+  seoDescription String?
+  status      String   @default("Draft")
+  product     Product  @relation(fields: [productId], references: [id])
+  updatedAt   DateTime @updatedAt
+
+  @@unique([productId, locale])
+}
+
+model ProductSpecification {
+  id             Int       @id @default(autoincrement())
+  productId      Int
+  paramNameFa    String
+  paramNameEn    String
+  paramNameRu    String? // RU feed-industry spec name (ГОСТ-style terminology); falls back to En
+  valueType      String    @default("typical") // min | max | typical
+  value          String? // never guessed; null + status Unknown => "contact us" UI (9.2/9.3)
+  unit           String? // %, µg/kg, kg/hl ...
+  basis          String? // DM | as-is
+  testMethod     String? // ISO/AOAC reference
+  evidenceSource String? // COA / supplier spec / lab report (9.2)
+  evidenceDate   DateTime?
+  status         String    @default("Unknown") // Verified | Pending | Unknown
+  sortOrder      Int       @default(0)
+  product        Product   @relation(fields: [productId], references: [id])
+  updatedAt      DateTime  @updatedAt
+
+  @@index([productId])
+}
+
+model ProductDocument {
+  id         Int      @id @default(autoincrement())
+  productId  Int
+  type       String // COA | SDS | SpecSheet | Brochure | Other
+  titleFa    String
+  titleEn    String
+  fileName   String
+  fileUrl    String
+  sizeBytes  Int?
+  verified   Boolean  @default(false) // owner-approved evidence (trust-signals-plan)
+  uploadedAt DateTime @default(now())
+  product    Product  @relation(fields: [productId], references: [id])
+
+  @@index([productId])
+}
+
+// ---------- Pages / Articles ----------
+
+model Page {
+  id           Int               @id @default(autoincrement())
+  slug         String            @unique
+  systemKey    String? // home | about | quality | logistics | markets | rfq | faq | contact ...
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  deletedAt    DateTime?
+  translations PageTranslation[]
+}
+
+model PageTranslation {
+  id             Int      @id @default(autoincrement())
+  pageId         Int
+  locale         String
+  title          String
+  blocks         String? // JSON document of content blocks (stored as string for DB portability)
+  seoTitle       String?
+  seoDescription String?
+  status         String   @default("Draft")
+  page           Page     @relation(fields: [pageId], references: [id])
+  updatedAt      DateTime @updatedAt
+
+  @@unique([pageId, locale])
+}
+
+model Article {
+  id          Int                  @id @default(autoincrement())
+  slug        String               @unique
+  articleType String              @default("guide") // guide | market-analysis | news
+  authorName  String?
+  publishedAt DateTime?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+  deletedAt   DateTime?
+  translations ArticleTranslation[]
+}
+
+model ArticleTranslation {
+  id             Int       @id @default(autoincrement())
+  articleId      Int
+  locale         String
+  title          String
+  excerpt        String?
+  body           String? // markdown
+  seoTitle       String?
+  seoDescription String?
+  status         String    @default("Draft")
+  article        Article   @relation(fields: [articleId], references: [id])
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([articleId, locale])
+}
+
+// ---------- Commercial ----------
+// Showcase pivot (D-016): the RFQ/quoting flow is removed from the UI; the
+// Inquiry models stay dormant for a possible future re-enable. The live form
+// is the simple contact message below.
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  consent   Boolean // privacy consent
+  locale    String
+  status    String   @default("New") // New | Read | Replied | Archived
+  ip        String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Inquiry {
+  id            Int           @id @default(autoincrement())
+  trackingCode  String        @unique // given to the requester (11.1)
+  name          String
+  company       String
+  position      String?
+  email         String
+  phone         String // international format with country code (11.2)
+  country       String
+  quantity      String // positive number as text, validated server-side
+  unit          String // ton | kg | container | ...
+  specRequirements String?
+  destination   String?
+  incoterm      String? // EXW | FCA | FOB | CFR | CIF | DAP | DDP | ...
+  packaging     String? // bulk | bags | bigbag
+  deliveryWindow String?
+  notes         String?
+  consent       Boolean // privacy consent required (11.2)
+  locale        String
+  sourcePage    String?
+  utmSource     String?
+  utmCampaign   String?
+  status        String        @default("New") // New | Reviewing | Quoted | Negotiating | Won | Lost | Declined | Spam (11.4)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  deletedAt     DateTime?
+  items         InquiryItem[]
+  notes_        InquiryNote[]
+  buyerId       Int?
+  buyer         Buyer?        @relation(fields: [buyerId], references: [id])
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model InquiryItem {
+  id          Int      @id @default(autoincrement())
+  inquiryId   Int
+  productId   Int? // null => free-text product
+  productName String // snapshot name (fa or en per inquiry locale)
+  quantity    String?
+  unit        String?
+  inquiry     Inquiry? @relation(fields: [inquiryId], references: [id])
+  product     Product? @relation(fields: [productId], references: [id])
+
+  @@index([inquiryId])
+}
+
+model InquiryNote {
+  id        Int      @id @default(autoincrement())
+  inquiryId Int
+  userId    Int
+  note      String // internal only — never exposed publicly
+  createdAt DateTime @default(now())
+  inquiry   Inquiry  @relation(fields: [inquiryId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([inquiryId])
+}
+
+model Supplier {
+  id              Int      @id @default(autoincrement())
+  companyName     String
+  contactName     String
+  email           String
+  phone           String
+  country         String
+  productsOffered String
+  message         String?
+  consent         Boolean
+  status          String   @default("New") // New | Reviewing | Approved | Rejected
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  deletedAt       DateTime?
+}
+
+model Buyer {
+  id        Int       @id @default(autoincrement())
+  name      String
+  company   String
+  email     String
+  phone     String?
+  country   String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  inquiries Inquiry[]
+
+  @@index([email])
+}
+
+// ---------- Users / Access ----------
+
+model User {
+  id               Int        @id @default(autoincrement())
+  email            String     @unique
+  passwordHash     String // bcrypt-style hash; secrets never in repo (14.1)
+  name             String
+  roleId           Int
+  twoFactorEnabled Boolean    @default(false) // MFA required for Admins (11.6)
+  mfaSecret        String? // encrypted at rest in production
+  isActive         Boolean    @default(true)
+  lastLoginAt      DateTime?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+  deletedAt        DateTime?
+  role             Role       @relation(fields: [roleId], references: [id])
+  auditLogs        AuditLog[]
+  inquiryNotes     InquiryNote[]
+}
+
+model Role {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique // Admin | Editor | Reviewer | Sales | Viewer (11.6)
+  // Permission matrix stored as JSON doc string (portable):
+  // { editContent, approvePublish, viewInquiries, changeInquiryStatus, manageUsers, exportData }
+  permissions String   @default("{}")
+  users       User[]
+
+  @@index([name])
+}
+
+// ---------- Media / SEO / System ----------
+
+model Media {
+  id          Int      @id @default(autoincrement())
+  fileName    String
+  url         String
+  mimeType    String
+  sizeBytes   Int
+  altTextFa   String?
+  altTextEn   String?
+  license     String? // license note for every asset (RK-09)
+  licenseNote String?
+  uploadedAt  DateTime @default(now())
+}
+
+model SEORecord {
+  id            Int      @id @default(autoincrement())
+  entityType    String // product | category | page | article
+  entityId      Int
+  locale        String
+  title         String
+  description   String?
+  canonical     String?
+  noindex       Boolean  @default(false)
+  ogImageMediaId Int?
+  updatedAt     DateTime @updatedAt
+
+  @@unique([entityType, entityId, locale])
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  userId     Int?
+  action     String // login | content.change | inquiry.status | data.export | role.change ...
+  entityType String?
+  entityId   Int?
+  detail     String? // JSON doc string
+  ip         String?
+  createdAt  DateTime @default(now())
+  user       User?    @relation(fields: [userId], references: [id])
+
+  @@index([createdAt])
+  @@index([userId])
+}
+
+model Setting {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  value     String // JSON doc string
+  updatedAt DateTime @updatedAt
+}
+
+model Redirect {
+  id         Int      @id @default(autoincrement())
+  fromPath   String   @unique
+  toPath     String
+  statusCode Int      @default(301) // 301 | 302 | 308 (12.2-12)
+  createdAt  DateTime @default(now())
+}

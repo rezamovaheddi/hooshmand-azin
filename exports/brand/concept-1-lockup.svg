@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104">
+  <!-- Concept 1 — horizontal directional lockups (brief §4)
+       Rows top->bottom: fa (mark right) / en (mark left) / ru (mark left) — the mark and the wordmark are never mirrored.
+       Wordmark visual height ~= 13u = 65% of the 20u mark; baseline aligned to the mark bottom tip; gap 4u; safe space 10u (half mark height); minimum lockup render: 24px height.
+       fa: «هوشمند آذین» Vazirmatn 700, letter-spacing 0. en/ru: "Hooshmand Azin" / «Хушманд Азин» Inter 600, letter-spacing +2% = 0.36u @ 18u.
+       Fonts declared with generic sans-serif fallback (standalone: no external refs, no embedded rasters); widths budgeted from GDI+ bold @18px measure x1.12 (Tahoma ~ Vazirmatn, Segoe UI/Arial ~ Inter).
+       Mono #1C4A31; two-color allowed: diamond #1C4A31 + filled seed #C49227 (gold only inside the mark). -->
+  <g fill="#1C4A31">
+    <path fill-rule="evenodd" d="M12 2 L22 12 L12 22 L2 12 Z M12 6 A10 10 0 0 0 12 18 A10 10 0 0 0 12 6 Z" transform="translate(192,8)"/>
+    <text x="190" y="30" direction="rtl" unicode-bidi="embed" text-anchor="start" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="18" letter-spacing="0">هوشمند آذین</text>
+    <path fill-rule="evenodd" d="M12 2 L22 12 L12 22 L2 12 Z M12 6 A10 10 0 0 0 12 18 A10 10 0 0 0 12 6 Z" transform="translate(8,40)"/>
+    <text x="34" y="62" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="18" letter-spacing="0.36">Hooshmand Azin</text>
+    <path fill-rule="evenodd" d="M12 2 L22 12 L12 22 L2 12 Z M12 6 A10 10 0 0 0 12 18 A10 10 0 0 0 12 6 Z" transform="translate(8,72)"/>
+    <text x="34" y="94" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="18" letter-spacing="0.36">Хушманд Азин</text>
+  </g>
+</svg>

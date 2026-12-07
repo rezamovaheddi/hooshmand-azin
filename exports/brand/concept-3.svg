@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="هوشمند آذین — سنبلهٔ سپر">
+  <!-- Concept 3 — «سنبلهٔ سپر» (minimal)
+       Shield = negative-space outline: constant 2u centerline path M4 4 H20 V13 L12 22 L4 13 Z,
+       stroke-width 2, fill none, miter joins; no bezel, no wings. Apex angle 83.267deg — per W3C SVG
+       (painting.html), theta in miterLength = stroke-width/sin(theta/2) is the angle BETWEEN the two
+       path segments, so the miter ratio = 1/sin(41.634deg) = 1.5052 < default miterlimit 4 -> the join
+       renders as a miter; true miter tip: y = 22 + (stroke-width/2)/sin(theta/2) = 23.505u, still inside
+       the viewBox (the turn-angle value 1.338 is not the spec ratio, though it also stays below the limit,
+       so rendering is unaffected).
+       The brief's 23.13 corresponds to 22 + 1/tan(apex/2) = 23.125 — an approximation, not the miter-tip formula.
+       Wheat ear = 3 concentric overlapping flat-filled triangles, bases 4/6/8u + stem rect 2x7 (x 11..13, y 11..18).
+       Interior clearances (computed): T3 base corners 1.33u, stem bottom 0.91u, T1 apex to top inner edge 1u.
+       Line @16px = 1.33px >= 1px (computed; visual raster test pending).
+       Mono: full green (light) / full ink (print) / full white on deep green. Two-color: green outline + gold wheat
+       (gold fills only inside the mark). Favicon: white shield + wheat on green square. Shield below, wheat on top. -->
+  <path d="M4 4 H20 V13 L12 22 L4 13 Z" fill="none" stroke="#1C4A31" stroke-width="2" stroke-linejoin="miter"/>
+  <path d="M12 6 L14 10 L10 10 Z" fill="#1C4A31"/>
+  <path d="M12 8 L15 12 L9 12 Z" fill="#1C4A31"/>
+  <path d="M12 10 L16 14 L8 14 Z" fill="#1C4A31"/>
+  <rect x="11" y="11" width="2" height="7" fill="#1C4A31"/>
+</svg>
