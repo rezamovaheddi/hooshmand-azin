@@ -18,6 +18,11 @@ export default function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Very old browsers (or JS-restricted contexts) must not keep content hidden.
+    if (typeof IntersectionObserver === "undefined") {
+      el.classList.add("reveal-in");
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

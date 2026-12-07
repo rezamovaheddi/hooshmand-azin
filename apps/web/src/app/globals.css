@@ -191,6 +191,14 @@ img {
   transform: none;
 }
 
+/* No-JS safety: never leave content invisible when the observer cannot run */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

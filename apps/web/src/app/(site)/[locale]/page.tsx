@@ -114,7 +114,7 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
         <div className="relative z-10 mt-10 w-full">
           <ProductSwiper
             locale={l}
-            items={products.map((p) => ({
+            items={products.slice(0, 4).map((p) => ({
               slug: p.slug,
               categorySlug: p.category?.slug ?? null,
               name: p.translations[0]?.name ?? p.slug,
@@ -154,18 +154,37 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
         </Reveal>
       </section>
 
-      {/* INTRO — glass panel over the continuum */}
-      <section className="relative scroll-mt-20 border-y border-white/10 bg-white/[0.04] py-12 sm:py-16" aria-labelledby="intro-title">
+      {/* INTRO — split panel: feed photo on the physical left, who-we-are on the right */}
+      <section className="relative scroll-mt-20 border-y border-white/10 bg-white/[0.04] py-16 sm:py-20" aria-labelledby="intro-title">
         <div className="pointer-events-none absolute inset-0 bg-white/[0.06]" aria-hidden="true" />
-        <Reveal className="relative z-10 mx-auto max-w-2xl px-4 text-center">
-          <h2 id="intro-title" className="text-2xl font-bold text-white">{ui.home.introTitle[l]}</h2>
-          {content.introLines.map((line) => (
-            <p key={line.slice(0, 24)} className="mt-4 leading-8 text-white/85">{line}</p>
-          ))}
-          <Link href={`/${l}/about/`} className="group mt-5 inline-flex items-center gap-2 text-sm font-bold text-gold-300">
-            {ui.nav.about[l]}
-            <span className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true">{tr(l, "←", "→", "→")}</span>
-          </Link>
+        <Reveal className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-accent-solid">
+              <span className="h-px w-8 bg-accent-solid" aria-hidden="true" />
+              {ui.brandPlaceholder[l]}
+            </p>
+            <h2 id="intro-title" className="mt-4 text-2xl font-bold leading-tight text-white sm:text-3xl">
+              {ui.home.introTitle[l]}
+            </h2>
+            {content.introLines.map((line) => (
+              <p key={line.slice(0, 24)} className="mt-4 leading-8 text-white/85">{line}</p>
+            ))}
+            <Link href={`/${l}/about/`} className="group mt-6 inline-flex items-center gap-2 text-sm font-bold text-accent-solid">
+              {ui.nav.about[l]}
+              <span className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true">{tr(l, "←", "→", "→")}</span>
+            </Link>
+          </div>
+          <div className="relative overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
+            <img
+              src={categoryImage("plant-protein-meals")}
+              alt={categoryAlt("plant-protein-meals", l)}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" aria-hidden="true" />
+            <span className="absolute inset-x-0 bottom-0 h-1.5 bg-accent-solid" aria-hidden="true" />
+          </div>
         </Reveal>
       </section>
 

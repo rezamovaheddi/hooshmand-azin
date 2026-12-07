@@ -44,7 +44,13 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline'",
+              // Next's dev runtime (webpack/React Refresh) evaluates modules with
+              // eval, so the strict policy would break hydration — every client
+              // component (reveal, carousel, forms) dies. 'unsafe-eval' is only
+              // added in development; production builds don't need it.
+              isDev
+                ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+                : "script-src 'self' 'unsafe-inline'",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob:",
               "font-src 'self'",
