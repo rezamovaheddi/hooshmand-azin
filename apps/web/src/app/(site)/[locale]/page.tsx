@@ -6,7 +6,6 @@ import { categoryImage, categoryAlt } from "@/lib/category-images";
 import { getSiteContent, getSiteImages } from "@/lib/content";
 import Reveal from "@/components/Reveal";
 import CategoryShowcase from "@/components/CategoryShowcase";
-import ProductSwiper from "@/components/ProductSwiper";
 
 // Showcase home v3 (owner feedback 2026-11-29): ONE photo backs the whole page —
 // the opening view is its top slice (full-screen hero), and scrolling reveals the
@@ -26,16 +25,6 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
   const categories = await db.productCategory.findMany({
     orderBy: { sortOrder: "asc" },
     include: { translations: { where: { locale: l } }, products: { where: { deletedAt: null } } },
-  });
-
-  const products = await db.product.findMany({
-    where: { deletedAt: null },
-    orderBy: { slug: "asc" },
-    include: {
-      translations: { where: { locale: l } },
-      category: { include: { translations: { where: { locale: l } } } },
-    },
-    take: 4,
   });
 
   const content = await getSiteContent(l);
@@ -97,43 +86,6 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
             <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
-      </section>
-
-      {/* PRODUCTS SHOWCASE — full-screen section with 4 product cards */}
-      <section
-        id="products-showcase"
-        className="relative flex min-h-svh scroll-mt-20 flex-col justify-center overflow-hidden border-y border-white/15 bg-white/[0.06] py-16 backdrop-blur-xl sm:py-20"
-        aria-labelledby="products-showcase-title"
-      >
-        <img
-          src="/images/dairy-bunk.webp"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/35"
-          aria-hidden="true"
-        />
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 md:px-10">
-          <h2 id="products-showcase-title" className="text-center text-2xl font-bold text-white sm:text-3xl">
-            {tr(l, "محصولات", "Products", "Продукция")}
-          </h2>
-        </div>
-        <div className="relative z-10 mt-10 w-full">
-          <ProductSwiper
-            locale={l}
-            items={products.map((p) => ({
-              slug: p.slug,
-              categorySlug: p.category?.slug ?? null,
-              name: p.translations[0]?.name ?? p.slug,
-              subtitle: p.translations[0]?.shortIntro ?? null,
-              categoryName: p.category?.translations[0]?.name ?? null,
-              photo: categoryImage(p.category?.slug ?? "other"),
-              alt: p.translations[0]?.name ?? p.slug,
-            }))}
-          />
-        </div>
       </section>
 
       {/* CATEGORIES — full-width expanding photo squares on the photo tail */}
