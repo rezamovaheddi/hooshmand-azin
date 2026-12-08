@@ -94,6 +94,21 @@ const specFor = {
   "alfalfa-hay": [["پروتئین خام", "Crude protein", "%"], ["رطوبت", "Moisture", "%"], ["ADF", "ADF", "%"], ["NDF", "NDF", "%"]],
 };
 
+// DEMO price per tonne (Toman) — clearly marked as sample in the UI; the owner
+// replaces it through the admin panel with the day's real quote.
+const priceBase = {
+  "cereals-pulse": 18500000,
+  "oilseeds": 32000000,
+  "plant-protein-meals": 28500000,
+  "corn-byproducts": 15500000,
+  "other-ingredients": 12500000,
+  "additives": 95000000,
+};
+function demoPrice(catSlug, index) {
+  const base = priceBase[catSlug] ?? 20000000;
+  return base + index * 1250000;
+}
+
 function fieldsFor(slug, catSlug) {
   if (specFor[slug]) return specFor[slug];
   if (catSlug === "cereals-pulse") return specFields.grain;
@@ -114,15 +129,17 @@ async function main() {
           { locale: "en", name: c.en, description: c.enDesc, status: "Draft" },
         ] } },
     });
-    for (const [slug, faName, enName] of c.products) {
+    for (const [idx, [slug, faName, enName]] of c.products.entries()) {
+      const priceToman = demoPrice(c.slug, idx);
       const product = await db.product.upsert({
         where: { slug },
-        update: { categoryId: cat.id },
+        update: { categoryId: cat.id, priceToman },
         create: {
           slug, categoryId: cat.id,
           status: "Draft",
           isDemo: true,
           packaging: "bulk | bags | bigbag",
+          priceToman,
           translations: { create: [
             { locale: "fa", name: faName, status: "Draft",
               shortIntro: `${faName} — داده نمونه (DEMO). مشخصات فنی پس از دریافت مدرک تکمیل می‌شود.` },
@@ -132,28 +149,23 @@ async function main() {
         },
       });
       // specs: fields only, value=null, status=Unknown (hard rule §9.2)
+      // Idempotent: never duplicate a field; owner-supplied values are kept.
       const fields = fieldsFor(slug, c.slug);
       for (let i = 0; i < fields.length; i++) {
         const [fa, en, unit] = fields[i];
-        await db.productSpecification.upsert({
-          where: { id: -1 * product.id - i - 1 }, // never matches; idempotent via findFirst below
-          update: {},
-          create: {
-            productId: product.id, paramNameFa: fa, paramNameEn: en,
-            unit: unit || null, valueType: "typical",
-            value: null, status: "Unknown", sortOrder: i,
-          },
-        }).catch(async () => {
-          // upsert with impossible where fails on some providers — fall back to check
-          const exists = await db.productSpecification.findFirst({
-            where: { productId: product.id, paramNameFa: fa },
-          });
-          if (!exists) {
-            await db.productSpecification.create({
-              data: { productId: product.id, paramNameFa: fa, paramNameEn: en, unit: unit || null, valueType: "typical", value: null, status: "Unknown", sortOrder: i },
-            });
-          }
+        const exists = await db.productSpecification.findFirst({
+          where: { productId: product.id, paramNameFa: fa },
+          select: { id: true },
         });
+        if (!exists) {
+          await db.productSpecification.create({
+            data: {
+              productId: product.id, paramNameFa: fa, paramNameEn: en,
+              unit: unit || null, valueType: "typical",
+              value: null, status: "Unknown", sortOrder: i,
+            },
+          });
+        }
       }
     }
   }

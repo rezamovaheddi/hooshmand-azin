@@ -174,16 +174,35 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
               <span className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true">{tr(l, "←", "→", "→")}</span>
             </Link>
           </div>
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
+          <div className="group/photo relative overflow-hidden rounded-3xl border border-white/15 shadow-2xl transition duration-500 hover:border-accent-solid/70 hover:shadow-[0_0_55px_-10px_var(--c-accent-solid)]">
             <img
               src={categoryImage("plant-protein-meals")}
               alt={categoryAlt("plant-protein-meals", l)}
               loading="lazy"
               decoding="async"
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover/photo:scale-[1.04]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" aria-hidden="true" />
+            {/* coloured halo — dark green core with a gold rim, so the outline
+                button stays readable; appears on hover (always on touch screens) */}
+            <div
+              className="absolute inset-0 opacity-100 transition-opacity duration-500 md:opacity-0 md:group-hover/photo:opacity-100"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 50% 50%, rgba(9, 26, 17, 0.66) 0%, rgba(9, 26, 17, 0.46) 52%, rgba(196, 146, 39, 0.5) 88%, rgba(196, 146, 39, 0.85) 100%)",
+              }}
+              aria-hidden="true"
+            />
             <span className="absolute inset-x-0 bottom-0 h-1.5 bg-accent-solid" aria-hidden="true" />
+            {/* contact link on the photo — outline only, square, in the site's gold */}
+            <div className="absolute inset-0 flex items-center justify-center p-6">
+              <Link
+                href={`/${l}/contact/`}
+                className="translate-y-0 rounded-none border border-accent-solid bg-transparent px-7 py-3 text-sm font-bold text-accent-solid opacity-100 transition duration-500 hover:shadow-[0_0_26px_var(--c-accent-solid)] focus-visible:shadow-[0_0_26px_var(--c-accent-solid)] md:translate-y-2 md:opacity-0 md:group-hover/photo:translate-y-0 md:group-hover/photo:opacity-100 md:group-focus-within/photo:translate-y-0 md:group-focus-within/photo:opacity-100"
+              >
+                {ui.cta.contact[l]}
+              </Link>
+            </div>
           </div>
         </Reveal>
       </section>

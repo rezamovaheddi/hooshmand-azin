@@ -24,6 +24,7 @@ export default async function AdminProductsPage() {
     introRu: p.translations.find((t) => t.locale === "ru")?.shortIntro ?? "",
     status: p.status,
     isDemo: p.isDemo,
+    priceToman: p.priceToman,
     category: p.category.translations[0]?.name ?? p.category.slug,
   }));
 

@@ -17,6 +17,7 @@ type Row = {
   introRu: string;
   status: string;
   isDemo: boolean;
+  priceToman: number | null;
   category: string;
 };
 
@@ -40,6 +41,7 @@ function ProductRow({ row }: { row: Row }) {
   const [introEn, setIntroEn] = useState(row.introEn);
   const [introRu, setIntroRu] = useState(row.introRu);
   const [status, setStatus] = useState(row.status);
+  const [price, setPrice] = useState(row.priceToman ? String(row.priceToman) : "");
   const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState("");
   const [saving, setSaving] = useState(false);
@@ -47,10 +49,15 @@ function ProductRow({ row }: { row: Row }) {
   async function save() {
     setSaving(true);
     try {
+      const priceToman = price.trim() === ""
+        ? null
+        : Number.isFinite(Number(price))
+          ? Math.max(0, Math.round(Number(price)))
+          : null;
       await fetch("/api/admin/products/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: row.id, locale: "fa", name: nameFa, shortIntro: introFa, status }),
+        body: JSON.stringify({ id: row.id, locale: "fa", name: nameFa, shortIntro: introFa, status, priceToman }),
       });
       await fetch("/api/admin/products/", {
         method: "POST",
@@ -122,22 +129,35 @@ function ProductRow({ row }: { row: Row }) {
               </div>
             ))}
           </div>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-end gap-3">
             <div>
               <label className={labelCls}>وضعیت انتشار</label>
               <select className="mt-1 rounded-lg border border-[#d7dcd7] bg-white p-2 text-sm focus:border-[#143824] focus:outline-none" value={status} onChange={(e) => setStatus(e.target.value)}>
                 {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
               </select>
             </div>
+            <div>
+              <label className={labelCls}>قیمت هر تن (تومان)</label>
+              <input
+                type="number"
+                min={0}
+                step={1000}
+                inputMode="numeric"
+                placeholder="خالی = استعلام قیمت"
+                className="mt-1 w-52 rounded-lg border border-[#d7dcd7] bg-white p-2 text-sm transition focus:border-[#143824] focus:outline-none"
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+              />
+            </div>
             <button
               type="button"
               onClick={save}
               disabled={saving}
-              className="mt-5 rounded-xl bg-[#143824] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-60"
+              className="rounded-xl bg-[#143824] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-60"
             >
               {saving ? "…" : "ذخیره هر سه زبان"}
             </button>
-            {msg && <span className="mt-5 text-sm font-semibold text-[#1c5a3b]">{msg}</span>}
+            {msg && <span className="text-sm font-semibold text-[#1c5a3b]">{msg}</span>}
           </div>
         </div>
       )}

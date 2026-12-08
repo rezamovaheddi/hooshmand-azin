@@ -92,6 +92,19 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
         </nav>
 
         <div className="z-10 flex items-center gap-3 ms-auto">
+          <Link
+            href={`/${l}/search/`}
+            aria-label={ui.search.title[l]}
+            title={ui.search.title[l]}
+            className={`flex h-9 w-9 items-center justify-center rounded-full transition ${
+              overHero ? "text-white/85 hover:bg-white/10 hover:text-white" : "text-body hover:bg-page hover:text-heading"
+            }`}
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.7" />
+              <path d="M16 16l4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+          </Link>
           <ThemeSwitcher locale={l} onHero={overHero} />
           {/* language switcher — plain FA|EN|RU text, no box */}
           <div className={`flex items-center gap-1 text-sm font-bold ${overHero ? "text-white" : "text-heading"}`}>

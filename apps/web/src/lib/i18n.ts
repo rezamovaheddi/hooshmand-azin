@@ -123,6 +123,67 @@ export const ui = {
       ru: "Предоставляется по запросу",
     },
     categoryLabel: { fa: "دسته", en: "Category", ru: "Категория" },
+    priceLabel: { fa: "قیمت", en: "Price", ru: "Цена" },
+    pricePerTonne: { fa: "هر تن", en: "per tonne", ru: "за тонну" },
+    priceUnit: { fa: "تومان", en: "Toman", ru: "томан" },
+    priceOnRequest: { fa: "استعلام قیمت", en: "Price on request", ru: "Цена по запросу" },
+    priceDemoNote: {
+      fa: "قیمت نمونه (DEMO)؛ قیمت نهایی هنگام تماس اعلام می‌شود.",
+      en: "Sample price (DEMO); the final quote is confirmed on contact.",
+      ru: "Образец цены (DEMO); окончательная цена — при обращении.",
+    },
+    moreInfo: { fa: "اطلاعات بیشتر", en: "More information", ru: "Подробнее" },
+    buyContact: { fa: "تماس برای خرید", en: "Contact to buy", ru: "Связаться для покупки" },
+    detailsTitle: { fa: "اطلاعات محصول", en: "Product details", ru: "Информация о продукте" },
+    overviewTitle: { fa: "معرفی کالا", en: "Overview", ru: "Обзор" },
+    descriptionTitle: { fa: "توضیحات", en: "Description", ru: "Описание" },
+    usageTitle: { fa: "کاربرد", en: "Usage", ru: "Применение" },
+    factsTitle: { fa: "خلاصه کالا", en: "At a glance", ru: "Кратко" },
+    factPackaging: { fa: "بسته‌بندی", en: "Packaging", ru: "Упаковка" },
+    factStorage: { fa: "شرایط نگهداری", en: "Storage", ru: "Условия хранения" },
+    factMoq: { fa: "حداقل سفارش", en: "Minimum order", ru: "Минимальный заказ" },
+    factShipping: { fa: "شرایط حمل", en: "Shipping terms", ru: "Условия поставки" },
+    factOrigin: { fa: "مبدأ", en: "Origin", ru: "Происхождение" },
+    factGrade: { fa: "گرید", en: "Grade", ru: "Сорт" },
+    factRegistration: { fa: "شماره درج", en: "Registration No.", ru: "Рег. №" },
+    purchaseTitle: { fa: "خرید و استعلام", en: "Purchase & inquiry", ru: "Покупка и запрос" },
+    purchaseBody: {
+      fa: "برای دریافت قیمت نهایی، موجودی و شرایط تحویل، با ما تماس بگیرید.",
+      en: "Contact us for the final quote, availability and delivery terms.",
+      ru: "Свяжитесь с нами для окончательной цены, наличия и условий поставки.",
+    },
+    relatedTitle: { fa: "محصولات مرتبط", en: "Related products", ru: "Связанная продукция" },
+  },
+  search: {
+    title: { fa: "جستجوی محصولات", en: "Search products", ru: "Поиск продукции" },
+    subtitle: {
+      fa: "نام کالا، دسته‌بندی یا مشخصات را جستجو کنید و در چند ثانیه کالای مناسب را پیدا کنید.",
+      en: "Search by product name, category or specification and find the right ingredient in seconds.",
+      ru: "Ищите по названию, категории или характеристике — и находите нужный ингредиент за секунды.",
+    },
+    placeholder: {
+      fa: "مثلاً کنجاله سویا، ذرت، آنتی‌اکسیدان…",
+      en: "e.g. soybean meal, corn, antioxidants…",
+      ru: "например, соевый шрот, кукуруза, антиоксиданты…",
+    },
+    submit: { fa: "جستجو", en: "Search", ru: "Найти" },
+    clear: { fa: "پاک کردن", en: "Clear", ru: "Сбросить" },
+    resultsFor: { fa: "نتایج جستجو برای", en: "Results for", ru: "Результаты для" },
+    resultCount: { fa: "کالا پیدا شد", en: "products found", ru: "позиций найдено" },
+    noneTitle: { fa: "محصولی پیدا نشد", en: "No products found", ru: "Ничего не найдено" },
+    noneBody: {
+      fa: "عبارت دیگری را امتحان کنید یا از دسته‌بندی‌ها برای پیدا کردن کالا کمک بگیرید.",
+      en: "Try another term, or browse the categories to find the product.",
+      ru: "Попробуйте другой запрос или выберите категорию.",
+    },
+    allTitle: { fa: "همه محصولات", en: "All products", ru: "Вся продукция" },
+    allHint: {
+      fa: "برای شروع جستجو کنید یا از میان کالاهای زیر انتخاب کنید.",
+      en: "Start typing above, or pick a product below.",
+      ru: "Начните поиск выше или выберите продукт ниже.",
+    },
+    browseCategories: { fa: "دسته‌بندی‌ها", en: "Categories", ru: "Категории" },
+    inCategory: { fa: "دسته", en: "Category", ru: "Категория" },
   },
   insights: {
     title: { fa: "مقالات", en: "Insights", ru: "Статьи" },
@@ -259,6 +320,13 @@ export function t(locale: Locale, section: keyof UIStrings, key: string): string
 const faDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"] as const;
 export function toFaDigits(input: string | number): string {
   return String(input).replace(/\d/g, (d) => faDigits[Number(d)]);
+}
+
+// Price display: locale-aware grouping/digits (fa uses Persian digits + ٬).
+export function formatPrice(amount: number, locale: Locale): string {
+  return new Intl.NumberFormat(
+    locale === "fa" ? "fa-IR" : locale === "ru" ? "ru-RU" : "en-US",
+  ).format(amount);
 }
 
 // Date display: fa = Jalali with Persian digits; ru = DD.MM.YYYY (Russian standard); en = ISO.

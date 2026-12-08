@@ -12,6 +12,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
         { href: `/${l}/products/`, label: ui.nav.products[l] },
         { href: `/${l}/insights/`, label: ui.nav.insights[l] },
         { href: `/${l}/about/`, label: ui.nav.about[l] },
+        { href: `/${l}/search/`, label: ui.search.title[l] },
         { href: `/${l}/contact/`, label: ui.nav.contact[l] },
       ],
     },

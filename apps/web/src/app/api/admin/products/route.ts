@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
   }
 
-  let body: { id?: number; locale?: string; name?: string; shortIntro?: string; status?: string };
+  let body: { id?: number; locale?: string; name?: string; shortIntro?: string; status?: string; priceToman?: number | null };
   try {
     body = await request.json();
   } catch {
@@ -37,14 +37,28 @@ export async function POST(request: Request) {
   if (body.shortIntro !== undefined) data.shortIntro = body.shortIntro.trim().slice(0, 600);
   if (body.status) data.status = body.status;
 
+  let priceToman: number | null | undefined;
+  if ("priceToman" in body) {
+    if (body.priceToman === null) {
+      priceToman = null;
+    } else if (typeof body.priceToman === "number" && Number.isFinite(body.priceToman) && body.priceToman >= 0) {
+      priceToman = Math.round(body.priceToman);
+    } else {
+      return NextResponse.json({ ok: false, error: "bad_price" }, { status: 400 });
+    }
+  }
+
   await db.productTranslation.upsert({
     where: { productId_locale: { productId: body.id, locale: body.locale } },
     update: data,
     create: { productId: body.id, locale: body.locale, name: data.name ?? "بدون نام", status: data.status ?? "Draft" },
   });
 
-  if (body.status) {
-    await db.product.update({ where: { id: body.id }, data: { status: body.status } });
+  if (body.status || priceToman !== undefined) {
+    await db.product.update({
+      where: { id: body.id },
+      data: { ...(body.status ? { status: body.status } : {}), ...(priceToman !== undefined ? { priceToman } : {}) },
+    });
   }
 
   await db.auditLog.create({
