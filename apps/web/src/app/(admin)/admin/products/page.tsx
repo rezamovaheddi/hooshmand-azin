@@ -7,11 +7,18 @@ import ProductAdmin from "./ProductAdmin";
 export default async function AdminProductsPage() {
   if (!(await requireAdmin())) redirect("/admin/login");
 
-  const products = await db.product.findMany({
-    where: { deletedAt: null },
-    orderBy: { slug: "asc" },
-    include: { translations: {}, category: { include: { translations: { where: { locale: "fa" } } } } },
-  });
+  const [products, categories] = await Promise.all([
+    db.product.findMany({
+      where: { deletedAt: null },
+      orderBy: { slug: "asc" },
+      include: { translations: {}, category: { include: { translations: { where: { locale: "fa" } } } } },
+    }),
+    db.productCategory.findMany({
+      where: { deletedAt: null },
+      orderBy: { sortOrder: "asc" },
+      select: { slug: true, translations: { where: { locale: "fa" }, select: { name: true } } },
+    }),
+  ]);
 
   const rows = products.map((p) => ({
     id: p.id,
@@ -28,6 +35,8 @@ export default async function AdminProductsPage() {
     category: p.category.translations[0]?.name ?? p.category.slug,
   }));
 
+  const catOptions = categories.map((c) => ({ slug: c.slug, name: c.translations[0]?.name ?? c.slug }));
+
   return (
     <main className="mx-auto max-w-5xl p-6 lg:p-10">
       <header>
@@ -38,7 +47,7 @@ export default async function AdminProductsPage() {
         </p>
       </header>
       <div className="mt-6">
-        <ProductAdmin rows={rows} />
+        <ProductAdmin rows={rows} categories={catOptions} />
       </div>
     </main>
   );

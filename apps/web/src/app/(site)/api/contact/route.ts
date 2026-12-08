@@ -39,8 +39,10 @@ export async function POST(request: Request) {
   const message = await db.contactMessage.create({
     data: {
       name: data.name,
+      lastName: data.lastName || null,
       email: data.email,
       phone: data.phone || null,
+      address: data.address || null,
       message: data.message,
       consent: data.consent,
       locale: data.locale,

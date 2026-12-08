@@ -25,15 +25,29 @@ export default async function AdminMessagesPage() {
         {messages.map((m) => (
           <li key={m.id} className="rounded-2xl border border-[#e3e8e3] bg-white p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold text-[#1d2420]">{m.name}</span>
+              <span className="font-bold text-[#1d2420]">
+                {m.name}
+                {m.lastName ? ` ${m.lastName}` : ""}
+              </span>
               <span className="rounded-full bg-[#eef1ee] px-3 py-1 text-xs font-semibold text-[#5b665e]">
                 {formatDate(m.createdAt)}
               </span>
             </div>
             <p className="mt-1.5 text-sm text-[#41504a]" dir="ltr">
               <a href={`mailto:${m.email}`} className="text-[#143824] underline-offset-2 hover:underline">{m.email}</a>
-              {m.phone ? <> · <a href={`tel:${m.phone.replace(/\s/g, "")}`} className="text-[#143824] underline-offset-2 hover:underline" dir="ltr">{m.phone}</a></> : ""}
+              {" · "}
+              <span className={m.phone ? "text-[#143824]" : "text-[#8a958d]"}>
+                {m.phone ? (
+                  <a href={`tel:${m.phone.replace(/\s/g, "")}`} className="underline-offset-2 hover:underline" dir="ltr">{m.phone}</a>
+                ) : ("—")}
+              </span>
             </p>
+            {m.address && (
+              <p className="mt-1.5 text-sm text-[#41504a]">
+                <span className="font-bold text-[#1d2420]">آدرس: </span>
+                {m.address}
+              </p>
+            )}
             <p className="mt-2.5 whitespace-pre-line border-t border-[#eef1ee] pt-2.5 text-sm leading-6 text-[#1d2420]">{m.message}</p>
           </li>
         ))}

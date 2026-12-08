@@ -8,6 +8,7 @@ export const contactSchema = z.object({
   website: z.literal("").optional().or(z.undefined()),
 
   name: z.string().trim().min(2).max(120),
+  lastName: z.string().trim().max(120).optional().or(z.literal("")),
   email: z.string().trim().email().max(200),
   phone: z
     .string()
@@ -15,6 +16,7 @@ export const contactSchema = z.object({
     .regex(/^\+?[0-9\s\-()]{7,20}$/)
     .optional()
     .or(z.literal("")),
+  address: z.string().trim().max(500).optional().or(z.literal("")),
   message: z.string().trim().min(10).max(2000),
   consent: z.literal(true),
   locale: z.enum(["fa", "en", "ru"]),

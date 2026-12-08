@@ -18,8 +18,10 @@ export default function ContactForm({ locale }: { locale: Locale }) {
     const payload = {
       website: String(fd.get("website") ?? ""), // honeypot
       name: fd.get("name"),
+      lastName: fd.get("lastName") || "",
       email: fd.get("email"),
       phone: fd.get("phone") || "",
+      address: fd.get("address") || "",
       message: fd.get("message"),
       consent: fd.get("consent") === "on",
       locale: l,
@@ -50,8 +52,10 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
   const labels = {
     name: { fa: "نام", en: "Name", ru: "Имя" },
+    lastName: { fa: "نام خانوادگی (اختیاری)", en: "Last name (optional)", ru: "Фамилия (необязательно)" },
     email: { fa: "ایمیل", en: "Email", ru: "Эл. почта" },
     phone: { fa: "تلفن (اختیاری)", en: "Phone (optional)", ru: "Телефон (необязательно)" },
+    address: { fa: "آدرس (اختیاری)", en: "Address (optional)", ru: "Адрес (необязательно)" },
     message: { fa: "پیام", en: "Message", ru: "Сообщение" },
     website: { fa: "وب‌سایت", en: "Website", ru: "Веб-сайт" },
   };
@@ -76,16 +80,26 @@ export default function ContactForm({ locale }: { locale: Locale }) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="block text-sm font-semibold text-heading">{labels.name[l]} *</label>
-          <input id="name" name="name" type="text" required minLength={2} maxLength={120} autoComplete="name" className={inputCls} />
+          <input id="name" name="name" type="text" required minLength={2} maxLength={120} autoComplete="given-name" className={inputCls} />
         </div>
         <div>
-          <label htmlFor="email" className="block text-sm font-semibold text-heading">{labels.email[l]} *</label>
-          <input id="email" name="email" type="email" required maxLength={200} autoComplete="email" className={inputCls} dir="ltr" />
+          <label htmlFor="lastName" className="block text-sm font-semibold text-heading">{labels.lastName[l]}</label>
+          <input id="lastName" name="lastName" type="text" maxLength={120} autoComplete="family-name" className={inputCls} />
         </div>
       </div>
       <div>
-        <label htmlFor="phone" className="block text-sm font-semibold text-heading">{labels.phone[l]}</label>
-        <input id="phone" name="phone" type="tel" pattern="\+?[0-9\s\-()]{7,20}" autoComplete="tel" className={inputCls} dir="ltr" />
+        <label htmlFor="email" className="block text-sm font-semibold text-heading">{labels.email[l]} *</label>
+        <input id="email" name="email" type="email" required maxLength={200} autoComplete="email" className={inputCls} dir="ltr" />
+      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="phone" className="block text-sm font-semibold text-heading">{labels.phone[l]}</label>
+          <input id="phone" name="phone" type="tel" pattern="\+?[0-9\s\-()]{7,20}" autoComplete="tel" className={inputCls} dir="ltr" />
+        </div>
+        <div>
+          <label htmlFor="address" className="block text-sm font-semibold text-heading">{labels.address[l]}</label>
+          <input id="address" name="address" type="text" maxLength={500} autoComplete="street-address" className={inputCls} />
+        </div>
       </div>
       <div>
         <label htmlFor="message" className="block text-sm font-semibold text-heading">{labels.message[l]} *</label>

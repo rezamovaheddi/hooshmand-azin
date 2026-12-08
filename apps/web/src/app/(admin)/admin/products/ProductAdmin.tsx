@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 
 // Product rows editor — per-locale name/short intro + publish status.
 // Saving only changes the data; the design system renders it unchanged.
@@ -165,8 +166,15 @@ function ProductRow({ row }: { row: Row }) {
   );
 }
 
-export default function ProductAdmin({ rows }: { rows: Row[] }) {
+export default function ProductAdmin({
+  rows,
+  categories,
+}: {
+  rows: Row[];
+  categories: { slug: string; name: string }[];
+}) {
   const [q, setQ] = useState("");
+  const [showAdd, setShowAdd] = useState(false);
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
     if (!needle) return rows;
@@ -189,7 +197,18 @@ export default function ProductAdmin({ rows }: { rows: Row[] }) {
         <span className="text-xs font-semibold text-[#8a958d]">
           {filtered.length.toLocaleString("fa-IR")} از {rows.length.toLocaleString("fa-IR")} کالا
         </span>
+        <button
+          type="button"
+          onClick={() => setShowAdd((v) => !v)}
+          className="ms-auto inline-flex items-center gap-1.5 rounded-xl bg-[#143824] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236]"
+        >
+          <span aria-hidden="true">+</span>
+          افزودن محصول جدید
+        </button>
       </div>
+
+      {showAdd && <AddProductForm categories={categories} onDone={() => setShowAdd(false)} />}
+
       <ul className="mt-4 space-y-3">
         {filtered.map((row) => <ProductRow key={row.id} row={row} />)}
         {filtered.length === 0 && (
@@ -198,6 +217,123 @@ export default function ProductAdmin({ rows }: { rows: Row[] }) {
           </li>
         )}
       </ul>
+    </div>
+  );
+}
+
+// "Add new product" form (ERP) — creates a Product + fa translation.
+// Persists via POST /api/admin/products/ with { create:true, ... }; on success
+// refreshes the server data (router.refresh) so the new row appears.
+function AddProductForm({
+  categories,
+  onDone,
+}: {
+  categories: { slug: string; name: string }[];
+  onDone: () => void;
+}) {
+  const router = useRouter();
+  const [nameFa, setNameFa] = useState("");
+  const [shortIntro, setShortIntro] = useState("");
+  const [categorySlug, setCategorySlug] = useState(categories[0]?.slug ?? "");
+  const [status, setStatus] = useState("Draft");
+  const [isDemo, setIsDemo] = useState(false);
+  const [hasPrice, setHasPrice] = useState(false);
+  const [priceToman, setPriceToman] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+
+  const inputCls =
+    "mt-1 w-full rounded-lg border border-[#d7dcd7] bg-white p-2 text-sm text-[#1d2420] transition focus:border-[#143824] focus:outline-none";
+  const labelCls = "text-xs font-bold text-[#41504a]";
+
+  async function submit() {
+    if (!nameFa.trim() || !categorySlug) return;
+    setBusy(true);
+    setMsg("");
+    try {
+      const res = await fetch("/api/admin/products/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          create: true,
+          nameFa: nameFa.trim(),
+          shortIntroFa: shortIntro.trim(),
+          categorySlug,
+          status,
+          isDemo,
+          priceToman: hasPrice ? (Number(priceToman) || 0) : null,
+        }),
+      });
+      const json = await res.json();
+      if (res.ok && json.ok) {
+        setMsg("محصول جدید ساخته شد ✓");
+        router.refresh();
+        onDone();
+      } else {
+        setMsg(json.error === "bad_category" ? "دسته نامعتبر است." : "خطا در ساخت محصول.");
+      }
+    } catch {
+      setMsg("خطا در ساخت محصول.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mt-4 rounded-2xl border border-[#cdd6cd] bg-[#fbfcfb] p-4">
+      <h2 className="text-sm font-extrabold text-[#143824]">محصول جدید</h2>
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="sm:col-span-2">
+          <label className={labelCls}>نام فارسی</label>
+          <input className={inputCls} value={nameFa} onChange={(e) => setNameFa(e.target.value)} placeholder="مثلاً کنجاله سویا" />
+        </div>
+        <div className="sm:col-span-2">
+          <label className={labelCls}>معرفی کوتاه</label>
+          <textarea className={inputCls} rows={2} value={shortIntro} onChange={(e) => setShortIntro(e.target.value)} />
+        </div>
+        <div>
+          <label className={labelCls}>انتخاب دسته</label>
+          <select className={inputCls} value={categorySlug} onChange={(e) => setCategorySlug(e.target.value)}>
+            {categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
+          </select>
+        </div>
+        <div>
+          <label className={labelCls}>وضعیت انتشار</label>
+          <select className={inputCls} value={status} onChange={(e) => setStatus(e.target.value)}>
+            {[
+              ["Draft", "پیش‌نویس"],
+              ["Review", "بازبینی"],
+              ["Approved", "تأییدشده"],
+              ["Published", "منتشرشده"],
+            ].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </div>
+        <label className="flex items-center gap-2 text-xs font-bold text-[#41504a]">
+          <input type="checkbox" checked={isDemo} onChange={(e) => setIsDemo(e.target.checked)} className="h-4 w-4 accent-[#143824]" />
+          دادهٔ نمونه (DEMO)
+        </label>
+        <label className="flex items-center gap-2 text-xs font-bold text-[#41504a]">
+          <input type="checkbox" checked={hasPrice} onChange={(e) => setHasPrice(e.target.checked)} className="h-4 w-4 accent-[#143824]" />
+          نمایش قیمت (تومان/تن)
+        </label>
+        {hasPrice && (
+          <div className="sm:col-span-2">
+            <label className={labelCls}>مبلغ (تومان/تن)</label>
+            <input type="number" min={0} inputMode="numeric" dir="ltr" className={inputCls} value={priceToman} onChange={(e) => setPriceToman(e.target.value)} placeholder="12500000" />
+          </div>
+        )}
+      </div>
+      <div className="mt-4 flex items-center gap-3">
+        <button
+          type="button"
+          onClick={submit}
+          disabled={busy || !nameFa.trim() || !categorySlug}
+          className="rounded-xl bg-[#143824] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-50"
+        >
+          {busy ? "…" : "ساختن محصول"}
+        </button>
+        {msg && <span className={`text-sm font-semibold ${msg.includes("✓") ? "text-[#1c5a3b]" : "text-red-600"}`}>{msg}</span>}
+      </div>
     </div>
   );
 }

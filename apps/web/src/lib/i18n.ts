@@ -123,6 +123,12 @@ export const ui = {
       ru: "Предоставляется по запросу",
     },
     categoryLabel: { fa: "دسته", en: "Category", ru: "Категория" },
+    // ERP — add-product form labels
+    addProduct: { fa: "افزودن محصول جدید", en: "Add new product", ru: "Добавить товар" },
+    newProductTitle: { fa: "محصول جدید", en: "New product", ru: "Новый товар" },
+    productCreated: { fa: "محصول جدید ساخته شد ✓", en: "New product created ✓", ru: "Товар создан ✓" },
+    chooseCategory: { fa: "انتخاب دسته", en: "Choose category", ru: "Выбрать категорию" },
+    nameFaLabel: { fa: "نام فارسی", en: "Persian name", ru: "Имя (FA)" },
     priceLabel: { fa: "قیمت", en: "Price", ru: "Цена" },
     pricePerTonne: { fa: "هر تن", en: "per tonne", ru: "за тонну" },
     priceUnit: { fa: "تومان", en: "Toman", ru: "томан" },

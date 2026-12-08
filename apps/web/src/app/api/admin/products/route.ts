@@ -9,7 +9,52 @@ async function requireAdmin(): Promise<boolean> {
   return token ? verifyToken(token) : false;
 }
 
-// POST { id, locale, name?, shortIntro?, status? } — edit a product's texts/status
+// Build a latin kebab-case slug from a product name.
+const FA_TO_EN: Record<string, string> = {
+  "کنجاله سویا": "soybean-meal",
+  "کنجاله ذرت": "corn-meal",
+  "ذرت دامی": "feed-corn",
+  "جو دوسر": "feed-barley",
+  "گندم دامی": "feed-wheat",
+  "کلزا": "canola",
+  "کنجاله کلزا": "canola-meal",
+  "آنتی‌اکسیدان‌ها": "antioxidants",
+  "اسیدهای آمینه": "amino-acids",
+  "یونجه": "alfalfa",
+  "یونجه (خویش)": "alfalfa-hay",
+  "DDGS ذرت": "corn-ddgs",
+  "پالپ چغندرقند": "sugar-beet-pulp",
+  "تفاله گندم": "wheat-bran",
+};
+
+function slugify(name: string): string {
+  const trimmed = name.trim();
+  if (!trimmed) return "";
+  const normalized = trimmed.replace(/[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000\u0610-\u0611]/g, " ");
+  const key = normalized.replace(/\s+/g, " ").trim();
+  const known = FA_TO_EN[key];
+  if (known) return known;
+  const latin = normalized.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
+  if (latin) return latin.slice(0, 80);
+  return `product-${Date.now()}`;
+}
+
+async function uniqueSlug(base: string, id?: number): Promise<string> {
+  let candidate = base || `product-${Date.now()}`;
+  let n = 2;
+  for (;;) {
+    const clash = await db.product.findFirst({
+      where: { slug: candidate, ...(id ? { id: { not: id } } : {}) },
+      select: { id: true },
+    });
+    if (!clash) return candidate;
+    candidate = `${base}-${n}`;
+    n += 1;
+  }
+}
+
+// POST { id, locale, name?, shortIntro?, status?, priceToman?,
+//        create?, nameFa?, shortIntroFa?, categorySlug?, isDemo? }
 export async function POST(request: Request) {
   const store = await cookies();
   const token = store.get(ADMIN_COOKIE)?.value;
@@ -17,13 +62,57 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
   }
 
-  let body: { id?: number; locale?: string; name?: string; shortIntro?: string; status?: string; priceToman?: number | null };
+  let body: {
+    id?: number; locale?: string; name?: string; shortIntro?: string; status?: string;
+    priceToman?: number | null;
+    create?: boolean; nameFa?: string; shortIntroFa?: string; categorySlug?: string; isDemo?: boolean;
+  };
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
 
+  // ---------- CREATE branch (new product) ----------
+  if (body.create === true) {
+    const nameFa = (body.nameFa ?? "").trim().slice(0, 200);
+    const shortIntroFa = (body.shortIntroFa ?? "").trim().slice(0, 600);
+    const categorySlug = (body.categorySlug ?? "").trim();
+    if (!nameFa || !categorySlug) {
+      return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 400 });
+    }
+    const validStatus = ["Draft", "Review", "Approved", "Published"];
+    if (body.status && !validStatus.includes(body.status)) {
+      return NextResponse.json({ ok: false, error: "bad_status" }, { status: 400 });
+    }
+    const cat = await db.productCategory.findUnique({ where: { slug: categorySlug }, select: { id: true } });
+    if (!cat) {
+      return NextResponse.json({ ok: false, error: "bad_category" }, { status: 400 });
+    }
+    let priceToman: number | null = null;
+    if (body.priceToman !== undefined && body.priceToman !== null) {
+      if (typeof body.priceToman !== "number" || !Number.isFinite(body.priceToman) || body.priceToman < 0) {
+        return NextResponse.json({ ok: false, error: "bad_price" }, { status: 400 });
+      }
+      priceToman = Math.round(body.priceToman);
+    }
+    const slug = await uniqueSlug(slugify(nameFa));
+    const created = await db.product.create({
+      data: { slug, categoryId: cat.id, status: body.status ?? "Draft", isDemo: body.isDemo === true, priceToman },
+    });
+    await db.productTranslation.create({
+      data: { productId: created.id, locale: "fa", name: nameFa, shortIntro: shortIntroFa || null, status: body.status ?? "Draft" },
+    });
+    await db.auditLog.create({
+      data: {
+        action: "admin.product.create", entityType: "Product", entityId: created.id,
+        detail: JSON.stringify({ slug, categoryId: cat.id, name: nameFa, priceToman }),
+      },
+    });
+    return NextResponse.json({ ok: true, id: created.id, slug });
+  }
+
+  // ---------- EDIT branch (existing product) ----------
   if (!body.id || !body.locale || (body.locale !== "fa" && body.locale !== "en" && body.locale !== "ru")) {
     return NextResponse.json({ ok: false, error: "bad_input" }, { status: 400 });
   }

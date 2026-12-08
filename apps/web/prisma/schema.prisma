@@ -49,7 +49,7 @@ model Product {
   grade         String?
   packaging     String? // bulk | bags | bigbag
   registrationNumber String? // "شماره درج" shown on product cards
-  priceToman    Int?     // display price per tonne in Toman; null => "price on request"
+  priceToman    Int?      // display price per tonne in Toman; null => "price on request" (owner's model)
   storage       String?
   moq           String?
   shippingTerms String?
@@ -182,8 +182,10 @@ model ArticleTranslation {
 model ContactMessage {
   id        Int      @id @default(autoincrement())
   name      String
+  lastName  String? // family name (separate from `name`), collected from the contact form
   email     String
   phone     String?
+  address   String? // optional address, collected from the contact form
   message   String
   consent   Boolean // privacy consent
   locale    String
