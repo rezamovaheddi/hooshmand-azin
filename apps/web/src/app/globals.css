@@ -2,9 +2,30 @@
 
 /* Self-hosted variable fonts — OFL licensed, bundled locally (RK-05, §10.3) */
 @font-face {
-  font-family: "Vazirmatn";
-  src: url("../fonts/Vazirmatn-Variable.woff2") format("woff2-variations");
-  font-weight: 100 900;
+  font-family: "YekanBakh";
+  src: url("../fonts/YekanBakh-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "YekanBakh";
+  src: url("../fonts/YekanBakh-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "YekanBakh";
+  src: url("../fonts/YekanBakh-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "YekanBakh";
+  src: url("../fonts/YekanBakh-Black.woff2") format("woff2");
+  font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
@@ -137,7 +158,7 @@
   --breakpoint-xl: 1440px;
 
   /* fonts (self-hosted, OFL licensed — no external CDN, RK-05) */
-  --font-fa: "Vazirmatn", "Tahoma", sans-serif;
+  --font-fa: "YekanBakh", "Tahoma", sans-serif;
   --font-en: "InterVariable", "Segoe UI", Arial, sans-serif;
 }
 

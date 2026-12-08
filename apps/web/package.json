@@ -1,6 +1,6 @@
 {
   "name": "agrifeed-web",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Bilingual (fa/en) B2B platform for animal feed ingredients, grains and oilseeds — corporate site + technical catalog + RFQ. Data in dev is SAMPLE/DEMO and blocked from production publishing.",
   "scripts": {
