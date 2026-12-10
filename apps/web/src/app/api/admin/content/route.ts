@@ -34,6 +34,11 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
+  if (!body || typeof body !== "object" || Array.isArray(body) ||
+      (body.content !== undefined && (typeof body.content !== "object" || body.content === null || Array.isArray(body.content))) ||
+      (body.images !== undefined && (typeof body.images !== "object" || body.images === null || Array.isArray(body.images)))) {
+    return NextResponse.json({ ok: false, error: "bad_input" }, { status: 400 });
+  }
 
   if (body.locale && body.content) {
     if (body.locale !== "fa" && body.locale !== "en" && body.locale !== "ru") {

@@ -28,6 +28,8 @@ export default function LoginForm({ hasMfa = false }: { hasMfa?: boolean }) {
         setErrorMsg("کد امنیتی نادرست است.");
       } else if (res.status === 401) {
         setErrorMsg("رمز عبور نادرست است.");
+      } else if (res.status === 503 && json.error === "auth_not_configured") {
+        setErrorMsg("ورود مدیر روی سرور پیکربندی نشده است. با مدیر سامانه تماس بگیرید.");
       } else {
         setErrorMsg("خطای سیستمی — دوباره تلاش کنید.");
       }

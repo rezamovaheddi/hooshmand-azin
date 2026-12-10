@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { locales, defaultLocale } from "@/lib/i18n";
+import { defaultLocale } from "@/lib/i18n";
 import { ADMIN_COOKIE, verifyToken } from "@/lib/auth";
 
 // "/" → default locale (no IP-based forced redirects, §12.2-14).
@@ -41,5 +41,3 @@ export const config = {
 };
 
 export const runtime = "nodejs";
-
-void locales;

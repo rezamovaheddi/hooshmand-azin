@@ -3,12 +3,6 @@ import { NextResponse } from "next/server";
 import { ADMIN_COOKIE, verifyToken } from "@/lib/auth";
 import { db } from "@/lib/db";
 
-async function requireAdmin(): Promise<boolean> {
-  const store = await cookies();
-  const token = store.get(ADMIN_COOKIE)?.value;
-  return token ? verifyToken(token) : false;
-}
-
 // Build a latin kebab-case slug from a product name.
 const FA_TO_EN: Record<string, string> = {
   "کنجاله سویا": "soybean-meal",
@@ -71,6 +65,16 @@ export async function POST(request: Request) {
     body = await request.json();
   } catch {
     return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ ok: false, error: "bad_input" }, { status: 400 });
+  }
+  if ((body.name !== undefined && typeof body.name !== "string") ||
+      (body.shortIntro !== undefined && typeof body.shortIntro !== "string") ||
+      (body.nameFa !== undefined && typeof body.nameFa !== "string") ||
+      (body.shortIntroFa !== undefined && typeof body.shortIntroFa !== "string") ||
+      (body.categorySlug !== undefined && typeof body.categorySlug !== "string")) {
+    return NextResponse.json({ ok: false, error: "bad_input" }, { status: 400 });
   }
 
   // ---------- CREATE branch (new product) ----------
