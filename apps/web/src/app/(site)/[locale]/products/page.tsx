@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { isLocale, ui, toFaDigits, tr, type Locale } from "@/lib/i18n";
 import { categoryImage, categoryAlt } from "@/lib/category-images";
-import Reveal from "@/components/Reveal";
+import CatalogueSearch from "./CatalogueSearch";
 import CtaBand from "@/components/CtaBand";
 import ProductsShowcase from "./ProductsGrid";
 
@@ -34,7 +34,7 @@ export default async function ProductsHub({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ category?: string | string[] }>;
+  searchParams: Promise<{ category?: string | string[]; q?: string | string[] }>;
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -42,8 +42,16 @@ export default async function ProductsHub({
   const query = await searchParams;
   const category = typeof query.category === "string" ? query.category : undefined;
 
+  const term = typeof query.q === "string" ? query.q.trim().slice(0, 120) : "";
   const products = await db.product.findMany({
-    where: { deletedAt: null, ...(category ? { category: { slug: category, deletedAt: null } } : {}) },
+    where: {
+      deletedAt: null,
+      ...(category ? { category: { slug: category, deletedAt: null } } : {}),
+      ...(term ? { OR: [
+        { translations: { some: { name: { startsWith: term } } } },
+        { slug: { startsWith: term } },
+      ] } : {}),
+    },
     include: {
       translations: {},
       category: true,
@@ -79,37 +87,20 @@ export default async function ProductsHub({
             {ui.products.title[l]}
           </h1>
           <p className="mt-3 max-w-2xl text-white/85">{ui.products.intro[l]}</p>
-          <p className="mt-3 text-sm text-white/70">
+          <p aria-live="polite" className="mt-3 text-sm text-white/70">
             {l === "fa"
               ? `${toFaDigits(products.length)} کالا`
               : `${products.length} ${tr(l, "کالا", "products", "позиций")}`}
           </p>
-          <form
-            action={`/${l}/search/`}
-            method="get"
-            role="search"
-            className="mt-7 flex w-full max-w-xl flex-col gap-2 sm:flex-row"
-          >
-            <label htmlFor="products-search" className="sr-only">{ui.search.title[l]}</label>
-            <input
-              id="products-search"
-              type="search"
-              name="q"
-              placeholder={ui.search.placeholder[l]}
-              className="min-w-0 flex-1 rounded-sm border border-white/30 bg-white/10 px-5 py-3 text-sm text-white placeholder:text-white/60 backdrop-blur-sm transition focus:border-accent-solid focus:bg-white/15 focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="rounded-sm bg-accent-solid px-7 py-3 text-sm font-bold text-heading transition hover:brightness-110"
-            >
-              {ui.search.submit[l]}
-            </button>
-          </form>
+          <CatalogueSearch locale={l} category={category} initialQuery={term} />
         </div>
       </section>
 
       {/* flush photo tiles — edge-to-edge full screen width, 1mm gap under the banner */}
       <section aria-label={tr(l, "کاتالوگ", "Catalogue", "Каталог")} className="mt-[4px]">
+        {term && products.length === 0 && (
+          <p className="py-10 text-center text-muted">{tr(l, "محصولی با این نام پیدا نشد.", "No matching products.", "Товары не найдены.")}</p>
+        )}
         <ProductsShowcase
           locale={l}
           products={products.map((p) => ({
