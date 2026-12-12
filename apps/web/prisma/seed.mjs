@@ -160,6 +160,24 @@ function fieldsFor(slug, catSlug) {
 }
 
 async function main() {
+  const permissions = [
+    "users.manage", "products.read", "products.request", "products.approve",
+    "contacts.read", "content.read", "content.request", "content.approve",
+    "media.manage", "audit.read",
+  ];
+  const rolePermissions = {
+    SystemAdmin: permissions,
+    Seller: ["products.read", "products.request", "contacts.read"],
+    ContentManager: ["content.read", "content.request", "media.manage"],
+  };
+  for (const key of permissions) await db.permission.upsert({ where: { key }, update: {}, create: { key, description: key } });
+  for (const [name, keys] of Object.entries(rolePermissions)) {
+    const role = await db.role.upsert({ where: { name }, update: { permissions: JSON.stringify(keys) }, create: { name, permissions: JSON.stringify(keys) } });
+    for (const key of keys) {
+      const permission = await db.permission.findUniqueOrThrow({ where: { key }, select: { id: true } });
+      await db.rolePermission.upsert({ where: { roleId_permissionId: { roleId: role.id, permissionId: permission.id } }, update: {}, create: { roleId: role.id, permissionId: permission.id } });
+    }
+  }
   for (const c of categories) {
     const cat = await db.productCategory.upsert({
       where: { slug: c.slug },

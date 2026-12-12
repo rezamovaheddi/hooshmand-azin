@@ -65,6 +65,8 @@ model Product {
   specifications ProductSpecification[]
   documents     ProductDocument[]
   inquiryItems  InquiryItem[]
+  revisions     ProductRevision[]
+  priceHistory  ProductPriceHistory[]
 }
 
 model ProductTranslation {
@@ -297,12 +299,20 @@ model Buyer {
 model User {
   id               Int        @id @default(autoincrement())
   email            String     @unique
+  username         String     @unique
   passwordHash     String // bcrypt-style hash; secrets never in repo (14.1)
   name             String
+  firstName        String?
+  lastName         String?
+  phone            String?
+  nationalId       String?
+  birthDate        DateTime?
   roleId           Int
   twoFactorEnabled Boolean    @default(false) // MFA required for Admins (11.6)
   mfaSecret        String? // encrypted at rest in production
   isActive         Boolean    @default(true)
+  mustChangePassword Boolean  @default(false)
+  createdById       Int?
   lastLoginAt      DateTime?
   createdAt        DateTime   @default(now())
   updatedAt        DateTime   @updatedAt
@@ -310,6 +320,15 @@ model User {
   role             Role       @relation(fields: [roleId], references: [id])
   auditLogs        AuditLog[]
   inquiryNotes     InquiryNote[]
+  permissions      UserPermission[]
+  sessions         UserSession[]
+  notifications    Notification[]
+  requestedApprovals ApprovalRequest[] @relation("ApprovalRequester")
+  reviewedApprovals ApprovalRequest[] @relation("ApprovalReviewer")
+  approvalHistory  ApprovalHistory[]
+  productRevisions ProductRevision[]
+  contentRevisions ContentRevision[]
+  reviewedContentRevisions ContentRevision[] @relation("ContentReviewer")
 }
 
 model Role {
@@ -319,6 +338,7 @@ model Role {
   // { editContent, approvePublish, viewInquiries, changeInquiryStatus, manageUsers, exportData }
   permissions String   @default("{}")
   users       User[]
+  rolePermissions RolePermission[]
 
   @@index([name])
 }
@@ -381,4 +401,154 @@ model Redirect {
   toPath     String
   statusCode Int      @default(301) // 301 | 302 | 308 (12.2-12)
   createdAt  DateTime @default(now())
+}
+
+// ---------- RBAC / secure sessions / approvals ----------
+
+model Permission {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique
+  description String?
+  rolePermissions RolePermission[]
+  userPermissions UserPermission[]
+}
+
+model RolePermission {
+  roleId       Int
+  permissionId Int
+  role         Role       @relation(fields: [roleId], references: [id])
+  permission   Permission @relation(fields: [permissionId], references: [id])
+  @@id([roleId, permissionId])
+}
+
+model UserPermission {
+  userId       Int
+  permissionId Int
+  allowed      Boolean    @default(true)
+  user         User       @relation(fields: [userId], references: [id])
+  permission   Permission @relation(fields: [permissionId], references: [id])
+  @@id([userId, permissionId])
+}
+
+model UserSession {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  tokenHash String   @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  @@index([userId, expiresAt])
+  @@index([tokenHash])
+}
+
+model ProductRevision {
+  id          Int      @id @default(autoincrement())
+  productId   Int
+  submittedById Int?
+  payload     String
+  status      String   @default("DRAFT")
+  rejectionReason String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  product     Product  @relation(fields: [productId], references: [id])
+  submittedBy User?    @relation(fields: [submittedById], references: [id])
+  @@index([productId, status])
+  @@index([submittedById])
+}
+
+model ProductPriceHistory {
+  id          Int      @id @default(autoincrement())
+  productId   Int
+  priceToman  Int?
+  priceBasis  String?
+  source      String?
+  changedById Int?
+  createdAt   DateTime @default(now())
+  product     Product  @relation(fields: [productId], references: [id])
+  @@index([productId, createdAt])
+}
+
+model ContentRevision {
+  id           Int      @id @default(autoincrement())
+  contentType  String
+  contentKey   String
+  locale       String
+  payload      String
+  status       String   @default("DRAFT")
+  submittedById Int?
+  reviewedById Int?
+  rejectionReason String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  submittedBy  User?    @relation(fields: [submittedById], references: [id])
+  reviewedBy   User?    @relation("ContentReviewer", fields: [reviewedById], references: [id])
+  @@index([contentType, contentKey, locale, status])
+}
+
+model ApprovalRequest {
+  id            Int      @id @default(autoincrement())
+  entityType    String
+  entityId      Int
+  requestedById Int
+  reviewedById  Int?
+  status        String   @default("PENDING")
+  payload       String
+  rejectionReason String?
+  createdAt     DateTime @default(now())
+  reviewedAt    DateTime?
+  requester     User     @relation("ApprovalRequester", fields: [requestedById], references: [id])
+  reviewer      User?    @relation("ApprovalReviewer", fields: [reviewedById], references: [id])
+  history       ApprovalHistory[]
+  @@index([entityType, entityId, status])
+  @@index([requestedById, status])
+}
+
+model ApprovalHistory {
+  id          Int      @id @default(autoincrement())
+  approvalId  Int
+  actorId     Int
+  action      String
+  reason      String?
+  createdAt   DateTime @default(now())
+  approval    ApprovalRequest @relation(fields: [approvalId], references: [id])
+  actor       User     @relation(fields: [actorId], references: [id])
+  @@index([approvalId, createdAt])
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  type      String
+  title     String
+  message   String
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  @@index([userId, readAt, createdAt])
+}
+
+model SystemSetting {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  value     String
+  isSecret  Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+model Contact {
+  id        Int      @id @default(autoincrement())
+  firstName String?
+  lastName  String?
+  email     String?
+  phone     String?
+  address   String?
+  message   String?
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+  @@index([status, createdAt])
 }

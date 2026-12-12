@@ -2,42 +2,48 @@ import { NextRequest, NextResponse } from "next/server";
 import { defaultLocale } from "@/lib/i18n";
 import { ADMIN_COOKIE, verifyToken } from "@/lib/auth";
 
-// "/" → default locale (no IP-based forced redirects, §12.2-14).
-// /admin/* requires a valid admin session cookie (except the login page).
+// Existing locale/admin routing guard plus API-only CORS and preflight support.
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const origin = request.headers.get("origin");
+  const allowed = process.env.API_CORS_ORIGIN;
 
-  if (pathname === "/") {
-    return NextResponse.redirect(new URL(`/${defaultLocale}/`, request.url));
-  }
+  if (pathname === "/") return NextResponse.redirect(new URL(`/${defaultLocale}/`, request.url));
 
-  // Admin panel is locale-agnostic. If a user lands on /fa/admin/... (or any
-  // /<locale>/admin/...), strip the locale prefix so the panel lives at /admin/.
-  // Match: /fa/admin/ -> /admin/ ; /fa/admin/login/ -> /admin/login/ ; /fa/admin -> /admin
   const localeAdminMatch = pathname.match(/^\/(fa|en|ru)(\/admin.*)?$/);
-  if (localeAdminMatch && localeAdminMatch[1] && localeAdminMatch[2]) {
-    // localeAdminMatch[2] is like "/admin/login/" or "/admin" — strip the leading "/" and the locale already matched.
-    const adminPart = localeAdminMatch[2]; // e.g. "/admin/login/"
-    const target = adminPart; // "/admin/login/" -> "/admin/login/", "/admin" -> "/admin"
-    return NextResponse.redirect(new URL(target.endsWith("/") ? target : target + "/", request.url));
+  if (localeAdminMatch && localeAdminMatch[2]) {
+    const target = localeAdminMatch[2];
+    return NextResponse.redirect(new URL(target.endsWith("/") ? target : `${target}/`, request.url));
   }
 
-  // trailingSlash:true serves /admin/login/ — normalize before the guard, or the
-  // login page itself loops (308 → 307 → 308…).
   const adminPath = pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
   if (adminPath.startsWith("/admin") && adminPath !== "/admin/login") {
     const token = request.cookies.get(ADMIN_COOKIE)?.value;
-    const ok = token ? await verifyToken(token) : false;
-    if (!ok) {
-      return NextResponse.redirect(new URL("/admin/login", request.url));
-    }
+    if (!token || !(await verifyToken(token))) return NextResponse.redirect(new URL("/admin/login", request.url));
   }
 
-  return NextResponse.next();
+  if (pathname.startsWith("/api/v1") && request.method === "OPTIONS") {
+    const response = new NextResponse(null, { status: 204 });
+    if (origin && allowed && origin === allowed) {
+      response.headers.set("Access-Control-Allow-Origin", origin);
+      response.headers.set("Access-Control-Allow-Credentials", "true");
+      response.headers.set("Access-Control-Allow-Methods", "GET,POST,PATCH,OPTIONS");
+      response.headers.set("Access-Control-Allow-Headers", "Content-Type, X-Request-Id");
+    }
+    return response;
+  }
+
+  const response = NextResponse.next();
+  if (pathname.startsWith("/api/v1") && origin && allowed && origin === allowed) {
+    response.headers.set("Access-Control-Allow-Origin", origin);
+    response.headers.set("Access-Control-Allow-Credentials", "true");
+    response.headers.set("Vary", "Origin");
+  }
+  return response;
 }
 
 export const config = {
-  matcher: ["/", "/admin/:path*", "/fa/admin", "/fa/admin/:path*", "/en/admin", "/en/admin/:path*", "/ru/admin", "/ru/admin/:path*"],
+  matcher: ["/", "/admin/:path*", "/fa/admin", "/fa/admin/:path*", "/en/admin", "/en/admin/:path*", "/ru/admin", "/ru/admin/:path*", "/api/v1/:path*"],
 };
 
 export const runtime = "nodejs";

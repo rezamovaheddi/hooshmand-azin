@@ -1,0 +1,84 @@
+openapi: 3.0.3
+info:
+  title: Hooshmand Azin Backend API
+  version: 1.0.0
+  description: Versioned backend API for authentication, RBAC, approval workflows and public catalog data.
+servers:
+  - url: /
+tags:
+  - name: Authentication
+  - name: Users
+  - name: Products
+  - name: Content
+  - name: Approvals
+  - name: Contacts
+  - name: Public
+paths:
+  /api/v1/auth/setup-status:
+    get: {tags: [Authentication], responses: {"200": {description: Setup status}}}
+  /api/v1/auth/setup-admin:
+    post: {tags: [Authentication], requestBody: {$ref: '#/components/requestBodies/Json'}, responses: {"201": {description: Admin created}, "409": {description: Already initialized}}}
+  /api/v1/auth/login:
+    post: {tags: [Authentication], requestBody: {$ref: '#/components/requestBodies/Json'}, responses: {"200": {description: Session created}, "401": {description: Invalid credentials}, "429": {description: Rate limited}}}
+  /api/v1/auth/logout:
+    post: {tags: [Authentication], security: [{sessionCookie: []}], responses: {"200": {description: Session revoked}}}
+  /api/v1/auth/refresh:
+    post: {tags: [Authentication], security: [{sessionCookie: []}], responses: {"200": {description: Session refreshed}}}
+  /api/v1/auth/change-password:
+    post: {tags: [Authentication], security: [{sessionCookie: []}], requestBody: {$ref: '#/components/requestBodies/Json'}, responses: {"200": {description: Password changed}}}
+  /api/v1/auth/me:
+    get: {tags: [Authentication], security: [{sessionCookie: []}], responses: {"200": {description: Current user}}}
+  /api/v1/users:
+    get: {tags: [Users], security: [{sessionCookie: []}], responses: {"200": {description: User list}}}
+    post: {tags: [Users], security: [{sessionCookie: []}], requestBody: {$ref: '#/components/requestBodies/Json'}, responses: {"201": {description: User created}}}
+  /api/v1/users/{id}:
+    parameters: [{in: path, name: id, required: true, schema: {type: integer}}]
+    get: {tags: [Users], security: [{sessionCookie: []}], responses: {"200": {description: User detail}}}
+    patch: {tags: [Users], security: [{sessionCookie: []}], requestBody: {$ref: '#/components/requestBodies/Json'}, responses: {"200": {description: User updated}}}
+  /api/v1/users/{id}/permissions:
+    patch: {tags: [Users], security: [{sessionCookie: []}], requestBody: {$ref: '#/components/requestBodies/Json'}, responses: {"200": {description: Permissions updated}}}
+  /api/v1/users/{id}/status:
+    patch: {tags: [Users], security: [{sessionCookie: []}], requestBody: {$ref: '#/components/requestBodies/Json'}, responses: {"200": {description: Status updated}}}
+  /api/v1/products:
+    get: {tags: [Products], security: [{sessionCookie: []}], responses: {"200": {description: Product list}}}
+    post: {tags: [Products], security: [{sessionCookie: []}], requestBody: {$ref: '#/components/requestBodies/Json'}, responses: {"201": {description: Approval request created}}}
+  /api/v1/products/{id}:
+    get: {tags: [Products], security: [{sessionCookie: []}], responses: {"200": {description: Product detail}}}
+  /api/v1/products/{id}/requests:
+    post: {tags: [Products], security: [{sessionCookie: []}], requestBody: {$ref: '#/components/requestBodies/Json'}, responses: {"201": {description: Revision request created}}}
+  /api/v1/products/requests:
+    get: {tags: [Products], security: [{sessionCookie: []}], responses: {"200": {description: Product requests}}}
+  /api/v1/contacts:
+    get: {tags: [Contacts], security: [{sessionCookie: []}], responses: {"200": {description: Contact messages}}}
+  /api/v1/contacts/{id}:
+    get: {tags: [Contacts], security: [{sessionCookie: []}], responses: {"200": {description: Contact detail}}}
+  /api/v1/contents:
+    get: {tags: [Content], security: [{sessionCookie: []}], responses: {"200": {description: Content revisions}}}
+    post: {tags: [Content], security: [{sessionCookie: []}], requestBody: {$ref: '#/components/requestBodies/Json'}, responses: {"201": {description: Content approval request created}}}
+  /api/v1/contents/{id}:
+    get: {tags: [Content], security: [{sessionCookie: []}], responses: {"200": {description: Content revision}}}
+  /api/v1/contents/requests:
+    get: {tags: [Content], security: [{sessionCookie: []}], responses: {"200": {description: Content requests}}}
+  /api/v1/approvals:
+    get: {tags: [Approvals], security: [{sessionCookie: []}], responses: {"200": {description: Approval queue}}}
+  /api/v1/approvals/{id}:
+    get: {tags: [Approvals], security: [{sessionCookie: []}], responses: {"200": {description: Approval detail}}}
+  /api/v1/approvals/{id}/approve:
+    post: {tags: [Approvals], security: [{sessionCookie: []}], responses: {"200": {description: Approved and published}}}
+  /api/v1/approvals/{id}/reject:
+    post: {tags: [Approvals], security: [{sessionCookie: []}], requestBody: {$ref: '#/components/requestBodies/Json'}, responses: {"200": {description: Rejected with reason}}}
+  /api/v1/public/products:
+    get: {tags: [Public], responses: {"200": {description: Published products only}}}
+  /api/v1/public/products/{id}:
+    get: {tags: [Public], responses: {"200": {description: Published product only}}}
+  /api/v1/public/contents:
+    get: {tags: [Public], responses: {"200": {description: Public site contents}}}
+components:
+  securitySchemes:
+    sessionCookie: {type: apiKey, in: cookie, name: azin_session}
+  requestBodies:
+    Json:
+      required: true
+      content:
+        application/json:
+          schema: {type: object, additionalProperties: true}
