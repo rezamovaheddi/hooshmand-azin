@@ -10,24 +10,19 @@ import ThemeSwitcher from "@/components/ThemeSwitcher";
 // - no CTA button in the header (contact lives in the 5 nav items)
 // - language switcher as plain "FA|EN" text — no box
 // - the 5 nav items are exactly centered on the page
-// - transparent over photo heroes, soft blurred surface on light pages / scroll
+// - consistent dark frosted surface across public pages
 
 export default function SiteHeader({ locale }: { locale: Locale }) {
   const l = locale;
-  const pathname = usePathname() ?? `/${l}/`;
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
-
-  const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
-  const overHero =
-    !scrolled &&
-    (normalized === `/${l}/` || /^\/(fa|en|ru)\/products\/[^/]+\/[^/]+\/$/.test(normalized));
+  const overHero = (pathname === `/${l}/` || pathname === `/${l}`) && !scrolled;
 
   const nav = [
     { href: `/${l}/`, label: ui.nav.home[l] },
@@ -37,18 +32,20 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
     { href: `/${l}/contact/`, label: ui.nav.contact[l] },
   ];
 
+  const lightText = true;
   const shell = overHero
-    ? "bg-transparent border-b border-transparent"
-    : "bg-surface/80 border-b border-line backdrop-blur-md";
-  const logoText = overHero ? "text-white" : "text-heading";
-  const navLink = overHero
+    ? "inset-x-0 top-0 bg-transparent border-b border-transparent"
+    : "inset-x-3 top-3 sm:inset-x-5 rounded-2xl border border-white/15 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.22)]";
+  const logoText = lightText ? "text-white" : "text-heading";
+  const navLink = lightText
     ? "text-white/90 hover:text-white"
     : "text-body hover:text-heading";
-  const underline = overHero ? "bg-white" : "bg-cta";
+  const underline = lightText ? "bg-white" : "bg-cta";
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${shell} ${scrolled ? "shadow-1" : ""}`}
+      className={`fixed z-50 transition-all duration-300 ${shell}`}
+      style={overHero ? undefined : { backgroundColor: "color-mix(in srgb, color-mix(in srgb, var(--c-footer) 75%, #080808 25%) 88%, transparent)" }}
     >
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
         <Link href={`/${l}/`} className="flex items-center gap-2" aria-label={ui.brandPlaceholder[l]}>
@@ -97,7 +94,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
             aria-label={ui.search.title[l]}
             title={ui.search.title[l]}
             className={`flex h-9 w-9 items-center justify-center rounded-full transition ${
-              overHero ? "text-white/85 hover:bg-white/10 hover:text-white" : "text-body hover:bg-page hover:text-heading"
+              lightText ? "text-white/85 hover:bg-white/10 hover:text-white" : "text-body hover:bg-page hover:text-heading"
             }`}
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
@@ -105,9 +102,9 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
               <path d="M16 16l4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
             </svg>
           </Link>
-          <ThemeSwitcher locale={l} onHero={overHero} />
+          <ThemeSwitcher locale={l} onHero={lightText} />
           {/* language switcher — plain FA|EN|RU text, no box */}
-          <div className={`flex items-center gap-1 text-sm font-bold ${overHero ? "text-white" : "text-heading"}`}>
+          <div className={`flex items-center gap-1 text-sm font-bold ${lightText ? "text-white" : "text-heading"}`}>
             <Link
               href="/fa/"
               className={`transition ${l === "fa" ? "" : "opacity-55 hover:opacity-100"}`}
@@ -134,24 +131,6 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
           </div>
         </div>
       </div>
-      {/* mobile nav strip */}
-      <nav
-        aria-label={tr(l, "ناوبری موبایل", "Mobile navigation", "Мобильная навигация")}
-        className={`border-t px-4 py-2 md:hidden ${overHero ? "border-white/15" : "border-line"}`}
-      >
-        <ul className="flex items-center gap-5 overflow-x-auto text-sm font-semibold">
-          {nav.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className={`whitespace-nowrap transition ${overHero ? "text-white/90 hover:text-white" : "text-body hover:text-cta"}`}
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </header>
   );
 }

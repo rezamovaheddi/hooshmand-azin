@@ -20,7 +20,7 @@ export default function CategoryShowcase({ locale, items }: { locale: Locale; it
 
   return (
     <div
-      className="flex h-[380px] overflow-hidden sm:h-[440px] md:h-[460px] max-md:grid max-md:grid-cols-2 max-md:overflow-visible max-md:h-auto"
+      className="grid grid-cols-2 gap-3 md:flex md:h-[clamp(340px,34vw,460px)] md:gap-2"
       role="list"
       aria-label={ui.home.categoriesTitle[l]}
     >
@@ -46,8 +46,8 @@ export default function CategoryShowcase({ locale, items }: { locale: Locale; it
                 setActive(null);
               }
             }}
-            className={`group relative block overflow-hidden transition-all duration-500 ease-out max-md:aspect-[4/3] max-md:rounded-2xl grow ${
-              isExpanded ? "md:grow-[3]" : shrink ? "md:grow-[0.72]" : ""
+            className={`group relative block overflow-hidden transition-all duration-500 ease-out min-w-0 rounded-[1.15rem] shadow-lg ring-1 focus-visible:outline-2 focus-visible:outline-[#e3c978] max-md:aspect-[4/5] sm:max-md:aspect-square grow ${
+              isExpanded ? "ring-[#e3c978] md:grow-[3]" : shrink ? "ring-white/20 md:grow-[0.72]" : "ring-white/20"
             }`}
           >
             <img
@@ -60,26 +60,25 @@ export default function CategoryShowcase({ locale, items }: { locale: Locale; it
               className="absolute inset-0 transition-colors duration-500"
               style={{
                 background: isExpanded
-                  ? "linear-gradient(to top, rgba(15,36,24,0.78) 0%, rgba(15,36,24,0.25) 60%)"
-                  : "linear-gradient(to top, rgba(15,36,24,0.62) 0%, rgba(15,36,24,0.18) 65%)",
+                  ? "linear-gradient(to top, rgba(15,36,24,0.96) 0%, rgba(15,36,24,0.55) 50%, transparent 95%)"
+                  : "linear-gradient(to top, rgba(15,36,24,0.92) 0%, rgba(15,36,24,0.48) 40%, transparent 85%)",
               }}
               aria-hidden="true"
             />
-            <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 p-3 text-center">
-              <span
-                className={`font-bold text-white transition-all duration-500 ${isExpanded ? "text-2xl sm:text-3xl" : "text-base sm:text-lg"}`}
-              >
-                {item.name}
-              </span>
-              <span className="text-xs text-white/80">
+            <span className="absolute inset-0 flex flex-col items-start justify-between gap-2 overflow-y-auto p-3 text-white sm:p-4 md:p-2 xl:p-4">
+              <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-xs font-semibold backdrop-blur-md">
                 {l === "fa" ? `${toFaDigits(item.count)} کالا` : `${item.count} ${tr(l, "کالا", "products", "позиций")}`}
               </span>
-              <span
-                className={`overflow-hidden font-semibold text-accent-solid transition-all duration-500 ${
-                  isExpanded ? "mt-2 max-h-8 text-sm opacity-100" : "max-h-0 opacity-0"
-                }`}
-              >
-                {tr(l, "مشاهده محصولات ←", "View products →", "К продукции →")}
+              <span className="w-full text-start [overflow-wrap:anywhere] drop-shadow-md">
+                <span aria-hidden="true" className={`mb-2 block h-0.5 rounded-full bg-[#e3c978] transition-all duration-500 ${isExpanded ? "w-12" : "w-6"}`} />
+                <span className={`block text-balance text-sm font-bold leading-snug sm:text-base xl:text-lg ${isExpanded ? "md:text-2xl xl:text-3xl" : ""}`}>
+                  {item.name}
+                </span>
+                {isExpanded && (
+                  <span className="mt-2 block text-xs font-semibold text-[#ffe49c] sm:text-sm">
+                    {tr(l, "مشاهده محصولات ←", "View products →", "К продукции →")}
+                  </span>
+                )}
               </span>
             </span>
             {shrink && <span className="absolute inset-0 bg-black/25 transition-opacity duration-500" aria-hidden="true" />}

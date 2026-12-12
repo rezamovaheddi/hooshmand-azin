@@ -3,12 +3,6 @@ import { NextResponse } from "next/server";
 import { ADMIN_COOKIE, verifyToken } from "@/lib/auth";
 import { db } from "@/lib/db";
 
-async function requireAdmin(): Promise<boolean> {
-  const store = await cookies();
-  const token = store.get(ADMIN_COOKIE)?.value;
-  return token ? verifyToken(token) : false;
-}
-
 // POST { id, locale, title?, excerpt?, body?, status? } — edit an article's texts
 export async function POST(request: Request) {
   const store = await cookies();
@@ -23,8 +17,17 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ ok: false, error: "bad_input" }, { status: 400 });
+  }
 
-  if (!body.id || !body.locale || (body.locale !== "fa" && body.locale !== "en" && body.locale !== "ru")) {
+  if (!Number.isInteger(body.id) || !body.id || body.id < 1 || (body.locale !== "fa" && body.locale !== "en" && body.locale !== "ru")) {
+    return NextResponse.json({ ok: false, error: "bad_input" }, { status: 400 });
+  }
+  if ((body.title !== undefined && typeof body.title !== "string") ||
+      (body.excerpt !== undefined && typeof body.excerpt !== "string") ||
+      (body.bodyText !== undefined && typeof body.bodyText !== "string") ||
+      (body.status !== undefined && !["Draft", "Review", "Approved", "Published"].includes(body.status))) {
     return NextResponse.json({ ok: false, error: "bad_input" }, { status: 400 });
   }
 
@@ -40,7 +43,7 @@ export async function POST(request: Request) {
   await db.articleTranslation.upsert({
     where: { articleId_locale: { articleId: body.id, locale: body.locale } },
     update: data,
-    create: { articleId: body.id, locale: body.locale, title: data.title ?? "بدون عنوان", status: data.status ?? "Draft" },
+    create: { ...data, articleId: body.id, locale: body.locale, title: data.title ?? "بدون عنوان", status: data.status ?? "Draft" },
   });
 
   await db.auditLog.create({

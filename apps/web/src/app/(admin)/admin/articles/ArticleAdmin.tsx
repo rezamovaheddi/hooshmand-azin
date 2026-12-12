@@ -45,21 +45,21 @@ function ArticleRow({ row }: { row: Row }) {
   async function save() {
     setSaving(true);
     try {
-      await fetch("/api/admin/articles/", {
+      if (!(await fetch("/api/admin/articles/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: row.id, locale: "fa", title: titleFa, excerpt: excerptFa, bodyText: bodyFa, status }),
-      });
-      await fetch("/api/admin/articles/", {
+      })).ok) throw new Error("Save failed");
+      if (!(await fetch("/api/admin/articles/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: row.id, locale: "en", title: titleEn, excerpt: excerptEn, bodyText: bodyEn, status }),
-      });
-      await fetch("/api/admin/articles/", {
+      })).ok) throw new Error("Save failed");
+      if (!(await fetch("/api/admin/articles/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: row.id, locale: "ru", title: titleRu, excerpt: excerptRu, bodyText: bodyRu, status }),
-      });
+      })).ok) throw new Error("Save failed");
       setMsg("ذخیره شد ✓");
     } catch {
       setMsg("خطا در ذخیره");

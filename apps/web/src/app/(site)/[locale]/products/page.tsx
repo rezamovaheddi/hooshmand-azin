@@ -113,7 +113,7 @@ export default async function ProductsHub({
             name: p.translations.find((t) => t.locale === l)?.name ?? p.slug,
             latinName: p.translations.find((t) => t.locale === "en")?.name ?? p.slug,
             categorySlug: p.category.slug,
-            photo: categoryImage(p.category.slug),
+            photo: p.imagePath ?? categoryImage(p.category.slug),
             photoAlt: categoryAlt(p.category.slug, l),
             specs: p.specifications.map((s) =>
               l === "fa" ? s.paramNameFa : l === "ru" ? (s.paramNameRu ?? s.paramNameEn) : s.paramNameEn,

@@ -38,7 +38,7 @@ export default function AdminLoginPage() {
         </div>
         <div className="rounded-2xl border border-white/10 bg-white p-7 shadow-2xl">
           <p className="text-sm leading-6 text-[#5b665e]">
-            دسترسی فقط برای مدیران مجاز — همه ورودها ثبت می‌شود.
+            دسترسی فقط برای مدیران مجاز است.
           </p>
           <div className="mt-5">
             <LoginForm hasMfa={hasMfa} />

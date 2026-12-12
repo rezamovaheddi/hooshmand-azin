@@ -213,7 +213,7 @@ export default async function SearchPage({
                 const t = p.translations.find((x) => x.locale === l);
                 const latinName = p.translations.find((x) => x.locale === "en")?.name ?? p.slug;
                 const categoryName = p.category.translations[0]?.name ?? p.category.slug;
-                const photo = categoryImage(p.category.slug);
+                const photo = p.imagePath ?? categoryImage(p.category.slug);
                 const href = `/${l}/products/${p.category.slug}/${p.slug}/`;
                 return (
                   <li key={p.slug}>
@@ -253,10 +253,10 @@ export default async function SearchPage({
                             <div>
                               <span className="block text-[11px] font-semibold text-muted">
                                 {ui.products.priceLabel[l]}
-                                {p.priceToman ? ` (${ui.products.pricePerTonne[l]})` : ""}
+                                {p.priceToman !== null ? ` (${(p.priceBasis === "kg" ? ui.products.pricePerKg[l] : ui.products.pricePerTonne[l])})` : ""}
                               </span>
                               <span className="text-base font-extrabold text-cta">
-                                {p.priceToman
+                                {p.priceToman !== null
                                   ? `${formatPrice(p.priceToman, l)} ${ui.products.priceUnit[l]}`
                                   : ui.products.priceOnRequest[l]}
                               </span>

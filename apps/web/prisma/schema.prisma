@@ -49,6 +49,8 @@ model Product {
   grade         String?
   packaging     String? // bulk | bags | bigbag
   registrationNumber String? // "شماره درج" shown on product cards
+  imagePath     String?
+  priceBasis    String?
   priceToman    Int?      // display price per tonne in Toman; null => "price on request" (owner's model)
   storage       String?
   moq           String?

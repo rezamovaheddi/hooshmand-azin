@@ -42,12 +42,12 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
 
   return (
     <div className="home-continuum relative overflow-hidden">
-      {/* THE ONE CONTINUOUS PHOTO — top slice = hero, tail flows to the footer */}
       <img
         src={images.hero}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover object-top"
+        className="absolute inset-x-0 top-[-75svh] h-[calc(100%+75svh)] w-full object-cover object-top"
+        sizes="100vw"
         fetchPriority="high"
       />
       <div
@@ -55,9 +55,7 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
         style={{ background: "linear-gradient(100deg, var(--c-hero-tint-from) 0%, var(--c-hero-tint-from) 45%, var(--c-hero-tint-to) 100%)" }}
         aria-hidden="true"
       />
-      {/* top scrim — overlay header readability */}
       <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" aria-hidden="true" />
-      {/* gentle readability scrim over the content zone — texture stays visible */}
       <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/45 via-black/20 to-transparent" aria-hidden="true" />
 
       {/* FULL-SCREEN HERO — glass over the continuum */}
@@ -99,7 +97,6 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
         </Link>
       </section>
 
-      {/* PRODUCTS SHOWCASE — Shazam-style horizontal swipe, glass over the continuum */}
       <section
         id="products-showcase"
         className="relative flex min-h-svh scroll-mt-20 flex-col justify-center overflow-hidden border-y border-white/10 bg-white/[0.04] py-16 sm:py-20"
@@ -120,7 +117,7 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
               name: p.translations[0]?.name ?? p.slug,
               subtitle: p.translations[0]?.shortIntro ?? null,
               categoryName: p.category?.translations[0]?.name ?? null,
-              photo: categoryImage(p.category?.slug ?? "other"),
+              photo: p.imagePath ?? categoryImage(p.category?.slug ?? "other"),
               alt: p.translations[0]?.name ?? p.slug,
               registrationNumber: p.registrationNumber,
             }))}
@@ -128,7 +125,6 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
         </div>
       </section>
 
-      {/* CATEGORIES — glass panel over the continuum */}
       <section
         id="cats"
         className="relative scroll-mt-20 border-y border-white/10 bg-white/[0.04] py-20 sm:py-24"
@@ -136,11 +132,11 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
       >
         <div className="pointer-events-none absolute inset-0 bg-white/[0.06]" aria-hidden="true" />
         <Reveal className="relative z-10 mx-auto max-w-6xl px-4">
-          <h2 id="cats-title" className="text-center text-2xl font-bold text-white sm:text-3xl">
+          <h2 id="cats-title" className="flex items-center justify-center gap-4 text-2xl font-bold text-white sm:text-3xl before:h-px before:w-14 before:bg-gradient-to-r before:from-transparent before:to-[#e3c978] rtl:before:rotate-180 after:h-px after:w-14 after:bg-gradient-to-l after:from-transparent after:to-[#e3c978] rtl:after:rotate-180">
             {ui.home.categoriesTitle[l]}
           </h2>
         </Reveal>
-        <Reveal className="relative z-10 mt-10">
+        <Reveal className="relative z-10 mt-7 px-4 sm:mt-10 lg:px-8">
           <CategoryShowcase
             locale={l}
             items={categories.map((c) => ({
@@ -153,6 +149,7 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
           />
         </Reveal>
       </section>
+
 
       {/* INTRO — split panel: feed photo on the physical left, who-we-are on the right */}
       <section className="relative scroll-mt-20 border-y border-white/10 bg-white/[0.04] py-16 sm:py-20" aria-labelledby="intro-title">

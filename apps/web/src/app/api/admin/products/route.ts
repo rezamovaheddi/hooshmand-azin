@@ -3,12 +3,6 @@ import { NextResponse } from "next/server";
 import { ADMIN_COOKIE, verifyToken } from "@/lib/auth";
 import { db } from "@/lib/db";
 
-async function requireAdmin(): Promise<boolean> {
-  const store = await cookies();
-  const token = store.get(ADMIN_COOKIE)?.value;
-  return token ? verifyToken(token) : false;
-}
-
 // Build a latin kebab-case slug from a product name.
 const FA_TO_EN: Record<string, string> = {
   "کنجاله سویا": "soybean-meal",
@@ -64,7 +58,7 @@ export async function POST(request: Request) {
 
   let body: {
     id?: number; locale?: string; name?: string; shortIntro?: string; status?: string;
-    priceToman?: number | null;
+    priceToman?: number | null; priceBasis?: string | null;
     create?: boolean; nameFa?: string; shortIntroFa?: string; categorySlug?: string; isDemo?: boolean;
   };
   try {
@@ -72,6 +66,18 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ ok: false, error: "bad_input" }, { status: 400 });
+  }
+  if ((body.name !== undefined && typeof body.name !== "string") ||
+      (body.shortIntro !== undefined && typeof body.shortIntro !== "string") ||
+      (body.nameFa !== undefined && typeof body.nameFa !== "string") ||
+      (body.shortIntroFa !== undefined && typeof body.shortIntroFa !== "string") ||
+      (body.categorySlug !== undefined && typeof body.categorySlug !== "string")) {
+    return NextResponse.json({ ok: false, error: "bad_input" }, { status: 400 });
+  }
+
+  if (body.priceToman != null && (!["ton","kg"].includes(body.priceBasis ?? "") || !Number.isInteger(body.priceToman) || body.priceToman > 2147483647)) return NextResponse.json({ok:false,error:"bad_price"}, {status:400});
 
   // ---------- CREATE branch (new product) ----------
   if (body.create === true) {
@@ -98,7 +104,7 @@ export async function POST(request: Request) {
     }
     const slug = await uniqueSlug(slugify(nameFa));
     const created = await db.product.create({
-      data: { slug, categoryId: cat.id, status: body.status ?? "Draft", isDemo: body.isDemo === true, priceToman },
+      data: { slug, categoryId: cat.id, status: body.status ?? "Draft", isDemo: body.isDemo === true, priceBasis: priceToman === null ? null : body.priceBasis, priceToman },
     });
     await db.productTranslation.create({
       data: { productId: created.id, locale: "fa", name: nameFa, shortIntro: shortIntroFa || null, status: body.status ?? "Draft" },
@@ -140,13 +146,13 @@ export async function POST(request: Request) {
   await db.productTranslation.upsert({
     where: { productId_locale: { productId: body.id, locale: body.locale } },
     update: data,
-    create: { productId: body.id, locale: body.locale, name: data.name ?? "بدون نام", status: data.status ?? "Draft" },
+    create: { ...data, productId: body.id, locale: body.locale, name: data.name ?? "بدون نام", status: data.status ?? "Draft" },
   });
 
   if (body.status || priceToman !== undefined) {
     await db.product.update({
       where: { id: body.id },
-      data: { ...(body.status ? { status: body.status } : {}), ...(priceToman !== undefined ? { priceToman } : {}) },
+      data: { ...(body.status ? { status: body.status } : {}), ...(priceToman !== undefined ? { priceToman, priceBasis: priceToman === null ? null : body.priceBasis } : {}) },
     });
   }
 

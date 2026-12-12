@@ -130,6 +130,7 @@ export const ui = {
     chooseCategory: { fa: "انتخاب دسته", en: "Choose category", ru: "Выбрать категорию" },
     nameFaLabel: { fa: "نام فارسی", en: "Persian name", ru: "Имя (FA)" },
     priceLabel: { fa: "قیمت", en: "Price", ru: "Цена" },
+    pricePerKg: { fa: "هر کیلوگرم", en: "per kilogram", ru: "за килограмм" },
     pricePerTonne: { fa: "هر تن", en: "per tonne", ru: "за тонну" },
     priceUnit: { fa: "تومان", en: "Toman", ru: "томан" },
     priceOnRequest: { fa: "استعلام قیمت", en: "Price on request", ru: "Цена по запросу" },

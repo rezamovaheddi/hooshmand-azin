@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
-import { db } from "@/lib/db";
 
 // Admin dashboard — protected (middleware + server-side check).
 // 2026-11-29 redesign: stats + quick actions in the brand shell.
@@ -8,11 +7,21 @@ import { db } from "@/lib/db";
 export default async function AdminDashboard() {
   if (!(await requireAdmin())) redirect("/admin/login");
 
-  const [products, messages, articles] = await Promise.all([
-    db.product.count(),
-    db.contactMessage.count(),
-    db.article.count(),
-  ]);
+  let products = 0;
+  let messages = 0;
+  let articles = 0;
+  let databaseAvailable = true;
+  try {
+    const { db } = await import("@/lib/db");
+    [products, messages, articles] = await Promise.all([
+      db.product.count(),
+      db.contactMessage.count(),
+      db.article.count(),
+    ]);
+  } catch (error) {
+    databaseAvailable = false;
+    console.error("Admin dashboard database unavailable", error);
+  }
 
   const actions = [
     {
@@ -52,7 +61,7 @@ export default async function AdminDashboard() {
     {
       href: "/admin/messages",
       title: "پیام‌های تماس",
-      desc: `${messages} پیام دریافتی از فرم تماس سایت`,
+      desc: databaseAvailable ? `${messages} پیام دریافتی از فرم تماس سایت` : "پیام‌های دریافتی از فرم تماس سایت",
       icon: (
         <svg viewBox="0 0 20 20" fill="none" className="h-6 w-6">
           <rect x="2.5" y="4" width="15" height="12" rx="2" stroke="currentColor" strokeWidth="1.5" />
@@ -72,6 +81,11 @@ export default async function AdminDashboard() {
     <main className="mx-auto max-w-5xl p-6 lg:p-10">
       <header>
         <h1 className="text-2xl font-extrabold text-[#1d2420]">داشبورد</h1>
+        {!databaseAvailable && (
+          <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+            اتصال پایگاه‌داده برقرار نیست. آمار و بخش‌های مدیریتی تا رفع مشکل در دسترس نیستند.
+          </p>
+        )}
         <p className="mt-1.5 text-sm leading-6 text-[#5b665e]">
           هر تغییری که ذخیره کنید بلافاصله روی سایت اعمال می‌شود — فقط داده عوض می‌شود و طراحی و
           ریسپانسیو توسط سیستم مدیریت می‌شود.
@@ -82,7 +96,7 @@ export default async function AdminDashboard() {
         {stats.map((s) => (
           <div key={s.label} className="rounded-2xl border border-[#e3e8e3] bg-white p-5 text-center shadow-sm">
             <dt className="text-xs font-semibold text-[#5b665e]">{s.label}</dt>
-            <dd className="mt-1 text-2xl font-extrabold text-[#143824]">{s.value.toLocaleString("fa-IR")}</dd>
+            <dd className="mt-1 text-2xl font-extrabold text-[#143824]">{databaseAvailable ? s.value.toLocaleString("fa-IR") : "—"}</dd>
           </div>
         ))}
       </dl>
