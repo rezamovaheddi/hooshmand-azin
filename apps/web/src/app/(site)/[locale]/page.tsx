@@ -145,6 +145,11 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
               photo: categoryImage(c.slug),
               alt: categoryAlt(c.slug, l),
               count: c.products.length,
+              products: products.filter(p => p.categoryId === c.id).map(p => ({
+                slug: p.slug,
+                name: p.translations[0]?.name ?? p.slug,
+                photo: p.imagePath ?? categoryImage(c.slug),
+              })),
             }))}
           />
         </Reveal>

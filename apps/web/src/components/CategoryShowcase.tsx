@@ -9,7 +9,7 @@ import { ui, toFaDigits, tr, type Locale } from "@/lib/i18n";
 // tapping a square expands it and shrinks the rest — smooth 500ms transitions.
 // Desktop: single row of squares (flex-grow animation). Mobile: 2-col grid.
 
-type Item = { slug: string; name: string; photo: string; alt: string; count: number };
+type Item = { slug: string; name: string; photo: string; alt: string; count: number; products?: { slug: string; name: string; photo: string }[] };
 
 export default function CategoryShowcase({ locale, items }: { locale: Locale; items: Item[] }) {
   const l = locale;
@@ -19,6 +19,7 @@ export default function CategoryShowcase({ locale, items }: { locale: Locale; it
   const expanded = hovered ?? active;
 
   return (
+    <div onMouseLeave={() => setHovered(null)}>
     <div
       className="grid grid-cols-2 gap-3 md:flex md:h-[clamp(340px,34vw,460px)] md:gap-2"
       role="list"
@@ -34,9 +35,7 @@ export default function CategoryShowcase({ locale, items }: { locale: Locale; it
             role="listitem"
             aria-label={`${item.name} — ${l === "fa" ? toFaDigits(item.count) + " کالا" : item.count + " " + tr(l, "کالا", "products", "позиций")}`}
             onMouseEnter={() => setHovered(i)}
-            onMouseLeave={() => setHovered(null)}
             onFocus={() => setHovered(i)}
-            onBlur={() => setHovered(null)}
             onClick={(e) => {
               // first tap (touch) expands the square; a second tap navigates
               if (active !== i) {
@@ -85,6 +84,21 @@ export default function CategoryShowcase({ locale, items }: { locale: Locale; it
           </Link>
         );
       })}
+    </div>
+    {expanded !== null && items[expanded]?.products && (
+      <section className="mt-4 rounded-2xl border border-white/20 bg-black/35 p-5 text-white backdrop-blur-md" aria-label={items[expanded].name}>
+        <h3 className="mb-4 font-bold">{items[expanded].name}</h3>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {items[expanded].products!.map(product => (
+            <Link key={product.slug} href={`/${l}/products/${items[expanded].slug}/${product.slug}/`} className="flex items-center gap-3 rounded-xl border border-white/15 p-2 transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white">
+              <img src={product.photo} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+              <span className="text-sm font-semibold">{product.name}</span>
+            </Link>
+          ))}
+        </div>
+        {items[expanded].products!.length === 0 && <p className="text-sm">{tr(l, "هنوز محصولی در این دسته ثبت نشده است.", "No products in this category yet.", "В этой категории пока нет товаров.")}</p>}
+      </section>
+    )}
     </div>
   );
 }

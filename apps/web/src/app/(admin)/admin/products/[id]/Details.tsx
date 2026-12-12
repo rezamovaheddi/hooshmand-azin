@@ -9,6 +9,8 @@ type Props = {
   fallback: string;
   amount: number | null;
   basis: string | null;
+  categoryId: number;
+  categories: {id:number;name:string}[];
 };
 
 function SaveButton({ busy }: { busy: boolean }) {
@@ -43,7 +45,7 @@ async function preparePhoto(file: File) {
   } finally { URL.revokeObjectURL(url); }
 }
 
-export default function Details({save,image,fallback,amount,basis}: Props) {
+export default function Details({save,image,fallback,amount,basis,categoryId,categories}: Props) {
   const [priced,setPriced] = useState(amount !== null);
   const [selected,setSelected] = useState(image ?? "");
   const [upload,setUpload] = useState("");
@@ -52,6 +54,11 @@ export default function Details({save,image,fallback,amount,basis}: Props) {
   const card = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7";
   const field = "mt-2 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5";
   return <form action={save} className="space-y-5 text-slate-800">
+    <label className={card + " block font-bold"}>دسته‌بندی محصول
+      <select name="categoryId" required defaultValue={categoryId} className={field}>
+        {categories.map(category=><option key={category.id} value={category.id}>{category.name}</option>)}
+      </select>
+    </label>
     <input type="hidden" name="image" value={selected}/>
     <input type="hidden" name="upload" value={upload.split(",")[1] ?? ""}/>
     <div className="grid items-start gap-5 lg:grid-cols-[3fr_2fr]">
