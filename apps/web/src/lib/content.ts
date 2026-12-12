@@ -34,24 +34,24 @@ export type SiteImages = {
 
 const DEMO_CONTACT: Record<Locale, ContactInfo> = {
   fa: {
-    phone: "+98 21 0000 0000",
-    mobile: "+98 912 000 0000",
+    phone: "021 8874 7166",
+    mobile: "",
     email: "info@agrifeed-demo.ir",
-    address: "نشانی نمونه — تهران، پس از تأیید مالک جایگزین می‌شود",
+    address: "تهران، سهروردی، خیابان میرزایی زینالی، خیابان عشوری، پلاک ۴۰",
     hours: "شنبه تا پنجشنبه، ۹ تا ۱۷",
   },
   en: {
-    phone: "+98 21 0000 0000",
-    mobile: "+98 912 000 0000",
+    phone: "021 8874 7166",
+    mobile: "",
     email: "info@agrifeed-demo.ir",
-    address: "Sample address — Tehran, replaced after owner approval",
+    address: "No. 40, Ashouri St., Mirzaei Zeinali St., Sohravardi, Tehran",
     hours: "Saturday–Thursday, 9–17",
   },
   ru: {
-    phone: "+98 21 0000 0000",
-    mobile: "+98 912 000 0000",
+    phone: "021 8874 7166",
+    mobile: "",
     email: "info@agrifeed-demo.ir",
-    address: "Образец адреса — Тегеран, заменяется после утверждения владельцем",
+    address: "Тегеран, Сохреварди, ул. Мирзаи Зейнали, ул. Ашури, дом 40",
     hours: "Суббота–четверг, 9:00–17:00",
   },
 };
