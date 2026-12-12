@@ -32,7 +32,7 @@ export default function CategoryShowcase({ locale, items }: { locale: Locale; it
             role="listitem"
             onMouseEnter={() => setHovered(i)}
             onFocus={() => setHovered(i)}
-            className={`group relative block overflow-hidden transition-all duration-500 ease-out min-w-0 rounded-[1.15rem] shadow-lg ring-1 focus-visible:outline-2 focus-visible:outline-[#e3c978] max-md:aspect-[4/5] sm:max-md:aspect-square grow ${
+            className={`group relative block overflow-hidden transition-all duration-500 ease-out min-w-0 rounded-sm shadow-lg ring-1 focus-visible:outline-2 focus-visible:outline-[#e3c978] max-md:aspect-[4/5] sm:max-md:aspect-square grow ${
               isExpanded ? "ring-[#e3c978] md:grow-[3]" : shrink ? "ring-white/20 md:grow-[0.72]" : "ring-white/20"
             }`}
           >
@@ -51,13 +51,13 @@ export default function CategoryShowcase({ locale, items }: { locale: Locale; it
               }}
               aria-hidden="true"
             />
-            <Link href={`/${l}/products/?category=${encodeURIComponent(item.slug)}`} className="absolute inset-0 z-10 rounded-[1.15rem] focus-visible:outline-2 focus-visible:outline-[#e3c978]" aria-label={item.name} />
+            <Link href={`/${l}/products/?category=${encodeURIComponent(item.slug)}`} className="absolute inset-0 z-10 rounded-sm focus-visible:outline-2 focus-visible:outline-[#e3c978]" aria-label={item.name} />
             <span className="pointer-events-none absolute inset-0 flex flex-col items-start justify-between gap-2 overflow-y-auto p-3 text-white sm:p-4 md:p-2 xl:p-4">
-              <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-xs font-semibold backdrop-blur-md">
+              <span className="rounded-sm border border-white/25 bg-black/45 px-2.5 py-1 text-xs font-semibold backdrop-blur-md">
                 {l === "fa" ? `${toFaDigits(item.count)} کالا` : `${item.count} ${tr(l, "کالا", "products", "позиций")}`}
               </span>
               <span className="w-full text-start [overflow-wrap:anywhere] drop-shadow-md">
-                <span aria-hidden="true" className={`mb-2 block h-0.5 rounded-full bg-[#e3c978] transition-all duration-500 ${isExpanded ? "w-12" : "w-6"}`} />
+                <span aria-hidden="true" className={`mb-2 block h-0.5 rounded-sm bg-[#e3c978] transition-all duration-500 ${isExpanded ? "w-12" : "w-6"}`} />
                 <span className={`block text-balance text-sm font-bold leading-snug sm:text-base xl:text-lg ${isExpanded ? "md:text-2xl xl:text-3xl" : ""}`}>
                   {item.name}
                 </span>

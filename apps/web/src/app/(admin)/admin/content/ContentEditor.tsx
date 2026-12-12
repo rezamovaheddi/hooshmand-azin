@@ -12,12 +12,12 @@ type ContentState = Record<"fa" | "en" | "ru", SiteContent>;
 type Category = { slug: string; name: string };
 
 const inputCls =
-  "mt-1.5 w-full rounded-lg border border-[#d7dcd7] bg-white p-2.5 text-sm text-[#1d2420] transition focus:border-[#143824] focus:outline-none";
+  "mt-1.5 w-full rounded-sm border border-[#d7dcd7] bg-white p-2.5 text-sm text-[#1d2420] transition focus:border-[#143824] focus:outline-none";
 const labelCls = "block text-xs font-bold text-[#41504a]";
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-[#e3e8e3] bg-white p-5 shadow-sm">
+    <section className="rounded-sm border border-[#e3e8e3] bg-white p-5 shadow-sm">
       <h2 className="text-sm font-extrabold text-[#1d2420]">{title}</h2>
       {hint && <p className="mt-1 text-xs leading-5 text-[#5b665e]">{hint}</p>}
       <div className="mt-4">{children}</div>
@@ -101,14 +101,14 @@ export default function ContentEditor({
 
   function ImageSlot({ slot, label, current }: { slot: string; label: string; current: string }) {
     return (
-      <div className="overflow-hidden rounded-xl border border-[#e3e8e3] bg-white">
+      <div className="overflow-hidden rounded-sm border border-[#e3e8e3] bg-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={current} alt={label} className="h-32 w-full border-b border-[#e3e8e3] object-cover" />
         <div className="p-3">
           <p className="text-xs font-bold text-[#1d2420]">{label}</p>
           <p className="mt-0.5 truncate text-[10px] text-[#8a958d]" dir="ltr">{current}</p>
           <label
-            className="mt-2.5 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#d7dcd7] px-3 py-1.5 text-xs font-semibold text-[#41504a] transition hover:border-[#143824] hover:text-[#143824]"
+            className="mt-2.5 inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#d7dcd7] px-3 py-1.5 text-xs font-semibold text-[#41504a] transition hover:border-[#143824] hover:text-[#143824]"
           >
             {uploading === slot ? "در حال بارگذاری…" : "تغییر تصویر"}
             <input
@@ -138,7 +138,7 @@ export default function ContentEditor({
             type="button"
             onClick={() => setTab(t)}
             aria-pressed={tab === t}
-            className={`rounded-full px-4 py-2 text-sm font-bold transition ${
+            className={`rounded-sm px-4 py-2 text-sm font-bold transition ${
               tab === t
                 ? "bg-[#143824] text-white shadow-sm"
                 : "border border-[#d7dcd7] bg-white text-[#41504a] hover:border-[#143824]"
@@ -231,7 +231,7 @@ export default function ContentEditor({
             type="button"
             onClick={save}
             disabled={saving || uploading !== null}
-            className="rounded-xl bg-[#143824] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-60"
+            className="rounded-sm bg-[#143824] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-60"
           >
             {saving ? "در حال ذخیره…" : "ذخیره تغییرات"}
           </button>

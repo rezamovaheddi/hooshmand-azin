@@ -69,11 +69,11 @@ function ArticleRow({ row }: { row: Row }) {
   }
 
   const inputCls =
-    "mt-1 w-full rounded-lg border border-[#d7dcd7] bg-white p-2 text-sm text-[#1d2420] transition focus:border-[#143824] focus:outline-none";
+    "mt-1 w-full rounded-sm border border-[#d7dcd7] bg-white p-2 text-sm text-[#1d2420] transition focus:border-[#143824] focus:outline-none";
   const labelCls = "text-xs font-bold text-[#41504a]";
 
   return (
-    <li className="rounded-2xl border border-[#e3e8e3] bg-white shadow-sm">
+    <li className="rounded-sm border border-[#e3e8e3] bg-white shadow-sm">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -85,7 +85,7 @@ function ArticleRow({ row }: { row: Row }) {
           <span className="mt-0.5 block truncate text-[11px] text-[#8a958d]" dir="ltr">{row.slug}</span>
         </span>
         <span className="flex shrink-0 items-center gap-2">
-          <span className={`rounded-full px-3 py-1 text-xs font-bold ${status === "Approved" ? "bg-[#e2f0e8] text-[#1c5a3b]" : "bg-[#fdf3dc] text-[#8a6a12]"}`}>
+          <span className={`rounded-sm px-3 py-1 text-xs font-bold ${status === "Approved" ? "bg-[#e2f0e8] text-[#1c5a3b]" : "bg-[#fdf3dc] text-[#8a6a12]"}`}>
             {STATUS_LABEL[status] ?? status}
           </span>
           <svg viewBox="0 0 20 20" fill="none" className={`h-4 w-4 text-[#8a958d] transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true">
@@ -103,7 +103,7 @@ function ArticleRow({ row }: { row: Row }) {
                 ["Русский", titleRu, setTitleRu, excerptRu, setExcerptRu, bodyRu, setBodyRu, true],
               ] as const
             ).map(([label, title, setTitle, excerpt, setExcerpt, body, setBody, ltr]) => (
-              <div key={label} className="rounded-xl border border-[#eef1ee] p-3.5">
+              <div key={label} className="rounded-sm border border-[#eef1ee] p-3.5">
                 <p className="mb-2 text-xs font-extrabold text-[#143824]">{label}</p>
                 <label className={labelCls}>عنوان</label>
                 <input dir={ltr ? "ltr" : undefined} className={inputCls} value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -117,7 +117,7 @@ function ArticleRow({ row }: { row: Row }) {
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <div>
               <label className={labelCls}>وضعیت</label>
-              <select className="mt-1 rounded-lg border border-[#d7dcd7] bg-white p-2 text-sm focus:border-[#143824] focus:outline-none" value={status} onChange={(e) => setStatus(e.target.value)}>
+              <select className="mt-1 rounded-sm border border-[#d7dcd7] bg-white p-2 text-sm focus:border-[#143824] focus:outline-none" value={status} onChange={(e) => setStatus(e.target.value)}>
                 {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
               </select>
             </div>
@@ -125,7 +125,7 @@ function ArticleRow({ row }: { row: Row }) {
               type="button"
               onClick={save}
               disabled={saving}
-              className="mt-5 rounded-xl bg-[#143824] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-60"
+              className="mt-5 rounded-sm bg-[#143824] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-60"
             >
               {saving ? "…" : "ذخیره هر سه زبان"}
             </button>
@@ -154,7 +154,7 @@ export default function ArticleAdmin({ rows }: { rows: Row[] }) {
           onChange={(e) => setQ(e.target.value)}
           placeholder="جستجوی عنوان…"
           aria-label="جستجوی مقالات"
-          className="w-full max-w-xs rounded-xl border border-[#d7dcd7] bg-white p-2.5 text-sm transition focus:border-[#143824] focus:outline-none"
+          className="w-full max-w-xs rounded-sm border border-[#d7dcd7] bg-white p-2.5 text-sm transition focus:border-[#143824] focus:outline-none"
         />
         <span className="text-xs font-semibold text-[#8a958d]">
           {filtered.length.toLocaleString("fa-IR")} از {rows.length.toLocaleString("fa-IR")} مقاله
@@ -163,7 +163,7 @@ export default function ArticleAdmin({ rows }: { rows: Row[] }) {
       <ul className="mt-4 space-y-3">
         {filtered.map((row) => <ArticleRow key={row.id} row={row} />)}
         {filtered.length === 0 && (
-          <li className="rounded-2xl border border-dashed border-[#cfd6cf] bg-white p-8 text-center text-sm text-[#5b665e]">
+          <li className="rounded-sm border border-dashed border-[#cfd6cf] bg-white p-8 text-center text-sm text-[#5b665e]">
             نتیجه‌ای یافت نشد.
           </li>
         )}

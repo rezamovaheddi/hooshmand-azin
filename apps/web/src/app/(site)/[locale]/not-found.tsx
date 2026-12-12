@@ -14,7 +14,7 @@ export default function LocaleNotFound() {
       <p className="mt-2 text-body">{ui.notFound.body[l]}</p>
       <Link
         href={`/${l}/`}
-        className="mt-6 inline-block rounded-full bg-cta px-6 py-3 font-semibold text-white transition hover:bg-cta-hover"
+        className="mt-6 inline-block rounded-sm bg-cta px-6 py-3 font-semibold text-white transition hover:bg-cta-hover"
       >
         {ui.notFound.home[l]}
       </Link>

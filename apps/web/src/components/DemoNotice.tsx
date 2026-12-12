@@ -4,7 +4,7 @@ import { ui, type Locale } from "@/lib/i18n";
 export default function DemoNotice({ locale }: { locale: Locale }) {
   const l = locale;
   return (
-    <p className="rounded-lg border border-line bg-page px-4 py-2 text-sm text-muted">
+    <p className="rounded-sm border border-line bg-page px-4 py-2 text-sm text-muted">
       <span aria-hidden="true">⚠ </span>
       {ui.demoNotice[l]}
     </p>

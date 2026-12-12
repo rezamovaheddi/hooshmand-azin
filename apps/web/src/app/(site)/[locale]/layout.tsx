@@ -59,7 +59,7 @@ export default async function LocaleLayout({
       <body>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[600] focus:rounded-lg focus:bg-surface focus:p-3 focus:shadow-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[600] focus:rounded-sm focus:bg-surface focus:p-3 focus:shadow-2"
         >
           {tr(l, "پرش به محتوای اصلی", "Skip to main content", "Перейти к основному содержимому")}
         </a>
@@ -70,7 +70,7 @@ export default async function LocaleLayout({
           {/* language switch — sr-only until focused, so keyboard users see it (WCAG 2.4.7), same pattern as the skip link */}
           <Link
             href={`/${l === "en" ? "fa" : "en"}/`}
-            className="sr-only focus:not-sr-only focus:absolute focus:end-4 focus:bottom-4 focus:z-[600] focus:rounded-lg focus:bg-surface focus:p-3 focus:shadow-2"
+            className="sr-only focus:not-sr-only focus:absolute focus:end-4 focus:bottom-4 focus:z-[600] focus:rounded-sm focus:bg-surface focus:p-3 focus:shadow-2"
           >
             {l === "en" ? "فارسی" : "English"}
           </Link>

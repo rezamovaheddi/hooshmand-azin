@@ -124,12 +124,12 @@ export default async function SearchPage({
                 name="q"
                 defaultValue={q}
                 placeholder={ui.search.placeholder[l]}
-                className="w-full rounded-full border border-line bg-surface py-4 pe-5 ps-13 text-base text-heading shadow-1 transition placeholder:text-muted focus:border-cta focus:outline-none"
+                className="w-full rounded-sm border border-line bg-surface py-4 pe-5 ps-13 text-base text-heading shadow-1 transition placeholder:text-muted focus:border-cta focus:outline-none"
               />
             </div>
             <button
               type="submit"
-              className="rounded-full bg-cta px-9 py-4 text-sm font-bold text-white shadow-1 transition hover:bg-cta-hover"
+              className="rounded-sm bg-cta px-9 py-4 text-sm font-bold text-white shadow-1 transition hover:bg-cta-hover"
             >
               {ui.search.submit[l]}
             </button>
@@ -149,7 +149,7 @@ export default async function SearchPage({
               <Link
                 key={c.slug}
                 href={`/${l}/search/?q=${encodeURIComponent(c.translations[0]?.name ?? c.slug)}`}
-                className="rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-semibold text-body transition hover:border-cta hover:text-cta"
+                className="rounded-sm border border-line bg-surface px-4 py-1.5 text-xs font-semibold text-body transition hover:border-cta hover:text-cta"
               >
                 {c.translations[0]?.name ?? c.slug}
               </Link>
@@ -180,8 +180,8 @@ export default async function SearchPage({
           )}
 
           {products.length === 0 ? (
-            <div className="mt-10 rounded-3xl border border-dashed border-line bg-page p-10 text-center sm:p-14">
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-line bg-surface text-accent-text">
+            <div className="mt-10 rounded-sm border border-dashed border-line bg-page p-10 text-center sm:p-14">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-sm border border-line bg-surface text-accent-text">
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true">
                   <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.7" />
                   <path d="M16 16l4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -194,7 +194,7 @@ export default async function SearchPage({
                   <Link
                     key={c.slug}
                     href={`/${l}/search/?q=${encodeURIComponent(c.translations[0]?.name ?? c.slug)}`}
-                    className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-body transition hover:border-cta hover:text-cta"
+                    className="rounded-sm border border-line bg-surface px-4 py-2 text-sm font-semibold text-body transition hover:border-cta hover:text-cta"
                   >
                     {c.translations[0]?.name ?? c.slug}
                   </Link>
@@ -202,7 +202,7 @@ export default async function SearchPage({
               </div>
               <Link
                 href={`/${l}/contact/`}
-                className="mt-7 inline-block rounded-full bg-cta px-7 py-3 text-sm font-bold text-white transition hover:bg-cta-hover"
+                className="mt-7 inline-block rounded-sm bg-cta px-7 py-3 text-sm font-bold text-white transition hover:bg-cta-hover"
               >
                 {ui.cta.contact[l]}
               </Link>
@@ -219,7 +219,7 @@ export default async function SearchPage({
                   <li key={p.slug}>
                     <Link
                       href={href}
-                      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-1 transition duration-300 hover:-translate-y-1 hover:border-accent-solid/60 hover:shadow-3"
+                      className="group flex h-full flex-col overflow-hidden rounded-sm border border-line bg-surface shadow-1 transition duration-300 hover:-translate-y-1 hover:border-accent-solid/60 hover:shadow-3"
                     >
                       <div className="relative aspect-[4/3] overflow-hidden">
                         <img
@@ -229,11 +229,11 @@ export default async function SearchPage({
                           decoding="async"
                           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
-                        <span className="absolute start-3 top-3 rounded-full bg-black/55 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                        <span className="absolute start-3 top-3 rounded-sm bg-black/55 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
                           {categoryName}
                         </span>
                         {p.isDemo && (
-                          <span className="absolute end-3 top-3 rounded-full bg-badge-bg px-2.5 py-1 text-[10px] font-bold text-badge-text">
+                          <span className="absolute end-3 top-3 rounded-sm bg-badge-bg px-2.5 py-1 text-[10px] font-bold text-badge-text">
                             DEMO
                           </span>
                         )}

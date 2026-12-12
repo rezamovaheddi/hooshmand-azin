@@ -20,7 +20,7 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-sm">
         <div className="mb-7 text-center">
           <span
-            className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/25"
+            className="mx-auto flex h-14 w-14 items-center justify-center rounded-sm bg-white/10 ring-1 ring-white/25"
             aria-hidden="true"
           >
             <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none">
@@ -36,7 +36,7 @@ export default function AdminLoginPage() {
           <h1 className="mt-4 text-xl font-extrabold text-white">هوشمند آذین</h1>
           <p className="mt-1 text-xs text-white/60">پنل مدیریت محتوا</p>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-white p-7 shadow-2xl">
+        <div className="rounded-sm border border-white/10 bg-white p-7 shadow-2xl">
           <p className="text-sm leading-6 text-[#5b665e]">
             دسترسی فقط برای مدیران مجاز است.
           </p>

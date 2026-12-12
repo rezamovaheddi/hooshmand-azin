@@ -87,13 +87,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link
               href={`/${l}/products/`}
-              className="inline-block rounded-full bg-accent-solid px-8 py-3.5 font-bold text-heading transition hover:scale-[1.03]"
+              className="inline-block rounded-sm bg-accent-solid px-8 py-3.5 font-bold text-heading transition hover:scale-[1.03]"
             >
               {ui.cta.allProducts[l]}
             </Link>
             <Link
               href={`/${l}/contact/`}
-              className="inline-block rounded-full border border-white/35 px-8 py-3.5 font-bold text-white transition hover:border-white hover:bg-white/10"
+              className="inline-block rounded-sm border border-white/35 px-8 py-3.5 font-bold text-white transition hover:border-white hover:bg-white/10"
             >
               {ui.cta.contact[l]}
             </Link>
@@ -129,7 +129,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </div>
             <Link
               href={`/${l}/products/`}
-              className="group mt-8 inline-flex items-center gap-2 rounded-full bg-cta px-7 py-3 text-sm font-bold text-white transition hover:bg-cta-hover"
+              className="group mt-8 inline-flex items-center gap-2 rounded-sm bg-cta px-7 py-3 text-sm font-bold text-white transition hover:bg-cta-hover"
             >
               {ui.cta.allProducts[l]}
               <span className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true">
@@ -138,7 +138,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </Link>
           </Reveal>
           <Reveal delay={120}>
-            <div className="relative overflow-hidden rounded-3xl border border-line shadow-3">
+            <div className="relative overflow-hidden rounded-sm border border-line shadow-3">
               <img
                 src={feedPhoto}
                 alt={categoryAlt("plant-protein-meals", l)}
@@ -153,11 +153,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* MISSION / VISION — dark green + light cards, gold ring marks */}
-      <section className="mx-4 rounded-3xl bg-page py-20 sm:mx-8 sm:py-24" aria-label={tr(l, "ماموریت و چشم‌انداز", "Mission and vision", "Миссия и видение")}>
+      <section className="mx-4 rounded-sm bg-page py-20 sm:mx-8 sm:py-24" aria-label={tr(l, "ماموریت و چشم‌انداز", "Mission and vision", "Миссия и видение")}>
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid gap-6 lg:grid-cols-2">
             <Reveal>
-              <article className="flex h-full flex-col justify-between gap-8 rounded-3xl bg-cta p-8 text-white shadow-3 sm:p-10">
+              <article className="flex h-full flex-col justify-between gap-8 rounded-sm bg-cta p-8 text-white shadow-3 sm:p-10">
                 <RingMark className="h-11 w-11 text-accent-solid" />
                 <div>
                   <h2 className="text-2xl font-bold sm:text-3xl">{t.missionTitle[l]}</h2>
@@ -166,7 +166,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               </article>
             </Reveal>
             <Reveal delay={100}>
-              <article className="flex h-full flex-col justify-between gap-8 rounded-3xl border border-line bg-surface p-8 shadow-1 sm:p-10">
+              <article className="flex h-full flex-col justify-between gap-8 rounded-sm border border-line bg-surface p-8 shadow-1 sm:p-10">
                 <RingMark className="h-11 w-11 text-accent-text" />
                 <div>
                   <h2 className="text-2xl font-bold text-heading sm:text-3xl">{t.visionTitle[l]}</h2>
@@ -235,7 +235,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <section className="bg-surface py-16 sm:py-20" aria-label={t.cowCaption[l]}>
         <div className="mx-auto max-w-6xl px-4">
           <Reveal>
-            <figure className="relative overflow-hidden rounded-3xl shadow-3">
+            <figure className="relative overflow-hidden rounded-sm shadow-3">
               <img
                 src={images.aboutPhoto}
                 alt={tr(l, "گاوهای شیری هلشتاین در خط خوراک‌خوری یک دامداری", "Holstein dairy cows at a farm feed bunk", "Голштинские молочные коровы у кормового стола фермы")}
@@ -245,7 +245,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               />
               <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-6 text-sm font-semibold text-white sm:p-8 sm:text-base">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent-solid" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 rounded-sm bg-accent-solid" aria-hidden="true" />
                 {t.cowCaption[l]}
               </figcaption>
             </figure>

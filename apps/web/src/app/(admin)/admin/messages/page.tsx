@@ -23,12 +23,12 @@ export default async function AdminMessagesPage() {
       </header>
       <ul className="mt-6 space-y-3">
         {messages.map((m) => (
-          <li key={m.id} className="rounded-2xl border border-[#e3e8e3] bg-white p-5 shadow-sm">
+          <li key={m.id} className="rounded-sm border border-[#e3e8e3] bg-white p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-bold text-[#1d2420]">
                 نام: {m.name} · نام خانوادگی: {m.lastName || "ثبت نشده"}
               </span>
-              <span className="rounded-full bg-[#eef1ee] px-3 py-1 text-xs font-semibold text-[#5b665e]">
+              <span className="rounded-sm bg-[#eef1ee] px-3 py-1 text-xs font-semibold text-[#5b665e]">
                 {formatDate(m.createdAt)}
               </span>
             </div>
@@ -51,7 +51,7 @@ export default async function AdminMessagesPage() {
           </li>
         ))}
         {messages.length === 0 && (
-          <li className="rounded-2xl border border-dashed border-[#cfd6cf] bg-white p-8 text-center text-sm text-[#5b665e]">
+          <li className="rounded-sm border border-dashed border-[#cfd6cf] bg-white p-8 text-center text-sm text-[#5b665e]">
             هنوز پیامی دریافت نشده است.
           </li>
         )}

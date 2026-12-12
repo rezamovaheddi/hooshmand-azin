@@ -40,7 +40,7 @@ export default function LoginForm({ hasMfa = false }: { hasMfa?: boolean }) {
   }
 
   const inputCls =
-    "mt-1.5 w-full rounded-lg border border-[#d7dcd7] bg-white p-3 text-base text-[#1d2420] transition focus:border-[#143824] focus:outline-none";
+    "mt-1.5 w-full rounded-sm border border-[#d7dcd7] bg-white p-3 text-base text-[#1d2420] transition focus:border-[#143824] focus:outline-none";
 
   return (
     <form onSubmit={onSubmit} className="space-y-4" aria-describedby={status === "error" ? "login-error" : undefined}>
@@ -76,14 +76,14 @@ export default function LoginForm({ hasMfa = false }: { hasMfa?: boolean }) {
         </div>
       )}
       {status === "error" && (
-        <p id="login-error" role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-700">
+        <p id="login-error" role="alert" className="rounded-sm bg-red-50 p-3 text-sm font-semibold text-red-700">
           {errorMsg}
         </p>
       )}
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full rounded-xl bg-[#143824] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-60"
+        className="w-full rounded-sm bg-[#143824] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-60"
       >
         {status === "sending" ? "در حال بررسی…" : "ورود به پنل"}
       </button>

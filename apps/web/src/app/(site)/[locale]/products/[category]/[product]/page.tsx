@@ -116,11 +116,11 @@ export default async function ProductPage({
             <span aria-current="page">{t?.name ?? p.slug}</span>
           </nav>
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full bg-white/10 px-3 py-1 font-semibold ring-1 ring-white/25">
+            <span className="rounded-sm bg-white/10 px-3 py-1 font-semibold ring-1 ring-white/25">
               {categoryName}
             </span>
             {p.isDemo && (
-              <span className="rounded-full bg-badge-bg px-3 py-1 font-bold text-badge-text">DEMO</span>
+              <span className="rounded-sm bg-badge-bg px-3 py-1 font-bold text-badge-text">DEMO</span>
             )}
           </div>
           <h1 id="product-title" className="mt-4 text-3xl font-extrabold leading-tight sm:text-5xl">
@@ -132,7 +132,7 @@ export default async function ProductPage({
 
       {/* overlapping info + price card */}
       <div className="relative z-10 mx-auto -mt-20 max-w-6xl px-4">
-        <div className="rounded-3xl border border-line bg-surface p-6 shadow-3 sm:p-10">
+        <div className="rounded-sm border border-line bg-surface p-6 shadow-3 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
             <div>
               <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-accent-text">
@@ -153,7 +153,7 @@ export default async function ProductPage({
               )}
             </div>
 
-            <aside className="rounded-2xl border border-line bg-page p-6 sm:p-7" aria-label={ui.products.priceLabel[l]}>
+            <aside className="rounded-sm border border-line bg-page p-6 sm:p-7" aria-label={ui.products.priceLabel[l]}>
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
                 {ui.products.priceLabel[l]}
                 {p.priceToman !== null ? ` · ${(p.priceBasis === "kg" ? ui.products.pricePerKg[l] : ui.products.pricePerTonne[l])}` : ""}
@@ -167,7 +167,7 @@ export default async function ProductPage({
                 </p>
                 <a
                   href="#product-details"
-                  className="rounded-full border border-cta px-4 py-2 text-xs font-bold text-cta transition hover:bg-cta hover:text-white"
+                  className="rounded-sm border border-cta px-4 py-2 text-xs font-bold text-cta transition hover:bg-cta hover:text-white"
                 >
                   {ui.products.moreInfo[l]}
                 </a>
@@ -177,7 +177,7 @@ export default async function ProductPage({
               )}
               <Link
                 href={`/${l}/contact/`}
-                className="mt-5 block w-full rounded-full bg-cta px-6 py-3.5 text-center text-sm font-bold text-white transition hover:bg-cta-hover"
+                className="mt-5 block w-full rounded-sm bg-cta px-6 py-3.5 text-center text-sm font-bold text-white transition hover:bg-cta-hover"
               >
                 {ui.products.buyContact[l]}
               </Link>
@@ -213,7 +213,7 @@ export default async function ProductPage({
                 </section>
               )}
 
-              <section aria-labelledby="specs-title" className="rounded-3xl border border-line bg-surface p-6 shadow-1 sm:p-8">
+              <section aria-labelledby="specs-title" className="rounded-sm border border-line bg-surface p-6 shadow-1 sm:p-8">
                 <h3 id="specs-title" className="text-lg font-bold text-heading">
                   {ui.products.specsTitle[l]}
                 </h3>
@@ -230,7 +230,7 @@ export default async function ProductPage({
                           {s.unit ? <span className="ms-1 text-xs font-normal text-muted" dir="ltr">{s.unit}</span> : null}
                         </span>
                       ) : (
-                        <span className="rounded-full border border-line bg-page px-3 py-1 text-[11px] font-semibold text-muted">
+                        <span className="rounded-sm border border-line bg-page px-3 py-1 text-[11px] font-semibold text-muted">
                           {ui.products.specOnRequest[l]}
                         </span>
                       )}
@@ -240,7 +240,7 @@ export default async function ProductPage({
               </section>
 
               {t?.usage && (
-                <section aria-labelledby="usage-title" className="rounded-3xl border border-line bg-surface p-6 shadow-1 sm:p-8">
+                <section aria-labelledby="usage-title" className="rounded-sm border border-line bg-surface p-6 shadow-1 sm:p-8">
                   <h3 id="usage-title" className="text-lg font-bold text-heading">
                     {ui.products.usageTitle[l]}
                   </h3>
@@ -250,7 +250,7 @@ export default async function ProductPage({
             </div>
 
             <aside className="space-y-6">
-              <div className="rounded-3xl border border-line bg-surface p-6 shadow-1 sm:p-7">
+              <div className="rounded-sm border border-line bg-surface p-6 shadow-1 sm:p-7">
                 <h3 className="text-lg font-bold text-heading">{ui.products.factsTitle[l]}</h3>
                 <dl className="mt-4 space-y-3 text-sm">
                   <div className="flex items-start justify-between gap-4 border-b border-line pb-3">
@@ -272,12 +272,12 @@ export default async function ProductPage({
                 </dl>
               </div>
 
-              <div className="rounded-3xl bg-cta p-6 text-white shadow-2 sm:p-7">
+              <div className="rounded-sm bg-cta p-6 text-white shadow-2 sm:p-7">
                 <h3 className="text-lg font-bold">{ui.products.purchaseTitle[l]}</h3>
                 <p className="mt-2 text-sm leading-7 text-white/80">{ui.products.purchaseBody[l]}</p>
                 <Link
                   href={`/${l}/contact/`}
-                  className="mt-5 inline-block rounded-full bg-accent-solid px-6 py-3 text-sm font-bold text-heading transition hover:brightness-110"
+                  className="mt-5 inline-block rounded-sm bg-accent-solid px-6 py-3 text-sm font-bold text-heading transition hover:brightness-110"
                 >
                   {ui.cta.contact[l]}
                 </Link>
@@ -302,9 +302,9 @@ export default async function ProductPage({
                   <li key={r.slug}>
                     <Link
                       href={`/${l}/products/${r.category.slug}/${r.slug}/`}
-                      className="group flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-3 shadow-1 transition hover:-translate-y-0.5 hover:border-accent-solid/60 hover:shadow-2"
+                      className="group flex h-full items-center gap-4 overflow-hidden rounded-sm border border-line bg-surface p-3 shadow-1 transition hover:-translate-y-0.5 hover:border-accent-solid/60 hover:shadow-2"
                     >
-                      <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl">
+                      <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-sm">
                         <img
                           src={r.imagePath ?? categoryImage(r.category.slug)}
                           alt={categoryAlt(r.category.slug, l)}

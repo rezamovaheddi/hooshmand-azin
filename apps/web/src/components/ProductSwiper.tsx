@@ -161,7 +161,7 @@ export default function ProductSwiper({
         onClick={() => go(-1)}
         disabled={!canPrev}
         aria-label={tr(l, "محصولات قبلی", "Previous products", "Предыдущие товары")}
-        className="absolute start-2 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/55 text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-white/50 hover:bg-black/75 disabled:pointer-events-none disabled:opacity-25 md:start-4"
+        className="absolute start-2 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-sm border border-white/25 bg-black/55 text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-white/50 hover:bg-black/75 disabled:pointer-events-none disabled:opacity-25 md:start-4"
       >
         <svg viewBox="0 0 24 24" className="h-6 w-6 rtl:rotate-180" fill="none" aria-hidden="true">
           <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -172,7 +172,7 @@ export default function ProductSwiper({
         onClick={() => go(1)}
         disabled={!canNext}
         aria-label={tr(l, "محصولات بعدی", "Next products", "Следующие товары")}
-        className="absolute end-2 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/55 text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-white/50 hover:bg-black/75 disabled:pointer-events-none disabled:opacity-25 md:end-4"
+        className="absolute end-2 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-sm border border-white/25 bg-black/55 text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-white/50 hover:bg-black/75 disabled:pointer-events-none disabled:opacity-25 md:end-4"
       >
         <svg viewBox="0 0 24 24" className="h-6 w-6 rtl:rotate-180" fill="none" aria-hidden="true">
           <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -233,7 +233,7 @@ export default function ProductSwiper({
                   setActive(i);
                 }
               }}
-              className="group absolute left-1/2 top-1/2 block h-[360px] w-[280px] overflow-hidden rounded-3xl border border-white/15 bg-white/[0.06] shadow-2xl backdrop-blur-md sm:h-[420px] sm:w-[320px] lg:h-[460px] lg:w-[360px]"
+              className="group absolute left-1/2 top-1/2 block h-[360px] w-[280px] overflow-hidden rounded-sm border border-white/15 bg-white/[0.06] shadow-2xl backdrop-blur-md sm:h-[420px] sm:w-[320px] lg:h-[460px] lg:w-[360px]"
               style={{
                 transform: `translate(-50%, -50%) translateX(${x}px) translateZ(${z}px) scale(${scale})`,
                 zIndex: Math.round(50 - distance * 10),
@@ -258,7 +258,7 @@ export default function ProductSwiper({
               <div className="absolute inset-0 bg-white/[0.06]" aria-hidden="true" />
               <div className="relative z-10 flex h-full flex-col justify-end p-6 text-start">
                 {item.categoryName && (
-                  <span className="inline-block w-fit rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-sm">
+                  <span className="inline-block w-fit rounded-sm border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-sm">
                     {item.categoryName}
                   </span>
                 )}
@@ -287,9 +287,9 @@ export default function ProductSwiper({
         <span className="text-[11px] font-semibold tabular-nums text-white/60">
           {l === "fa" ? toFaDigits(active + 1) : active + 1} / {l === "fa" ? toFaDigits(items.length) : items.length}
         </span>
-        <div className="h-0.5 flex-1 overflow-hidden rounded-full bg-white/15">
+        <div className="h-0.5 flex-1 overflow-hidden rounded-sm bg-white/15">
           <div
-            className="h-full rounded-full bg-accent-solid"
+            className="h-full rounded-sm bg-accent-solid"
             style={{
               width: `${((active + 1) / Math.max(1, items.length)) * 100}%`,
               transition: "width .45s cubic-bezier(.22,.61,.36,1)",

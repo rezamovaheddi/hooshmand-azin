@@ -82,7 +82,7 @@ export default async function AdminDashboard() {
       <header>
         <h1 className="text-2xl font-extrabold text-[#1d2420]">داشبورد</h1>
         {!databaseAvailable && (
-          <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          <p role="alert" className="mt-4 rounded-sm border border-red-200 bg-red-50 p-4 text-sm text-red-800">
             اتصال پایگاه‌داده برقرار نیست. آمار و بخش‌های مدیریتی تا رفع مشکل در دسترس نیستند.
           </p>
         )}
@@ -94,7 +94,7 @@ export default async function AdminDashboard() {
 
       <dl className="mt-7 grid grid-cols-3 gap-4">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-2xl border border-[#e3e8e3] bg-white p-5 text-center shadow-sm">
+          <div key={s.label} className="rounded-sm border border-[#e3e8e3] bg-white p-5 text-center shadow-sm">
             <dt className="text-xs font-semibold text-[#5b665e]">{s.label}</dt>
             <dd className="mt-1 text-2xl font-extrabold text-[#143824]">{databaseAvailable ? s.value.toLocaleString("fa-IR") : "—"}</dd>
           </div>
@@ -107,10 +107,10 @@ export default async function AdminDashboard() {
           <li key={a.href}>
             <a
               href={a.href}
-              className="group block rounded-2xl border border-[#e3e8e3] bg-white p-5 shadow-sm transition hover:border-[#143824] hover:shadow-md"
+              className="group block rounded-sm border border-[#e3e8e3] bg-white p-5 shadow-sm transition hover:border-[#143824] hover:shadow-md"
             >
               <span className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#143824]/8 text-[#143824] transition group-hover:bg-[#143824] group-hover:text-[#E3C978]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#143824]/8 text-[#143824] transition group-hover:bg-[#143824] group-hover:text-[#E3C978]">
                   {a.icon}
                 </span>
                 <span className="font-bold text-[#1d2420]">{a.title}</span>

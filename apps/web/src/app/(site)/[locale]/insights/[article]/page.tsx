@@ -82,7 +82,7 @@ export default async function ArticlePage({
             <p key={i}>{para}</p>
           ))}
         </div>
-        <p className="mt-10 rounded-lg border border-dashed border-line bg-page p-4 text-xs text-muted">
+        <p className="mt-10 rounded-sm border border-dashed border-line bg-page p-4 text-xs text-muted">
           {tr(
             l,
             "این متن نسخه نمونه است؛ انتشار نهایی پس از تأیید مالک و بازبینی ویرایشی/حقوقی انجام می‌شود.",

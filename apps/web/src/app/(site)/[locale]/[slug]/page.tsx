@@ -92,7 +92,7 @@ export default async function LegalPage({
       </nav>
       <Reveal>
         <h1 className="text-3xl font-bold text-heading">{content[l].title}</h1>
-        <span className="mt-3 inline-block rounded-full bg-badge-bg px-3 py-1 text-xs font-bold text-badge-text">
+        <span className="mt-3 inline-block rounded-sm bg-badge-bg px-3 py-1 text-xs font-bold text-badge-text">
           {tr(l, "پیش‌نویس — نیازمند تأیید مشاور حقوقی", "Draft — pending legal counsel approval", "Черновик — требуется проверка юристом")}
         </span>
         {content[l].body.map((para, i) => (

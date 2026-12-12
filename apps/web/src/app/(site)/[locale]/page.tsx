@@ -78,7 +78,7 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
           <div className="mt-9">
             <Link
               href={`/${l}/contact/`}
-              className="inline-block rounded-full bg-accent-solid px-9 py-3.5 font-bold text-heading transition hover:scale-[1.03]"
+              className="inline-block rounded-sm bg-accent-solid px-9 py-3.5 font-bold text-heading transition hover:scale-[1.03]"
             >
               {ui.cta.contact[l]}
             </Link>
@@ -176,7 +176,7 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
               <span className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true">{tr(l, "←", "→", "→")}</span>
             </Link>
           </div>
-          <div className="group/photo relative overflow-hidden rounded-3xl border border-white/15 shadow-2xl transition duration-500 hover:border-accent-solid/70 hover:shadow-[0_0_55px_-10px_var(--c-accent-solid)]">
+          <div className="group/photo relative overflow-hidden rounded-sm border border-white/15 shadow-2xl transition duration-500 hover:border-accent-solid/70 hover:shadow-[0_0_55px_-10px_var(--c-accent-solid)]">
             <img
               src={categoryImage("plant-protein-meals")}
               alt={categoryAlt("plant-protein-meals", l)}
@@ -219,7 +219,7 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
           <p className="mt-3 leading-8 text-white/85">{ui.cta.bandBody[l]}</p>
           <Link
             href={`/${l}/contact/`}
-            className="mt-7 inline-block rounded-full bg-accent-solid px-9 py-3.5 font-bold text-heading transition hover:scale-[1.03]"
+            className="mt-7 inline-block rounded-sm bg-accent-solid px-9 py-3.5 font-bold text-heading transition hover:scale-[1.03]"
           >
             {ui.cta.contact[l]}
           </Link>

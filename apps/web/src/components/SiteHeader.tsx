@@ -35,7 +35,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   const lightText = true;
   const shell = overHero
     ? "inset-x-0 top-0 bg-transparent border-b border-transparent"
-    : "inset-x-3 top-3 sm:inset-x-5 rounded-2xl border border-white/15 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.22)]";
+    : "inset-x-3 top-3 sm:inset-x-5 rounded-sm border border-white/15 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.22)]";
   const logoText = lightText ? "text-white" : "text-heading";
   const navLink = lightText
     ? "text-white/90 hover:text-white"
@@ -50,7 +50,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
         <Link href={`/${l}/`} className="flex items-center gap-2" aria-label={ui.brandPlaceholder[l]}>
           <span
-            className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${overHero ? "bg-white/15 ring-1 ring-white/30" : "bg-cta"}`}
+            className={`flex h-9 w-9 items-center justify-center rounded-sm transition-colors ${overHero ? "bg-white/15 ring-1 ring-white/30" : "bg-cta"}`}
             aria-hidden="true"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
@@ -77,7 +77,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`group relative rounded-full px-3 py-2 text-sm font-semibold transition-colors duration-300 ${navLink}`}
+              className={`group relative rounded-sm px-3 py-2 text-sm font-semibold transition-colors duration-300 ${navLink}`}
             >
               {item.label}
               <span
@@ -93,7 +93,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
             href={`/${l}/search/`}
             aria-label={ui.search.title[l]}
             title={ui.search.title[l]}
-            className={`flex h-9 w-9 items-center justify-center rounded-full transition ${
+            className={`flex h-9 w-9 items-center justify-center rounded-sm transition ${
               lightText ? "text-white/85 hover:bg-white/10 hover:text-white" : "text-body hover:bg-page hover:text-heading"
             }`}
           >

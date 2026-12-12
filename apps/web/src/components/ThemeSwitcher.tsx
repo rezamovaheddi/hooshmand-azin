@@ -44,7 +44,7 @@ export default function ThemeSwitcher({ locale, onHero = false }: { locale: Loca
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={tr(locale, "تغییر تم رنگی", "Change color theme", "Изменить цветовую тему")}
-        className={`flex h-9 w-9 items-center justify-center rounded-full border transition ${trigger}`}
+        className={`flex h-9 w-9 items-center justify-center rounded-sm border transition ${trigger}`}
         title={tr(locale, "تم رنگی", "Color theme", "Цветовая тема")}
       >
         <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden="true">
@@ -55,19 +55,19 @@ export default function ThemeSwitcher({ locale, onHero = false }: { locale: Loca
         </svg>
       </button>
       {open && (
-        <div className="absolute end-0 top-full z-50 mt-2 w-44 rounded-2xl border border-line bg-surface p-2 shadow-3">
+        <div className="absolute end-0 top-full z-50 mt-2 w-44 rounded-sm border border-line bg-surface p-2 shadow-3">
           {themes.map((theme) => (
             <button
               key={theme}
               type="button"
               onClick={() => apply(theme)}
-              className={`flex w-full items-center gap-3 rounded-full px-3 py-2 text-sm transition hover:bg-page ${
+              className={`flex w-full items-center gap-3 rounded-sm px-3 py-2 text-sm transition hover:bg-page ${
                 current === theme ? "font-bold text-cta" : "text-body"
               }`}
               aria-pressed={current === theme}
             >
               <span
-                className="h-4 w-4 rounded-full border border-line"
+                className="h-4 w-4 rounded-sm border border-line"
                 style={{ background: swatches[theme] }}
                 aria-hidden="true"
               />

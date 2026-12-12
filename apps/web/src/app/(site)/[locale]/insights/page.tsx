@@ -64,7 +64,7 @@ export default async function InsightsPage({ params }: { params: Promise<{ local
               <Reveal key={a.id} delay={i * 80}>
                 <Link
                   href={`/${l}/insights/${a.slug}/`}
-                  className="group flex h-full flex-col rounded-xl border border-line bg-surface p-6 transition hover:-translate-y-1 hover:border-cta"
+                  className="group flex h-full flex-col rounded-sm border border-line bg-surface p-6 transition hover:-translate-y-1 hover:border-cta"
                 >
                   <span className="text-xs font-bold uppercase tracking-wide text-accent-text">
                     {a.articleType === "guide"
@@ -86,7 +86,7 @@ export default async function InsightsPage({ params }: { params: Promise<{ local
           })}
         </div>
         {articles.length === 0 && (
-          <p className="rounded-xl border border-dashed border-line bg-surface p-8 text-center text-body">
+          <p className="rounded-sm border border-dashed border-line bg-surface p-8 text-center text-body">
             {tr(l, "به‌زودی — هنوز مقاله‌ای منتشر نشده است.", "Coming soon — no articles published yet.", "Скоро — пока ни одной опубликованной статьи.")}
           </p>
         )}

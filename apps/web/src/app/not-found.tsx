@@ -11,7 +11,7 @@ export default function GlobalNotFound() {
       <p className="mt-2 text-white/70">آدرس مورد نظر وجود ندارد یا تغییر کرده است.</p>
       <Link
         href="/fa/"
-        className="mt-6 inline-block rounded-full bg-[#c49227] px-8 py-3 font-bold text-[#143824] transition hover:opacity-90"
+        className="mt-6 inline-block rounded-sm bg-[#c49227] px-8 py-3 font-bold text-[#143824] transition hover:opacity-90"
       >
         بازگشت به خانه
       </Link>

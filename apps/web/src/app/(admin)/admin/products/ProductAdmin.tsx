@@ -75,11 +75,11 @@ function ProductRow({ row }: { row: Row }) {
   }
 
   const inputCls =
-    "mt-1 w-full rounded-lg border border-[#d7dcd7] bg-white p-2 text-sm text-[#1d2420] transition focus:border-[#143824] focus:outline-none";
+    "mt-1 w-full rounded-sm border border-[#d7dcd7] bg-white p-2 text-sm text-[#1d2420] transition focus:border-[#143824] focus:outline-none";
   const labelCls = "text-xs font-bold text-[#41504a]";
 
   return (
-    <li className="rounded-2xl border border-[#e3e8e3] bg-white shadow-sm">
+    <li className="rounded-sm border border-[#e3e8e3] bg-white shadow-sm">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -93,10 +93,10 @@ function ProductRow({ row }: { row: Row }) {
           </span>
         </span>
         <span className="flex shrink-0 items-center gap-2">
-          <span className={`rounded-full px-3 py-1 text-xs font-bold ${STATUS_STYLE[status] ?? "bg-[#fdf3dc] text-[#8a6a12]"}`}>
+          <span className={`rounded-sm px-3 py-1 text-xs font-bold ${STATUS_STYLE[status] ?? "bg-[#fdf3dc] text-[#8a6a12]"}`}>
             {STATUS_LABEL[status] ?? status}
           </span>
-          {row.isDemo && <span className="rounded-full bg-[#fdf3dc] px-2 py-1 text-xs font-bold text-[#8a6a12]">DEMO</span>}
+          {row.isDemo && <span className="rounded-sm bg-[#fdf3dc] px-2 py-1 text-xs font-bold text-[#8a6a12]">DEMO</span>}
           <svg viewBox="0 0 20 20" fill="none" className={`h-4 w-4 text-[#8a958d] transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true">
             <path d="M5 8l5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -118,7 +118,7 @@ function ProductRow({ row }: { row: Row }) {
                 ["Русский", nameRu, setNameRu, introRu, setIntroRu, true],
               ] as const
             ).map(([label, name, setName, intro, setIntro, ltr]) => (
-              <div key={label} className="rounded-xl border border-[#eef1ee] p-3.5">
+              <div key={label} className="rounded-sm border border-[#eef1ee] p-3.5">
                 <p className="mb-2 text-xs font-extrabold text-[#143824]">{label}</p>
                 <label className={labelCls}>نام</label>
                 <input dir={ltr ? "ltr" : undefined} lang={ltr ? (label === "English" ? "en" : "ru") : undefined} className={inputCls} value={name} onChange={(e) => setName(e.target.value)} />
@@ -130,7 +130,7 @@ function ProductRow({ row }: { row: Row }) {
           <div className="mt-4 flex flex-wrap items-end gap-3">
             <div>
               <label className={labelCls}>وضعیت انتشار</label>
-              <select className="mt-1 rounded-lg border border-[#d7dcd7] bg-white p-2 text-sm focus:border-[#143824] focus:outline-none" value={status} onChange={(e) => setStatus(e.target.value)}>
+              <select className="mt-1 rounded-sm border border-[#d7dcd7] bg-white p-2 text-sm focus:border-[#143824] focus:outline-none" value={status} onChange={(e) => setStatus(e.target.value)}>
                 {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
               </select>
             </div>
@@ -138,7 +138,7 @@ function ProductRow({ row }: { row: Row }) {
               type="button"
               onClick={save}
               disabled={saving}
-              className="rounded-xl bg-[#143824] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-60"
+              className="rounded-sm bg-[#143824] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-60"
             >
               {saving ? "…" : "ذخیره هر سه زبان"}
             </button>
@@ -176,7 +176,7 @@ export default function ProductAdmin({
           onChange={(e) => setQ(e.target.value)}
           placeholder="جستجو در نام، دسته یا نشانی…"
           aria-label="جستجوی محصولات"
-          className="w-full max-w-xs rounded-xl border border-[#d7dcd7] bg-white p-2.5 text-sm transition focus:border-[#143824] focus:outline-none"
+          className="w-full max-w-xs rounded-sm border border-[#d7dcd7] bg-white p-2.5 text-sm transition focus:border-[#143824] focus:outline-none"
         />
         <span className="text-xs font-semibold text-[#8a958d]">
           {filtered.length.toLocaleString("fa-IR")} از {rows.length.toLocaleString("fa-IR")} کالا
@@ -184,7 +184,7 @@ export default function ProductAdmin({
         <button
           type="button"
           onClick={() => setShowAdd((v) => !v)}
-          className="ms-auto inline-flex items-center gap-1.5 rounded-xl bg-[#143824] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236]"
+          className="ms-auto inline-flex items-center gap-1.5 rounded-sm bg-[#143824] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236]"
         >
           <span aria-hidden="true">+</span>
           افزودن محصول جدید
@@ -196,7 +196,7 @@ export default function ProductAdmin({
       <ul className="mt-4 space-y-3">
         {filtered.map((row) => <ProductRow key={row.id} row={row} />)}
         {filtered.length === 0 && (
-          <li className="rounded-2xl border border-dashed border-[#cfd6cf] bg-white p-8 text-center text-sm text-[#5b665e]">
+          <li className="rounded-sm border border-dashed border-[#cfd6cf] bg-white p-8 text-center text-sm text-[#5b665e]">
             نتیجه‌ای یافت نشد.
           </li>
         )}
@@ -228,7 +228,7 @@ function AddProductForm({
   const [msg, setMsg] = useState("");
 
   const inputCls =
-    "mt-1 w-full rounded-lg border border-[#d7dcd7] bg-white p-2 text-sm text-[#1d2420] transition focus:border-[#143824] focus:outline-none";
+    "mt-1 w-full rounded-sm border border-[#d7dcd7] bg-white p-2 text-sm text-[#1d2420] transition focus:border-[#143824] focus:outline-none";
   const labelCls = "text-xs font-bold text-[#41504a]";
 
   async function submit() {
@@ -266,10 +266,10 @@ function AddProductForm({
   }
 
   return (
-    <div className="mt-4 rounded-2xl border border-[#cdd6cd] bg-[#fbfcfb] p-4">
+    <div className="mt-4 rounded-sm border border-[#cdd6cd] bg-[#fbfcfb] p-4">
       <h2 className="text-lg font-extrabold text-[#143824]">محصول جدید</h2>
-      <section aria-label="پیش‌نمایش محصول" className="mt-4 flex items-center gap-4 rounded-xl bg-[#143824] p-4 text-white">
-        <img src={categoryImage(categorySlug)} alt="" className="h-20 w-20 shrink-0 rounded-lg object-cover" />
+      <section aria-label="پیش‌نمایش محصول" className="mt-4 flex items-center gap-4 rounded-sm bg-[#143824] p-4 text-white">
+        <img src={categoryImage(categorySlug)} alt="" className="h-20 w-20 shrink-0 rounded-sm object-cover" />
         <div className="min-w-0">
           <p className="text-xs text-white/75">پیش‌نمایش · {categories.find(c => c.slug === categorySlug)?.name}</p>
           <p className="mt-1 break-words font-bold">{nameFa.trim() || "نام محصول"}</p>
@@ -324,7 +324,7 @@ function AddProductForm({
           type="button"
           onClick={submit}
           disabled={busy || !nameFa.trim() || !categorySlug || (hasPrice && (!basis || !priceToman.trim() || Number(priceToman) < 0))}
-          className="rounded-xl bg-[#143824] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-50"
+          className="rounded-sm bg-[#143824] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-50"
         >
           {busy ? "…" : "ساختن محصول"}
         </button>

@@ -29,7 +29,7 @@ export default function ProductsShowcase({ locale, products }: { locale: Locale;
         const href = `/${l}/products/${p.categorySlug}/${p.slug}/`;
         const expanded = activeSlug === p.slug;
         return (
-          <article key={p.slug} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-page shadow-sm">
+          <article key={p.slug} className="group flex flex-col overflow-hidden rounded-sm border border-line bg-page shadow-sm">
             <div className="relative aspect-square overflow-hidden">
               <img src={p.photo} alt={p.photoAlt} loading="lazy" className="h-full w-full object-cover" />
               <Link
@@ -56,7 +56,7 @@ export default function ProductsShowcase({ locale, products }: { locale: Locale;
               <h2 className="text-lg font-bold text-heading">{p.name}</h2>
               {p.latinName && p.latinName !== p.name && <p dir="ltr" className="mt-1 text-sm text-muted">{p.latinName}</p>}
               <div className="mt-auto pt-4">
-                <Link href={href} aria-label={`${tr(l, "مشاهده محصول", "View product", "Посмотреть товар")} — ${p.name}`} className="inline-flex min-h-11 items-center rounded-full bg-cta px-6 text-sm font-bold text-white transition-colors hover:bg-cta-hover">
+                <Link href={href} aria-label={`${tr(l, "مشاهده محصول", "View product", "Посмотреть товар")} — ${p.name}`} className="inline-flex min-h-11 items-center rounded-sm bg-cta px-6 text-sm font-bold text-white transition-colors hover:bg-cta-hover">
                   {tr(l, "مشاهده محصول", "View product", "Посмотреть товар")}
                 </Link>
               </div>

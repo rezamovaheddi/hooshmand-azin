@@ -88,11 +88,11 @@ export default function AdminChrome({ children }: { children: ReactNode }) {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
+            className={`relative flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-semibold transition ${
               active ? "bg-white/12 text-white" : "text-white/70 hover:bg-white/6 hover:text-white"
             }`}
           >
-            {active && <span className="absolute inset-y-2 right-0 w-0.5 rounded-full bg-[#E3C978]" aria-hidden="true" />}
+            {active && <span className="absolute inset-y-2 right-0 w-0.5 rounded-sm bg-[#E3C978]" aria-hidden="true" />}
             <span className={active ? "text-[#E3C978]" : ""}>{item.icon}</span>
             {item.label}
           </Link>
@@ -107,7 +107,7 @@ export default function AdminChrome({ children }: { children: ReactNode }) {
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between bg-[#143824] p-5 lg:flex">
         <div>
           <div className="flex items-center gap-2.5 px-1">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/25" aria-hidden="true">
+            <span className="flex h-9 w-9 items-center justify-center rounded-sm bg-white/10 ring-1 ring-white/25" aria-hidden="true">
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
                 <path d="M12 3v18M12 12c0-4 3-7 7-7 0 4-3 7-7 7Zm0 0c0-4-3-7-7-7 0 4 3 7 7 7Z" stroke="#E3C978" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -122,7 +122,7 @@ export default function AdminChrome({ children }: { children: ReactNode }) {
         <div className="space-y-1">
           <Link
             href="/fa/"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-white/60 transition hover:bg-white/6 hover:text-white"
+            className="flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-semibold text-white/60 transition hover:bg-white/6 hover:text-white"
           >
             <svg viewBox="0 0 20 20" fill="none" className="h-5 w-5">
               <path d="M12.5 4l-5 6 5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -133,7 +133,7 @@ export default function AdminChrome({ children }: { children: ReactNode }) {
           <button
             type="button"
             onClick={logout}
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-white/60 transition hover:bg-white/6 hover:text-white"
+            className="flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-semibold text-white/60 transition hover:bg-white/6 hover:text-white"
           >
             <svg viewBox="0 0 20 20" fill="none" className="h-5 w-5">
               <path d="M8 3H5a2 2 0 00-2 2v10a2 2 0 002 2h3M12.5 6.5L16 10l-3.5 3.5M16 10H8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -150,7 +150,7 @@ export default function AdminChrome({ children }: { children: ReactNode }) {
       <div className="sticky top-0 z-40 bg-[#143824] lg:hidden">
         <div className="flex items-center justify-between px-4 pt-3">
           <span className="text-sm font-extrabold text-white">هوشمند آذین — پنل مدیریت</span>
-          <button type="button" onClick={logout} className="rounded-lg border border-white/25 px-3 py-1 text-xs font-semibold text-white/80">
+          <button type="button" onClick={logout} className="rounded-sm border border-white/25 px-3 py-1 text-xs font-semibold text-white/80">
             خروج
           </button>
         </div>
@@ -162,7 +162,7 @@ export default function AdminChrome({ children }: { children: ReactNode }) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                className={`whitespace-nowrap rounded-sm px-3 py-1.5 text-xs font-semibold transition ${
                   active ? "bg-white/15 text-white" : "text-white/65"
                 }`}
               >
@@ -170,7 +170,7 @@ export default function AdminChrome({ children }: { children: ReactNode }) {
               </Link>
             );
           })}
-          <Link href="/fa/" className="whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold text-white/65">
+          <Link href="/fa/" className="whitespace-nowrap rounded-sm px-3 py-1.5 text-xs font-semibold text-white/65">
             سایت
           </Link>
         </nav>
