@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ui, tr, type Locale } from "@/lib/i18n";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 
@@ -16,12 +16,40 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   const l = locale;
   const pathname = usePathname() ?? `/${l}/`;
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    let destroy: (() => void) | undefined;
+    const media = window.matchMedia("(max-width: 767px)");
+    const initGlass = async () => {
+      if (!media.matches || !headerRef.current) return;
+      try {
+        const { LiquidGlass } = await import("@ybouane/liquidglass");
+        if (cancelled || !headerRef.current) return;
+        const nav = headerRef.current.querySelector<HTMLElement>("[data-mobile-glass]");
+        if (!nav) return;
+        const glass = await LiquidGlass.init({ root: headerRef.current, glassElements: [nav] });
+        if (cancelled) glass.destroy();
+        else destroy = () => glass.destroy();
+      } catch (error) {
+        console.warn("Liquid glass navigation unavailable; using CSS glass fallback.", error);
+      }
+    };
+    void initGlass();
+    media.addEventListener("change", initGlass);
+    return () => {
+      cancelled = true;
+      media.removeEventListener("change", initGlass);
+      destroy?.();
+    };
   }, []);
 
   const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
@@ -48,6 +76,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
 
   return (
     <header
+      ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${shell} ${scrolled ? "shadow-1" : ""}`}
     >
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
@@ -136,15 +165,18 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
       </div>
       {/* mobile nav strip */}
       <nav
+        data-mobile-glass
+        data-config={JSON.stringify({ floating: true, blurAmount: 0.22, refraction: 0.55, cornerRadius: 28, zRadius: 16, opacity: 0.92, saturation: 0.12, tintStrength: 0.08, edgeHighlight: 0.12, shadowOpacity: 0.2, shadowSpread: 8, shadowOffsetY: 4 })}
         aria-label={tr(l, "ناوبری موبایل", "Mobile navigation", "Мобильная навигация")}
-        className={`border-t px-4 py-2 md:hidden ${overHero ? "border-white/15" : "border-line"}`}
+        className={`mobile-glass-nav md:hidden ${overHero ? "mobile-glass-nav-hero" : ""}`}
       >
-        <ul className="flex items-center gap-5 overflow-x-auto text-sm font-semibold">
+        <ul className="flex items-center justify-between gap-1 overflow-x-auto text-xs font-bold sm:text-sm">
           {nav.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
-                className={`whitespace-nowrap transition ${overHero ? "text-white/90 hover:text-white" : "text-body hover:text-cta"}`}
+                aria-current={normalized === item.href ? "page" : undefined}
+                className={`whitespace-nowrap rounded-full px-2.5 py-3 transition ${overHero ? "text-white/95 hover:text-white" : "text-body hover:text-cta"}`}
               >
                 {item.label}
               </Link>
