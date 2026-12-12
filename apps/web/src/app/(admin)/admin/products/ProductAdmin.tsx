@@ -43,7 +43,7 @@ function ProductRow({ row }: { row: Row }) {
   const [introEn, setIntroEn] = useState(row.introEn);
   const [introRu, setIntroRu] = useState(row.introRu);
   const [status, setStatus] = useState(row.status);
-  const [price, setPrice] = useState(row.priceToman?.toString() ?? "");
+
   const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState("");
   const [saving, setSaving] = useState(false);
@@ -51,15 +51,10 @@ function ProductRow({ row }: { row: Row }) {
   async function save() {
     setSaving(true);
     try {
-      const priceToman = price.trim() === ""
-        ? null
-        : Number.isFinite(Number(price))
-          ? Math.max(0, Math.round(Number(price)))
-          : null;
       if (!(await fetch("/api/admin/products/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: row.id, locale: "fa", name: nameFa, shortIntro: introFa, status, priceToman }),
+        body: JSON.stringify({ id: row.id, locale: "fa", name: nameFa, shortIntro: introFa, status }),
       })).ok) throw new Error("Save failed");
       if (!(await fetch("/api/admin/products/", {
         method: "POST",
@@ -107,6 +102,7 @@ function ProductRow({ row }: { row: Row }) {
           </svg>
         </span>
       </button>
+      <a className="mx-4 mb-3 inline-block text-sm font-bold text-green-800 underline" href={`/admin/products/${row.id}/`}>جزئیات بیشتر</a>
       {open && (
         <div className="border-t border-[#eef1ee] p-5">
           <p className="text-xs leading-5 text-[#5b665e]">
@@ -137,19 +133,6 @@ function ProductRow({ row }: { row: Row }) {
               <select className="mt-1 rounded-lg border border-[#d7dcd7] bg-white p-2 text-sm focus:border-[#143824] focus:outline-none" value={status} onChange={(e) => setStatus(e.target.value)}>
                 {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
               </select>
-            </div>
-            <div>
-              <label className={labelCls}>قیمت هر تن (تومان)</label>
-              <input
-                type="number"
-                min={0}
-                step={1000}
-                inputMode="numeric"
-                placeholder="خالی = استعلام قیمت"
-                className="mt-1 w-52 rounded-lg border border-[#d7dcd7] bg-white p-2 text-sm transition focus:border-[#143824] focus:outline-none"
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-              />
             </div>
             <button
               type="button"
@@ -238,6 +221,7 @@ function AddProductForm({
   const [categorySlug, setCategorySlug] = useState(categories[0]?.slug ?? "");
   const [status, setStatus] = useState("Draft");
   const [isDemo, setIsDemo] = useState(false);
+  const [basis,setBasis] = useState("");
   const [hasPrice, setHasPrice] = useState(false);
   const [priceToman, setPriceToman] = useState("");
   const [busy, setBusy] = useState(false);
@@ -262,6 +246,7 @@ function AddProductForm({
           categorySlug,
           status,
           isDemo,
+          priceBasis: hasPrice ? basis : null,
           priceToman: hasPrice ? (Number(priceToman) || 0) : null,
         }),
       });
@@ -289,7 +274,7 @@ function AddProductForm({
           <p className="text-xs text-white/75">پیش‌نمایش · {categories.find(c => c.slug === categorySlug)?.name}</p>
           <p className="mt-1 break-words font-bold">{nameFa.trim() || "نام محصول"}</p>
           {shortIntro && <p className="line-clamp-2 break-words text-sm text-white/85">{shortIntro}</p>}
-          <p className="mt-2 text-xs text-[#e3c978]">{hasPrice && priceToman ? Number(priceToman).toLocaleString("fa-IR") + " تومان / تن" : "استعلام قیمت"}</p>
+          <p className="mt-2 text-xs text-[#e3c978]">{hasPrice && priceToman ? Number(priceToman).toLocaleString("fa-IR") + (" تومان / " + (basis === "kg" ? "کیلوگرم" : basis === "ton" ? "تن" : "…")) : "استعلام قیمت"}</p>
         </div>
       </section>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -324,11 +309,12 @@ function AddProductForm({
         </label>
         <label className="flex items-center gap-2 text-xs font-bold text-[#41504a]">
           <input type="checkbox" checked={hasPrice} onChange={(e) => setHasPrice(e.target.checked)} className="h-4 w-4 accent-[#143824]" />
-          نمایش قیمت (تومان/تن)
+          نمایش قیمت
         </label>
         {hasPrice && (
           <div className="sm:col-span-2">
-            <label className={labelCls}>مبلغ (تومان/تن)</label>
+            <label className={labelCls}>مبلغ (تومان)</label>
+            <label className="block">واحد قیمت <select required value={basis} onChange={e=>setBasis(e.target.value)}><option value="">انتخاب کنید</option><option value="kg">کیلوگرم</option><option value="ton">تن</option></select></label>
             <input type="number" min={0} inputMode="numeric" dir="ltr" className={inputCls} value={priceToman} onChange={(e) => setPriceToman(e.target.value)} placeholder="12500000" />
           </div>
         )}
@@ -337,7 +323,7 @@ function AddProductForm({
         <button
           type="button"
           onClick={submit}
-          disabled={busy || !nameFa.trim() || !categorySlug || (hasPrice && (!priceToman.trim() || Number(priceToman) < 0))}
+          disabled={busy || !nameFa.trim() || !categorySlug || (hasPrice && (!basis || !priceToman.trim() || Number(priceToman) < 0))}
           className="rounded-xl bg-[#143824] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-50"
         >
           {busy ? "…" : "ساختن محصول"}

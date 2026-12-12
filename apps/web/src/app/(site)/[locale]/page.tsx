@@ -120,7 +120,7 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
               name: p.translations[0]?.name ?? p.slug,
               subtitle: p.translations[0]?.shortIntro ?? null,
               categoryName: p.category?.translations[0]?.name ?? null,
-              photo: categoryImage(p.category?.slug ?? "other"),
+              photo: p.imagePath ?? categoryImage(p.category?.slug ?? "other"),
               alt: p.translations[0]?.name ?? p.slug,
               registrationNumber: p.registrationNumber,
             }))}

@@ -84,7 +84,7 @@ export default async function ProductPage({
   const t = p.translations.find((x) => x.locale === l);
   const latinName = p.translations.find((x) => x.locale === "en")?.name ?? p.slug;
   const categoryName = cat.translations[0]?.name ?? cat.slug;
-  const photo = categoryImage(cat.slug);
+  const photo = p.imagePath ?? categoryImage(cat.slug);
 
   const factsAll: { label: string; value: string | null }[] = [
     { label: ui.products.factPackaging[l], value: p.packaging },
@@ -156,12 +156,12 @@ export default async function ProductPage({
             <aside className="rounded-2xl border border-line bg-page p-6 sm:p-7" aria-label={ui.products.priceLabel[l]}>
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
                 {ui.products.priceLabel[l]}
-                {p.priceToman ? ` · ${ui.products.pricePerTonne[l]}` : ""}
+                {p.priceToman !== null ? ` · ${(p.priceBasis === "kg" ? ui.products.pricePerKg[l] : ui.products.pricePerTonne[l])}` : ""}
               </p>
               <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
                 <p className="text-3xl font-extrabold leading-none text-cta">
-                  {p.priceToman ? formatPrice(p.priceToman, l) : ui.products.priceOnRequest[l]}
-                  {p.priceToman && (
+                  {p.priceToman !== null ? formatPrice(p.priceToman, l) : ui.products.priceOnRequest[l]}
+                  {p.priceToman !== null && (
                     <span className="ms-2 text-sm font-bold text-body">{ui.products.priceUnit[l]}</span>
                   )}
                 </p>
@@ -306,7 +306,7 @@ export default async function ProductPage({
                     >
                       <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl">
                         <img
-                          src={categoryImage(r.category.slug)}
+                          src={r.imagePath ?? categoryImage(r.category.slug)}
                           alt={categoryAlt(r.category.slug, l)}
                           loading="lazy"
                           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -320,8 +320,8 @@ export default async function ProductPage({
                           {rLatin}
                         </span>
                         <span className="mt-2 block text-xs font-bold text-cta">
-                          {r.priceToman
-                            ? `${formatPrice(r.priceToman, l)} ${ui.products.priceUnit[l]}`
+                          {r.priceToman !== null
+                            ? `${formatPrice(r.priceToman, l)} ${ui.products.priceUnit[l]} · ${r.priceBasis === "kg" ? ui.products.pricePerKg[l] : ui.products.pricePerTonne[l]}`
                             : ui.products.priceOnRequest[l]}
                         </span>
                       </span>
