@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { db } from "@/lib/db";
 import { isLocale, ui, tr, type Locale } from "@/lib/i18n";
 import { categoryImage, categoryAlt } from "@/lib/category-images";
 import { getSiteContent } from "@/lib/content";
 import Reveal from "@/components/Reveal";
-import CategoryShowcase from "@/components/CategoryShowcase";
 import CtaBand from "@/components/CtaBand";
 
-// About page — site palette (deep green + gold) and the site's own typeface.
-// Layout follows the owner's reference: who-we-are split (feed photo beside the
-// company intro), mission / vision cards, four values, the product-category
-// showcase, and the dairy photo closing the page before the contact band.
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -50,10 +44,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const l = locale as Locale;
   const content = await getSiteContent(l);
 
-  const categories = await db.productCategory.findMany({
-    orderBy: { sortOrder: "asc" },
-    include: { translations: { where: { locale: l } }, products: { where: { deletedAt: null } } },
-  });
 
   const t = ui.about;
   const valueItems = t.values[l];
@@ -201,33 +191,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ))}
           </div>
         </div>
-      </section>
-
-      {/* PRODUCT CATEGORIES — the same showcase used on the home page */}
-      <section id="about-categories" className="border-y border-line bg-page py-20 sm:py-24" aria-labelledby="about-categories-title">
-        <div className="mx-auto max-w-6xl px-4 text-center">
-          <Reveal>
-            <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-accent-text">
-              <span className="h-px w-8 bg-accent-solid" aria-hidden="true" />
-              {t.categoriesEyebrow[l]}
-            </p>
-            <h2 id="about-categories-title" className="mt-4 text-3xl font-extrabold text-heading sm:text-4xl">
-              {t.categoriesTitle[l]}
-            </h2>
-          </Reveal>
-        </div>
-        <Reveal className="mt-12">
-          <CategoryShowcase
-            locale={l}
-            items={categories.map((c) => ({
-              slug: c.slug,
-              name: c.translations[0]?.name ?? c.slug,
-              photo: categoryImage(c.slug),
-              alt: categoryAlt(c.slug, l),
-              count: c.products.length,
-            }))}
-          />
-        </Reveal>
       </section>
 
       <CtaBand locale={l} />
