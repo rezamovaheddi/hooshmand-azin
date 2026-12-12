@@ -18,8 +18,13 @@ export default function ProductsShowcase({ locale, products }: { locale: Locale;
   const l = locale;
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
 
+  const sparse = products.length === 1 || products.length === 2;
+  const columns = sparse
+    ? "grid-cols-[repeat(auto-fit,minmax(0,min(100%,19rem)))] justify-center max-sm:grid-cols-[minmax(0,19rem)]"
+    : "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4";
+
   return (
-    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 py-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+    <div className={`mx-auto grid max-w-7xl gap-5 px-4 py-8 ${columns}`}>
       {products.map((p) => {
         const href = `/${l}/products/${p.categorySlug}/${p.slug}/`;
         const expanded = activeSlug === p.slug;
