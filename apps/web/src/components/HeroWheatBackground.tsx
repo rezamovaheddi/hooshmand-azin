@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export default function HeroWheatBackground() {
+export default function HeroWheatBackground({ src }: { src: string }) {
   const layer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -35,9 +35,9 @@ export default function HeroWheatBackground() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div ref={layer} className="absolute inset-x-0 top-0 h-[118%]">
+      <div ref={layer} className="absolute inset-x-0 top-[-10%] h-[128%]">
         <img
-          src="/images/wheat-dusk-hd.webp"
+          src={src}
           alt=""
           fetchPriority="high"
           className="h-full w-full object-cover object-[57%_55%] sm:object-[50%_55%]"
