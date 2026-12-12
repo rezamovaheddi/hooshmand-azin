@@ -395,6 +395,18 @@ model Setting {
   updatedAt DateTime @updatedAt
 }
 
+model SiteContent {
+  id         Int      @id @default(autoincrement())
+  contentKey String
+  locale     String
+  value      String
+  status     String   @default("PUBLISHED")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  @@unique([contentKey, locale])
+  @@index([status, locale])
+}
+
 model Redirect {
   id         Int      @id @default(autoincrement())
   fromPath   String   @unique

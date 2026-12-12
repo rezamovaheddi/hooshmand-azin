@@ -51,7 +51,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       } else if (approval.entityType === "ContentRevision") {
         const revision = await tx.contentRevision.findUnique({ where: { id: approval.entityId } });
         if (!revision) throw new Error("REVISION_NOT_FOUND");
-        if (action === "approve") await tx.setting.upsert({ where: { key: payload.contentKey }, update: { value: String(payload.value ?? "") }, create: { key: payload.contentKey, value: String(payload.value ?? "") } });
+        if (action === "approve") {
+          const value = String(payload.value ?? "");
+          await tx.setting.upsert({ where: { key: payload.contentKey }, update: { value }, create: { key: payload.contentKey, value } });
+          await tx.siteContent.upsert({ where: { contentKey_locale: { contentKey: payload.contentKey, locale: payload.locale || revision.locale } }, update: { value, status: "PUBLISHED" }, create: { contentKey: payload.contentKey, locale: payload.locale || revision.locale, value, status: "PUBLISHED" } });
+        }
         await tx.contentRevision.update({ where: { id: revision.id }, data: { status: action === "approve" ? "APPROVED" : "REJECTED", reviewedById: actor.id, rejectionReason: action === "reject" ? reason : null } });
       } else throw new Error("UNKNOWN_APPROVAL");
       await tx.approvalRequest.update({ where: { id: approval.id }, data: { status: action === "approve" ? "APPROVED" : "REJECTED", reviewedById: actor.id, reviewedAt: new Date(), rejectionReason: action === "reject" ? reason : null } });
