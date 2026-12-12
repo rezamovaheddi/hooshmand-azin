@@ -46,7 +46,7 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
         src={images.hero}
         alt=""
         aria-hidden="true"
-        className="absolute inset-x-0 top-[-60svh] h-[calc(100%+60svh)] w-full object-cover object-top"
+        className="absolute inset-x-0 top-[-75svh] h-[calc(100%+75svh)] w-full object-cover object-top"
         sizes="100vw"
         fetchPriority="high"
       />
