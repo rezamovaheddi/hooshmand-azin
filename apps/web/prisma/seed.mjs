@@ -104,6 +104,47 @@ const priceBase = {
   "other-ingredients": 12500000,
   "additives": 95000000,
 };
+
+// Every demo product gets a relevant, self-hosted photo. The source photos are
+// kept in public/images/candidates and are licensed assets already included in
+// the project; keeping the mapping here makes the seed idempotent and ensures
+// the client never has to guess a product image from its category.
+const productImages = {
+  "feed-corn": "/images/candidates/cereals-1.webp",
+  "feed-barley": "/images/candidates/cereals4-2.webp",
+  "feed-wheat": "/images/candidates/cereals4-1.webp",
+  "sorghum": "/images/candidates/cereals2-1.webp",
+  "oats": "/images/candidates/cereals-3.webp",
+  "soybeans": "/images/candidates/oilseeds-2.webp",
+  "rapeseed": "/images/candidates/oilseeds-1.webp",
+  "canola": "/images/candidates/oilseeds4-1.webp",
+  "sunflower-seeds": "/images/candidates/oilseeds4-2.webp",
+  "soybean-meal": "/images/candidates/meals-1.webp",
+  "soybean-hulls": "/images/candidates/meals-2.webp",
+  "canola-meal": "/images/candidates/meals-3.webp",
+  "sunflower-meal": "/images/candidates/powder-1.webp",
+  "cottonseed-meal": "/images/candidates/powder-2.webp",
+  "corn-ddgs": "/images/candidates/corn2-1.webp",
+  "corn-gluten-meal": "/images/candidates/corn-1.webp",
+  "corn-gluten-feed": "/images/candidates/corn2-2.webp",
+  "corn-germ-meal": "/images/candidates/corn-2.webp",
+  "corn-oil": "/images/candidates/byproducts-1.webp",
+  "wheat-bran": "/images/candidates/cereals4-2.webp",
+  "sugar-beet-pulp": "/images/candidates/other-3.webp",
+  "molasses": "/images/candidates/other-2.webp",
+  "alfalfa-hay": "/images/candidates/other-1.webp",
+  "vitamins": "/images/candidates/additives-1.webp",
+  "minerals": "/images/candidates/additives-2.webp",
+  "amino-acids": "/images/candidates/additives-3.webp",
+  "enzymes": "/images/candidates/additives2-1.webp",
+  "probiotics": "/images/candidates/additives3-1.webp",
+  "antioxidants": "/images/candidates/additives3-2.webp",
+};
+
+function productImage(slug) {
+  return productImages[slug] ?? null;
+}
+
 function demoPrice(catSlug, index) {
   const base = priceBase[catSlug] ?? 20000000;
   return base + index * 1250000;
@@ -131,15 +172,23 @@ async function main() {
     });
     for (const [idx, [slug, faName, enName]] of c.products.entries()) {
       const priceToman = demoPrice(c.slug, idx);
+      const existing = await db.product.findUnique({ where: { slug }, select: { imagePath: true } });
       const product = await db.product.upsert({
         where: { slug },
-        update: { categoryId: cat.id, priceToman },
+        // Seeded photos fill an empty slot but never replace an image selected
+        // later by an administrator in the ERP.
+        update: {
+          categoryId: cat.id,
+          priceToman,
+          ...(existing?.imagePath ? {} : { imagePath: productImage(slug) }),
+        },
         create: {
           slug, categoryId: cat.id,
           status: "Draft",
           isDemo: true,
           packaging: "bulk | bags | bigbag",
           priceToman,
+          imagePath: productImage(slug),
           translations: { create: [
             { locale: "fa", name: faName, status: "Draft",
               shortIntro: `${faName} — داده نمونه (DEMO). مشخصات فنی پس از دریافت مدرک تکمیل می‌شود.` },

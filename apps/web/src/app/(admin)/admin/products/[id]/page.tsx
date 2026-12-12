@@ -28,7 +28,8 @@ export default async function Page({ params }: { params: Promise<{id:string}> })
     const imageUrl = `/api/product-images/${id}/`;
     if (upload && (upload.length > 560000 || !/^\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(upload))) throw new Error("تصویر نامعتبر است");
     if (upload) imagePath = imageUrl;
-    if (imagePath && imagePath !== imageUrl && !Object.values(CATEGORY_IMAGES).includes(imagePath)) throw new Error("تصویر نامعتبر است");
+    const isStaticProductImage = imagePath ? /^\/images\/(?:candidates|products)\/[a-z0-9._-]+\.(?:webp|jpe?g|png)$/i.test(imagePath) : false;
+    if (imagePath && imagePath !== imageUrl && !Object.values(CATEGORY_IMAGES).includes(imagePath) && !isStaticProductImage) throw new Error("تصویر نامعتبر است");
     if (priced && (!amount || !Number.isInteger(priceToman) || Number(priceToman)<0 || Number(priceToman)>2147483647 || !["kg","ton"].includes(String(priceBasis)))) throw new Error("مبلغ و واحد قیمت لازم است");
     if (upload) await db.setting.upsert({where:{key}, create:{key,value:upload}, update:{value:upload}});
     else if (imagePath !== imageUrl) await db.setting.deleteMany({where:{key}});
