@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
           },
           // noindex control (B-03): dev/staging never indexed; production honours per-page metadata
           { key: "X-Robots-Tag", value: robotsPolicy },
-          // CSP (B-01): self-contained site, no external resources (§14.1)
+          // CSP (B-01): local assets and Neshan map resources
           {
             key: "Content-Security-Policy",
             value: [
@@ -52,9 +52,10 @@ const nextConfig: NextConfig = {
                 ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
                 : "script-src 'self' 'unsafe-inline'",
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: blob:",
+              "img-src 'self' data: blob: https://*.neshan.org",
               "font-src 'self'",
-              "connect-src 'self'",
+              "connect-src 'self' https://*.neshan.org",
+              "worker-src 'self' blob:",
               "frame-ancestors 'none'",
               "base-uri 'self'",
               "form-action 'self'",

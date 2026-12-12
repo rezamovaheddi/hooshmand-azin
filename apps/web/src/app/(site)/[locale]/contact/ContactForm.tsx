@@ -62,13 +62,13 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
   if (status === "ok") {
     return (
-      <div role="status" className="rounded-xl border p-6" style={{ background: "var(--c-badge-bg)" }}>
+      <div role="status" className="border p-6" style={{ background: "var(--c-badge-bg)" }}>
         <p className="font-bold text-heading">{ui.contact.success[l]}</p>
       </div>
     );
   }
 
-  const inputCls = "mt-1 w-full rounded-lg border border-line bg-surface p-3 text-base transition focus:border-cta";
+  const inputCls = "mt-1 w-full border border-line bg-surface p-3 text-base transition focus:border-cta";
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-4">
@@ -116,7 +116,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
       <div aria-live="polite">
         {status === "error" && (
-          <p role="alert" className="rounded-lg p-3 text-sm font-semibold" style={{ background: "var(--c-badge-bg)", color: "var(--c-badge-text)" }}>
+          <p role="alert" className="p-3 text-sm font-semibold" style={{ background: "var(--c-badge-bg)", color: "var(--c-badge-text)" }}>
             {errorMsg}
           </p>
         )}
@@ -125,7 +125,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-full bg-cta px-8 py-3 font-bold text-white transition hover:bg-cta-hover disabled:opacity-60"
+        className="bg-cta px-8 py-3 font-bold text-white transition hover:bg-cta-hover disabled:opacity-60"
       >
         {status === "sending" ? ui.contact.sending[l] : ui.contact.submit[l]}
       </button>

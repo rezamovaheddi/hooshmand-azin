@@ -4,11 +4,12 @@ import { notFound } from "next/navigation";
 import { isLocale, ui, tr, type Locale } from "@/lib/i18n";
 import { getSiteContent, getSiteImages } from "@/lib/content";
 import Reveal from "@/components/Reveal";
+import NeshanMap from "./NeshanMap";
 import ContactForm from "./ContactForm";
 
 // Contact page — the most detailed page. Full-bleed photo banner (same design
 // system as home/about), contact cards, messaging channels, direct message
-// form with server-side validation, and a smooth gradient into the footer.
+// form with server-side validation, and a location map.
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -53,17 +54,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           className="absolute inset-0 h-full w-full object-cover"
           fetchPriority="high"
         />
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(100deg, var(--c-hero-tint-from) 0%, var(--c-hero-tint-from) 45%, var(--c-hero-tint-to) 100%)" }}
-          aria-hidden="true"
-        />
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" aria-hidden="true" />
-        <div
-          className="absolute inset-x-0 bottom-0 h-36"
-          style={{ background: "linear-gradient(to bottom, transparent, color-mix(in srgb, var(--c-surface) 45%, transparent) 55%, var(--c-surface) 96%)" }}
-          aria-hidden="true"
-        />
+        <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
         <div className="relative mx-auto flex min-h-[70svh] w-full max-w-6xl flex-col justify-center px-4 py-24 text-center">
           <nav aria-label="breadcrumb" className="mb-3 text-sm text-white/75">
             <Link href={`/${l}/`} className="transition hover:text-white">{tr(l, "خانه", "Home", "Главная")}</Link>
@@ -83,7 +74,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           <div className="mt-8">
             <Link
               href={`tel:${contact.phone.replace(/\s/g, "")}`}
-              className="inline-block rounded-full bg-accent-solid px-9 py-3.5 font-bold text-heading transition hover:scale-[1.03]"
+              className="inline-block bg-accent-solid px-9 py-3.5 font-bold text-heading transition hover:scale-[1.03]"
             >
               {ui.cta.callUs[l]}
             </Link>
@@ -119,14 +110,14 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           <div className="lg:col-span-3">
             <Reveal>
               <h2 className="text-xl font-bold text-heading">{ui.contact.formTitle[l]}</h2>
-              <div className="mt-4 rounded-2xl border border-line bg-surface p-6">
+              <div className="mt-4 border border-line bg-surface p-6">
                 <ContactForm locale={l} />
               </div>
             </Reveal>
           </div>
           <aside className="lg:col-span-2">
             <Reveal delay={100}>
-              <div className="rounded-2xl border border-line bg-page p-6 text-sm leading-7 text-body">
+              <div className="border border-line bg-page p-6 text-sm leading-7 text-body">
                 <p className="font-bold text-heading">{ui.contact.hours[l]}</p>
                 <p className="mt-1">{contact.hours}</p>
                 <p className="mt-4 font-bold text-heading">{ui.contact.messengers[l]}</p>
@@ -140,6 +131,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           </aside>
         </div>
       </section>
+      <NeshanMap locale={l} mapKey={process.env.NESHAN_WEB_MAP_KEY} />
     </>
   );
 }

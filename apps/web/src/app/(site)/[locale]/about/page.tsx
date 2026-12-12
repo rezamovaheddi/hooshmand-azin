@@ -71,13 +71,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           className="absolute inset-0 h-full w-full object-cover"
           fetchPriority="high"
         />
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(100deg, var(--c-hero-tint-from) 0%, var(--c-hero-tint-from) 45%, var(--c-hero-tint-to) 100%)" }}
-          aria-hidden="true"
-        />
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" aria-hidden="true" />
-        <div className="absolute inset-x-0 bottom-0 h-56" style={{ background: "linear-gradient(to bottom, transparent, var(--c-surface))" }} aria-hidden="true" />
+        <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
 
         <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-24 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/80">
@@ -159,7 +153,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* MISSION / VISION — dark green + light cards, gold ring marks */}
-      <section className="bg-page py-20 sm:py-24" aria-label={tr(l, "ماموریت و چشم‌انداز", "Mission and vision", "Миссия и видение")}>
+      <section className="mx-4 rounded-3xl bg-page py-20 sm:mx-8 sm:py-24" aria-label={tr(l, "ماموریت و چشم‌انداز", "Mission and vision", "Миссия и видение")}>
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid gap-6 lg:grid-cols-2">
             <Reveal>
@@ -249,7 +243,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 decoding="async"
                 className="h-[300px] w-full object-cover sm:h-[420px] lg:h-[520px]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" aria-hidden="true" />
+              <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-6 text-sm font-semibold text-white sm:p-8 sm:text-base">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-solid" aria-hidden="true" />
                 {t.cowCaption[l]}
