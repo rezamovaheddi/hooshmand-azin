@@ -7,6 +7,7 @@ import { getSiteContent, getSiteImages } from "@/lib/content";
 import Reveal from "@/components/Reveal";
 import CategoryShowcase from "@/components/CategoryShowcase";
 import ProductSwiper from "@/components/ProductSwiper";
+import HeroWheatBackground from "@/components/HeroWheatBackground";
 
 // Showcase home v3 (owner feedback 2026-11-29): ONE photo backs the whole page —
 // the opening view is its top slice (full-screen hero), and scrolling reveals the
@@ -63,6 +64,7 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
         className="relative flex min-h-svh flex-col border-b border-white/10 bg-white/[0.04]"
         aria-labelledby="hero-title"
       >
+        <HeroWheatBackground />
         <div className="pointer-events-none absolute inset-0 bg-white/[0.06]" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-24 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/80">
