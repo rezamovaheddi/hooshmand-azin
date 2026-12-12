@@ -114,21 +114,21 @@ const productImages = {
   "feed-barley": "/images/candidates/cereals4-2.webp",
   "feed-wheat": "/images/candidates/cereals4-1.webp",
   "sorghum": "/images/candidates/cereals2-1.webp",
-  "oats": "/images/candidates/cereals-3.webp",
+  "oats": "/images/products/oats.webp",
   "soybeans": "/images/candidates/oilseeds-2.webp",
   "rapeseed": "/images/candidates/oilseeds-1.webp",
   "canola": "/images/candidates/oilseeds4-1.webp",
   "sunflower-seeds": "/images/candidates/oilseeds4-2.webp",
   "soybean-meal": "/images/candidates/meals-1.webp",
   "soybean-hulls": "/images/candidates/meals-2.webp",
-  "canola-meal": "/images/candidates/meals-3.webp",
-  "sunflower-meal": "/images/candidates/powder-1.webp",
+  "canola-meal": "/images/products/canola-meal.webp",
+  "sunflower-meal": "/images/products/sunflower-meal.webp",
   "cottonseed-meal": "/images/candidates/powder-2.webp",
   "corn-ddgs": "/images/candidates/corn2-1.webp",
-  "corn-gluten-meal": "/images/candidates/corn-1.webp",
+  "corn-gluten-meal": "/images/products/corn-gluten-meal.webp",
   "corn-gluten-feed": "/images/candidates/corn2-2.webp",
-  "corn-germ-meal": "/images/candidates/corn-2.webp",
-  "corn-oil": "/images/candidates/byproducts-1.webp",
+  "corn-germ-meal": "/images/products/corn-germ-meal.webp",
+  "corn-oil": "/images/products/corn-oil.webp",
   "wheat-bran": "/images/candidates/cereals4-2.webp",
   "sugar-beet-pulp": "/images/candidates/other-3.webp",
   "molasses": "/images/candidates/other-2.webp",
@@ -173,6 +173,8 @@ async function main() {
     for (const [idx, [slug, faName, enName]] of c.products.entries()) {
       const priceToman = demoPrice(c.slug, idx);
       const existing = await db.product.findUnique({ where: { slug }, select: { imagePath: true } });
+      const seededImage = productImage(slug);
+      const shouldSetSeedImage = !existing?.imagePath || existing.imagePath.startsWith("/images/candidates/");
       const product = await db.product.upsert({
         where: { slug },
         // Seeded photos fill an empty slot but never replace an image selected
@@ -180,7 +182,7 @@ async function main() {
         update: {
           categoryId: cat.id,
           priceToman,
-          ...(existing?.imagePath ? {} : { imagePath: productImage(slug) }),
+          ...(shouldSetSeedImage ? { imagePath: seededImage } : {}),
         },
         create: {
           slug, categoryId: cat.id,
@@ -188,7 +190,7 @@ async function main() {
           isDemo: true,
           packaging: "bulk | bags | bigbag",
           priceToman,
-          imagePath: productImage(slug),
+          imagePath: seededImage,
           translations: { create: [
             { locale: "fa", name: faName, status: "Draft",
               shortIntro: `${faName} — داده نمونه (DEMO). مشخصات فنی پس از دریافت مدرک تکمیل می‌شود.` },
