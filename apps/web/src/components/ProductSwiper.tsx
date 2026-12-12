@@ -210,7 +210,6 @@ export default function ProductSwiper({
           // out so the wrap from +count/2 to -count/2 never pops into view.
           const visible = distance < 2;
           const x = dir * pos * STEP;
-          const ry = Math.max(-2.2, Math.min(2.2, pos)) * 20 * dir;
           const z = -Math.min(distance, 2) * 80;
           const scale = 1 - Math.min(distance, 2) * 0.07;
           const href = item.categorySlug
@@ -236,7 +235,7 @@ export default function ProductSwiper({
               }}
               className="group absolute left-1/2 top-1/2 block h-[360px] w-[280px] overflow-hidden rounded-3xl border border-white/15 bg-white/[0.06] shadow-2xl backdrop-blur-md sm:h-[420px] sm:w-[320px] lg:h-[460px] lg:w-[360px]"
               style={{
-                transform: `translate(-50%, -50%) translateX(${x}px) translateZ(${z}px) rotateY(${ry}deg) scale(${scale})`,
+                transform: `translate(-50%, -50%) translateX(${x}px) translateZ(${z}px) scale(${scale})`,
                 zIndex: Math.round(50 - distance * 10),
                 opacity: visible ? Math.max(0, 1 - Math.max(0, distance - 1)) : 0,
                 pointerEvents: offset === 0 || distance < 2.4 ? "auto" : "none",
