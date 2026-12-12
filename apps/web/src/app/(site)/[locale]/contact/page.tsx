@@ -115,7 +115,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               </div>
             </Reveal>
           </div>
-          <aside className="lg:col-span-2">
+          <aside className="lg:col-span-2 lg:pt-12">
             <Reveal delay={100}>
               <div className="border border-line bg-page p-6 text-sm leading-7 text-body">
                 <p className="font-bold text-heading">{ui.contact.hours[l]}</p>
