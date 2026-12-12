@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ui, tr, type Locale } from "@/lib/i18n";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
@@ -14,7 +13,6 @@ import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export default function SiteHeader({ locale }: { locale: Locale }) {
   const l = locale;
-  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
@@ -22,7 +20,9 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
-  const overHero = (pathname === `/${l}/` || pathname === `/${l}`) && !scrolled;
+  // At the top the header overlays each page's hero; after scrolling it becomes
+  // a fixed glass surface so the navigation remains available everywhere.
+  const atTop = !scrolled;
 
   const nav = [
     { href: `/${l}/`, label: ui.nav.home[l] },
@@ -33,9 +33,9 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   ];
 
   const lightText = true;
-  const shell = overHero
-    ? "inset-x-0 top-0 bg-transparent border-b border-transparent"
-    : "inset-x-0 top-0 rounded-b-2xl border-0 backdrop-blur-sm backdrop-saturate-150 overflow-hidden";
+  const shell = atTop
+    ? "absolute inset-x-0 top-0 bg-transparent border-b border-transparent"
+    : "fixed inset-x-0 top-0 rounded-b-2xl border-0 backdrop-blur-sm backdrop-saturate-150 overflow-hidden";
   const logoText = lightText ? "text-white" : "text-heading";
   const navLink = lightText
     ? "text-white/90 hover:text-white"
@@ -44,19 +44,19 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
 
   return (
     <header
-      className={`fixed z-50 transition-all duration-300 ${shell}`}
-      style={overHero ? undefined : { backgroundColor: "rgba(12, 10, 8, 0.18)" }}
+      className={`z-50 transition-all duration-300 ${shell}`}
+      style={atTop ? undefined : { backgroundColor: "rgba(12, 10, 8, 0.18)" }}
     >
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
         <Link href={`/${l}/`} className="flex items-center gap-2" aria-label={ui.brandPlaceholder[l]}>
           <span
-            className={`flex h-9 w-9 items-center justify-center rounded-sm transition-colors ${overHero ? "bg-white/15 ring-1 ring-white/30" : "bg-cta"}`}
+            className={`flex h-9 w-9 items-center justify-center rounded-sm transition-colors ${atTop ? "bg-white/15 ring-1 ring-white/30" : "bg-cta"}`}
             aria-hidden="true"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
               <path
                 d="M12 3v18M12 12c0-4 3-7 7-7 0 4-3 7-7 7Zm0 0c0-4-3-7-7-7 0 4 3 7 7 7Z"
-                stroke={overHero ? "#ffffff" : "#E3C978"}
+                stroke={atTop ? "#ffffff" : "#E3C978"}
                 strokeWidth="1.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
