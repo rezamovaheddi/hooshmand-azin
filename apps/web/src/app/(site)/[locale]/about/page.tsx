@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { isLocale, ui, tr, type Locale } from "@/lib/i18n";
 import { categoryImage, categoryAlt } from "@/lib/category-images";
-import { getSiteContent, getSiteImages } from "@/lib/content";
+import { getSiteContent } from "@/lib/content";
 import Reveal from "@/components/Reveal";
 import CategoryShowcase from "@/components/CategoryShowcase";
 import CtaBand from "@/components/CtaBand";
@@ -49,7 +49,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   if (!isLocale(locale)) notFound();
   const l = locale as Locale;
   const content = await getSiteContent(l);
-  const images = await getSiteImages();
 
   const categories = await db.productCategory.findMany({
     orderBy: { sortOrder: "asc" },
@@ -65,7 +64,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* HERO — full-screen photo, same overlay language as the home page */}
       <section className="relative flex min-h-svh flex-col overflow-hidden" aria-labelledby="about-title">
         <img
-          src={images.aboutHero}
+          src="/images/cta-aerial.webp"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
@@ -153,7 +152,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* MISSION / VISION — dark green + light cards, gold ring marks */}
-      <section className="mx-4 rounded-sm bg-page py-20 sm:mx-8 sm:py-24" aria-label={tr(l, "ماموریت و چشم‌انداز", "Mission and vision", "Миссия и видение")}>
+      <section className="bg-surface py-20 sm:py-24" aria-label={tr(l, "ماموریت و چشم‌انداز", "Mission and vision", "Миссия и видение")}>
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid gap-6 lg:grid-cols-2">
             <Reveal>
@@ -193,7 +192,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="mt-12 grid grid-cols-1 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-0">
             {valueItems.map((v, i) => (
               <Reveal key={v.t} delay={i * 80}>
-                <div className={`flex h-full flex-col items-center px-4 text-center ${i > 0 ? "lg:border-s lg:border-line" : ""}`}>
+                <div className="flex h-full flex-col items-center px-4 text-center">
                   <RingMark className="h-10 w-10 text-accent-solid" />
                   <h3 className="mt-4 text-lg font-bold text-heading">{v.t}</h3>
                   <p className="mt-2 max-w-[15rem] text-sm leading-7 text-body">{v.d}</p>
@@ -229,28 +228,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             }))}
           />
         </Reveal>
-      </section>
-
-      {/* COW PHOTO — closes the page on the dairy/feed image */}
-      <section className="bg-surface py-16 sm:py-20" aria-label={t.cowCaption[l]}>
-        <div className="mx-auto max-w-6xl px-4">
-          <Reveal>
-            <figure className="relative overflow-hidden rounded-sm shadow-3">
-              <img
-                src={images.aboutPhoto}
-                alt={tr(l, "گاوهای شیری هلشتاین در خط خوراک‌خوری یک دامداری", "Holstein dairy cows at a farm feed bunk", "Голштинские молочные коровы у кормового стола фермы")}
-                loading="lazy"
-                decoding="async"
-                className="h-[300px] w-full object-cover sm:h-[420px] lg:h-[520px]"
-              />
-              <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
-              <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-6 text-sm font-semibold text-white sm:p-8 sm:text-base">
-                <span className="h-1.5 w-1.5 rounded-sm bg-accent-solid" aria-hidden="true" />
-                {t.cowCaption[l]}
-              </figcaption>
-            </figure>
-          </Reveal>
-        </div>
       </section>
 
       <CtaBand locale={l} />

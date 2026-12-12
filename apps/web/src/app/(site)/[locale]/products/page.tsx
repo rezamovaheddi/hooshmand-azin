@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { isLocale, ui, toFaDigits, tr, type Locale } from "@/lib/i18n";
@@ -65,7 +64,7 @@ export default async function ProductsHub({
       {/* full-bleed photo banner — same tint/scrim system as the home hero */}
       <section className="relative overflow-hidden" aria-labelledby="products-title">
         <img
-          src="/images/hero-feed-truck.webp"
+          src="/images/wheat-dusk-hd.webp"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
@@ -78,11 +77,6 @@ export default async function ProductsHub({
         />
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-28 text-white">
-          <nav aria-label="breadcrumb" className="mb-3 text-sm text-white/75">
-            <Link href={`/${l}/`} className="transition hover:text-white">{tr(l, "خانه", "Home", "Главная")}</Link>
-            <span className="mx-2">/</span>
-            <span aria-current="page">{ui.nav.products[l]}</span>
-          </nav>
           <h1 id="products-title" className="text-3xl font-extrabold sm:text-4xl">
             {ui.products.title[l]}
           </h1>
