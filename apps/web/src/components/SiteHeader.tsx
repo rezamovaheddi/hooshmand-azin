@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { ui, tr, type Locale } from "@/lib/i18n";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 
@@ -12,7 +14,15 @@ import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 export default function SiteHeader({ locale }: { locale: Locale }) {
   const l = locale;
-  const overHero = true;
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  const overHero = (pathname === `/${l}/` || pathname === `/${l}`) && !scrolled;
 
   const nav = [
     { href: `/${l}/`, label: ui.nav.home[l] },
@@ -23,7 +33,9 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   ];
 
   const lightText = true;
-  const shell = "rounded-2xl border border-white/15 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.22)]";
+  const shell = overHero
+    ? "inset-x-0 top-0 bg-transparent border-b border-transparent"
+    : "inset-x-3 top-3 sm:inset-x-5 rounded-2xl border border-white/15 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.22)]";
   const logoText = lightText ? "text-white" : "text-heading";
   const navLink = lightText
     ? "text-white/90 hover:text-white"
@@ -32,8 +44,8 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
 
   return (
     <header
-      className={`fixed inset-x-3 top-3 z-50 transition-all duration-300 sm:inset-x-5 ${shell}`}
-      style={{ backgroundColor: "color-mix(in srgb, color-mix(in srgb, var(--c-footer) 75%, #080808 25%) 88%, transparent)" }}
+      className={`fixed z-50 transition-all duration-300 ${shell}`}
+      style={overHero ? undefined : { backgroundColor: "color-mix(in srgb, color-mix(in srgb, var(--c-footer) 75%, #080808 25%) 88%, transparent)" }}
     >
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
         <Link href={`/${l}/`} className="flex items-center gap-2" aria-label={ui.brandPlaceholder[l]}>
