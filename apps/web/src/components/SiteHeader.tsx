@@ -35,7 +35,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   const lightText = true;
   const shell = overHero
     ? "inset-x-0 top-0 bg-transparent border-b border-transparent"
-    : "inset-x-0 top-0 rounded-none border-0 backdrop-blur-sm backdrop-saturate-150";
+    : "inset-x-0 top-0 rounded-b-2xl border-0 backdrop-blur-sm backdrop-saturate-150 overflow-hidden";
   const logoText = lightText ? "text-white" : "text-heading";
   const navLink = lightText
     ? "text-white/90 hover:text-white"
