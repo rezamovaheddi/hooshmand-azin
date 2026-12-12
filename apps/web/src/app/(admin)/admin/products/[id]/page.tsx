@@ -15,17 +15,26 @@ export default async function Page({ params }: { params: Promise<{id:string}> })
   async function save(form: FormData) {
     "use server";
     if (!(await requireAdmin())) redirect("/admin/login/");
-    const imagePath = String(form.get("image") || "") || null;
+    let imagePath = String(form.get("image") || "") || null;
     const priced = form.has("priced");
     const amount = String(form.get("amount") ?? "").trim();
     const priceToman = priced ? Number(amount) : null;
     const priceBasis = priced ? String(form.get("basis")) : null;
-    if (imagePath && !Object.values(CATEGORY_IMAGES).includes(imagePath)) throw new Error("تصویر نامعتبر است");
+    const upload = String(form.get("upload") || "");
+    const key = `product.photo.${id}`;
+    const imageUrl = `/api/product-images/${id}/`;
+    if (upload && (upload.length > 560000 || !/^\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(upload))) throw new Error("تصویر نامعتبر است");
+    if (upload) imagePath = imageUrl;
+    if (imagePath && imagePath !== imageUrl && !Object.values(CATEGORY_IMAGES).includes(imagePath)) throw new Error("تصویر نامعتبر است");
     if (priced && (!amount || !Number.isInteger(priceToman) || Number(priceToman)<0 || Number(priceToman)>2147483647 || !["kg","ton"].includes(String(priceBasis)))) throw new Error("مبلغ و واحد قیمت لازم است");
-    await db.product.update({where:{id,deletedAt:null},data:{imagePath,priceToman,priceBasis}});
+    await db.$transaction(async tx => {
+      if (upload) await tx.setting.upsert({where:{key}, create:{key,value:upload}, update:{value:upload}});
+      else if (imagePath !== imageUrl) await tx.setting.deleteMany({where:{key}});
+      await tx.product.update({where:{id,deletedAt:null},data:{imagePath,priceToman,priceBasis}});
+    });
     revalidatePath("/[locale]", "layout");
     redirect("/admin/products/");
   }
-  return <main className="mx-auto max-w-2xl p-6"><a href="/admin/products/">← محصولات</a><h1 className="my-5 text-2xl font-bold">{product.translations[0]?.name ?? product.slug}</h1>
+  return <main className="mx-auto max-w-5xl px-4 py-8 sm:px-8"><a href="/admin/products/">محصولات / ویرایش جزئیات</a><h1 className="my-5 text-2xl font-bold">{product.translations[0]?.name ?? product.slug}</h1>
     <Details save={save} image={product.imagePath} fallback={categoryImage(product.category.slug)} amount={product.priceToman} basis={product.priceBasis}/></main>;
 }
