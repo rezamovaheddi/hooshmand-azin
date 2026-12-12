@@ -6,7 +6,7 @@ export default function CtaBand({ locale }: { locale: Locale }) {
   const l = locale;
   return (
     <section className="mx-auto max-w-6xl px-4 pb-4" aria-labelledby="cta-band">
-      <div className="rounded-2xl border border-line bg-page px-6 py-14 text-center sm:px-12">
+      <div className="rounded-[2rem] bg-linear-to-b from-page to-surface px-6 py-10 text-center shadow-[0_8px_32px_color-mix(in_srgb,var(--c-cta)_6%,transparent)] sm:rounded-[3rem] sm:px-12 sm:py-14">
         <h2 id="cta-band" className="text-2xl font-bold text-heading sm:text-3xl">
           {ui.cta.bandTitle[l]}
         </h2>
