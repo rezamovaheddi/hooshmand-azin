@@ -136,11 +136,13 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
       >
         <div className="pointer-events-none absolute inset-0 bg-white/[0.06]" aria-hidden="true" />
         <Reveal className="relative z-10 mx-auto max-w-6xl px-4">
-          <h2 id="cats-title" className="text-center text-2xl font-bold text-white sm:text-3xl">
+          <h2 id="cats-title" className="flex items-center justify-center gap-4 text-2xl font-bold text-white sm:text-3xl
+            before:h-px before:w-14 before:bg-gradient-to-r before:from-transparent before:to-[#e3c978] rtl:before:rotate-180
+            after:h-px after:w-14 after:bg-gradient-to-l after:from-transparent after:to-[#e3c978] rtl:after:rotate-180">
             {ui.home.categoriesTitle[l]}
           </h2>
         </Reveal>
-        <Reveal className="relative z-10 mt-10 max-md:px-4">
+        <Reveal className="relative z-10 mt-7 px-4 sm:mt-10 lg:px-8">
           <CategoryShowcase
             locale={l}
             items={categories.map((c) => ({
