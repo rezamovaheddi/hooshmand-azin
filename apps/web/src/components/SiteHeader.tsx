@@ -1,8 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { ui, tr, type Locale } from "@/lib/i18n";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 
@@ -10,25 +8,11 @@ import ThemeSwitcher from "@/components/ThemeSwitcher";
 // - no CTA button in the header (contact lives in the 5 nav items)
 // - language switcher as plain "FA|EN" text — no box
 // - the 5 nav items are exactly centered on the page
-// - transparent over photo heroes, soft blurred surface on light pages / scroll
+// - consistent dark frosted surface across public pages
 
 export default function SiteHeader({ locale }: { locale: Locale }) {
   const l = locale;
-  const pathname = usePathname() ?? `/${l}/`;
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-
-  const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
-  const overHero =
-    !scrolled &&
-    (normalized === `/${l}/` || /^\/(fa|en|ru)\/products\/[^/]+\/[^/]+\/$/.test(normalized));
+  const overHero = true;
 
   const nav = [
     { href: `/${l}/`, label: ui.nav.home[l] },
@@ -38,12 +22,8 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
     { href: `/${l}/contact/`, label: ui.nav.contact[l] },
   ];
 
-  const lightText = overHero || scrolled;
-  const shell = scrolled
-    ? "rounded-2xl border border-white/15 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.22)]"
-    : overHero
-    ? "bg-transparent border-b border-transparent"
-    : "bg-surface/80 border-b border-line backdrop-blur-md";
+  const lightText = true;
+  const shell = "rounded-2xl border border-white/15 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.22)]";
   const logoText = lightText ? "text-white" : "text-heading";
   const navLink = lightText
     ? "text-white/90 hover:text-white"
@@ -52,8 +32,8 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
 
   return (
     <header
-      className={`fixed z-50 transition-all duration-300 ${shell} ${scrolled ? "inset-x-3 top-3 sm:inset-x-5" : "inset-x-0 top-0"}`}
-      style={scrolled ? { backgroundColor: "color-mix(in srgb, color-mix(in srgb, var(--c-footer) 75%, #080808 25%) 88%, transparent)" } : undefined}
+      className={`fixed inset-x-3 top-3 z-50 transition-all duration-300 sm:inset-x-5 ${shell}`}
+      style={{ backgroundColor: "color-mix(in srgb, color-mix(in srgb, var(--c-footer) 75%, #080808 25%) 88%, transparent)" }}
     >
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
         <Link href={`/${l}/`} className="flex items-center gap-2" aria-label={ui.brandPlaceholder[l]}>
