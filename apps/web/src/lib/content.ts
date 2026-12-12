@@ -106,7 +106,7 @@ export async function saveSiteContent(locale: Locale, data: Record<string, unkno
 }
 
 export const DEFAULT_IMAGES: SiteImages = {
-  hero: "/images/wheat-dusk.webp",
+  hero: "/images/wheat-dusk-hd.webp",
   productsBanner: "/images/hero-feed-truck.webp",
   categories: {},
   aboutHero: "/images/hero-feed-truck.webp",
