@@ -31,15 +31,19 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function ProductsHub({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ category?: string | string[] }>;
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const l = locale as Locale;
+  const query = await searchParams;
+  const category = typeof query.category === "string" ? query.category : undefined;
 
   const products = await db.product.findMany({
-    where: { deletedAt: null },
+    where: { deletedAt: null, ...(category ? { category: { slug: category, deletedAt: null } } : {}) },
     include: {
       translations: {},
       category: true,

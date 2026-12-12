@@ -14,9 +14,7 @@ type Item = { slug: string; name: string; photo: string; alt: string; count: num
 export default function CategoryShowcase({ locale, items }: { locale: Locale; items: Item[] }) {
   const l = locale;
   const [hovered, setHovered] = useState<number | null>(null);
-  const [active, setActive] = useState<number | null>(null);
-
-  const expanded = hovered ?? active;
+  const expanded = hovered;
 
   return (
     <div onMouseLeave={() => setHovered(null)}>
@@ -53,7 +51,7 @@ export default function CategoryShowcase({ locale, items }: { locale: Locale; it
               }}
               aria-hidden="true"
             />
-            <button type="button" className="absolute inset-0 z-10 rounded-[1.15rem] focus-visible:outline-2 focus-visible:outline-[#e3c978]" aria-label={item.name} aria-expanded={isExpanded} onClick={() => {setHovered(null);setActive(active === i ? null : i);}} />
+            <Link href={`/${l}/products/?category=${encodeURIComponent(item.slug)}`} className="absolute inset-0 z-10 rounded-[1.15rem] focus-visible:outline-2 focus-visible:outline-[#e3c978]" aria-label={item.name} />
             <span className="pointer-events-none absolute inset-0 flex flex-col items-start justify-between gap-2 overflow-y-auto p-3 text-white sm:p-4 md:p-2 xl:p-4">
               <span className="rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-xs font-semibold backdrop-blur-md">
                 {l === "fa" ? `${toFaDigits(item.count)} کالا` : `${item.count} ${tr(l, "کالا", "products", "позиций")}`}
@@ -63,25 +61,13 @@ export default function CategoryShowcase({ locale, items }: { locale: Locale; it
                 <span className={`block text-balance text-sm font-bold leading-snug sm:text-base xl:text-lg ${isExpanded ? "md:text-2xl xl:text-3xl" : ""}`}>
                   {item.name}
                 </span>
-                {isExpanded && !item.products && (
+                {isExpanded && (
                   <span className="mt-2 block text-xs font-semibold text-[#ffe49c] sm:text-sm">
                     {tr(l, "مشاهده محصولات ←", "View products →", "К продукции →")}
                   </span>
                 )}
               </span>
             </span>
-            {isExpanded && item.products && (
-              <div className="absolute inset-x-2 top-12 bottom-16 z-20 grid grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3 md:bottom-20" aria-label={item.name}>
-                {item.products.map(product => (
-                  <Link key={product.slug} href={`/${l}/products/${item.slug}/${product.slug}/`} className="group/product relative min-h-24 overflow-hidden rounded-xl border border-white/25 focus-visible:outline-2 focus-visible:outline-white">
-                    <img src={product.photo} alt={product.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover/product:scale-105" />
-                    <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" aria-hidden="true" />
-                    <span className="absolute inset-x-0 bottom-0 p-2 text-xs font-bold text-white">{product.name}</span>
-                  </Link>
-                ))}
-                {item.products.length === 0 && <p className="col-span-full self-center text-center text-sm text-white">{tr(l, "هنوز محصولی در این دسته ثبت نشده است.", "No products in this category yet.", "В этой категории пока нет товаров.")}</p>}
-              </div>
-            )}
             {shrink && <span className="absolute inset-0 bg-black/25 transition-opacity duration-500" aria-hidden="true" />}
           </div>
         );
