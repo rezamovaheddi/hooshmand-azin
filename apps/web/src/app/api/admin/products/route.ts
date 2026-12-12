@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { ADMIN_COOKIE, verifyToken } from "@/lib/auth";
@@ -33,12 +34,12 @@ function slugify(name: string): string {
   return `product-${Date.now()}`;
 }
 
-async function uniqueSlug(base: string, id?: number): Promise<string> {
+async function uniqueSlug(tx: Prisma.TransactionClient, base: string): Promise<string> {
   let candidate = base || `product-${Date.now()}`;
   let n = 2;
   for (;;) {
-    const clash = await db.product.findFirst({
-      where: { slug: candidate, ...(id ? { id: { not: id } } : {}) },
+    const clash = await tx.product.findFirst({
+      where: { slug: candidate },
       select: { id: true },
     });
     if (!clash) return candidate;
@@ -91,10 +92,6 @@ export async function POST(request: Request) {
     if (body.status && !validStatus.includes(body.status)) {
       return NextResponse.json({ ok: false, error: "bad_status" }, { status: 400 });
     }
-    const cat = await db.productCategory.findUnique({ where: { slug: categorySlug }, select: { id: true } });
-    if (!cat) {
-      return NextResponse.json({ ok: false, error: "bad_category" }, { status: 400 });
-    }
     let priceToman: number | null = null;
     if (body.priceToman !== undefined && body.priceToman !== null) {
       if (typeof body.priceToman !== "number" || !Number.isFinite(body.priceToman) || body.priceToman < 0) {
@@ -102,20 +99,41 @@ export async function POST(request: Request) {
       }
       priceToman = Math.round(body.priceToman);
     }
-    const slug = await uniqueSlug(slugify(nameFa));
-    const created = await db.product.create({
-      data: { slug, categoryId: cat.id, status: body.status ?? "Draft", isDemo: body.isDemo === true, priceBasis: priceToman === null ? null : body.priceBasis, priceToman },
+    const created = await db.$transaction(async (tx) => {
+      const cat = await tx.productCategory.findFirst({
+        where: { slug: categorySlug, deletedAt: null },
+        select: { id: true },
+      });
+      if (!cat) return null;
+
+      const slug = await uniqueSlug(tx, slugify(nameFa));
+      const status = body.status ?? "Draft";
+      const product = await tx.product.create({
+        data: {
+          slug,
+          categoryId: cat.id,
+          status,
+          isDemo: body.isDemo === true,
+          priceBasis: priceToman === null ? null : body.priceBasis,
+          priceToman,
+          translations: { create: { locale: "fa", name: nameFa, shortIntro: shortIntroFa || null, status } },
+        },
+        select: { id: true, slug: true },
+      });
+      await tx.auditLog.create({
+        data: {
+          action: "admin.product.create",
+          entityType: "Product",
+          entityId: product.id,
+          detail: JSON.stringify({ slug, categoryId: cat.id, name: nameFa, priceToman }),
+        },
+      });
+      return product;
     });
-    await db.productTranslation.create({
-      data: { productId: created.id, locale: "fa", name: nameFa, shortIntro: shortIntroFa || null, status: body.status ?? "Draft" },
-    });
-    await db.auditLog.create({
-      data: {
-        action: "admin.product.create", entityType: "Product", entityId: created.id,
-        detail: JSON.stringify({ slug, categoryId: cat.id, name: nameFa, priceToman }),
-      },
-    });
-    return NextResponse.json({ ok: true, id: created.id, slug });
+    if (!created) {
+      return NextResponse.json({ ok: false, error: "bad_category" }, { status: 400 });
+    }
+    return NextResponse.json({ ok: true, ...created });
   }
 
   // ---------- EDIT branch (existing product) ----------
