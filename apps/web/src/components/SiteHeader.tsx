@@ -35,7 +35,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   const lightText = true;
   const shell = overHero
     ? "inset-x-0 top-0 bg-transparent border-b border-transparent"
-    : "inset-x-3 top-3 sm:inset-x-5 rounded-sm border border-white/15 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.22)]";
+    : "inset-x-3 top-3 sm:inset-x-5 rounded-2xl border-0 backdrop-blur-md shadow-[0_10px_28px_rgba(0,0,0,0.16)]";
   const logoText = lightText ? "text-white" : "text-heading";
   const navLink = lightText
     ? "text-white/90 hover:text-white"
@@ -45,7 +45,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   return (
     <header
       className={`fixed z-50 transition-all duration-300 ${shell}`}
-      style={overHero ? undefined : { backgroundColor: "color-mix(in srgb, color-mix(in srgb, var(--c-footer) 75%, #080808 25%) 88%, transparent)" }}
+      style={overHero ? undefined : { backgroundColor: "rgba(12, 10, 8, 0.58)" }}
     >
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
         <Link href={`/${l}/`} className="flex items-center gap-2" aria-label={ui.brandPlaceholder[l]}>
