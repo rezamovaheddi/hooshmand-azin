@@ -110,14 +110,14 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           <div className="lg:col-span-3">
             <Reveal>
               <h2 className="text-xl font-bold text-heading">{ui.contact.formTitle[l]}</h2>
-              <div className="mt-4 border border-line bg-surface p-6">
+              <div className="mt-4 rounded-sm border border-line bg-surface p-6">
                 <ContactForm locale={l} />
               </div>
             </Reveal>
           </div>
           <aside className="lg:col-span-2 lg:pt-12">
             <Reveal delay={100}>
-              <div className="border border-line bg-page p-6 text-sm leading-7 text-body">
+              <div className="rounded-sm border border-line bg-page p-6 text-sm leading-7 text-body">
                 <p className="font-bold text-heading">{ui.contact.hours[l]}</p>
                 <p className="mt-1">{contact.hours}</p>
                 <p className="mt-4 font-bold text-heading">{ui.contact.messengers[l]}</p>
@@ -131,7 +131,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           </aside>
         </div>
       </section>
-      <ContactMap locale={l} />
+      <ContactMap locale={l} address={contact.address} />
     </>
   );
 }

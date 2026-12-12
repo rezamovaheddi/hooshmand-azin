@@ -33,8 +33,7 @@ export default async function AdminMessagesPage() {
               </span>
             </div>
             <p className="mt-1.5 text-sm text-[#41504a]" dir="ltr">
-              <a href={`mailto:${m.email}`} className="text-[#143824] underline-offset-2 hover:underline">{m.email}</a>
-              {" · تلفن: "}
+              {m.email && <><a href={`mailto:${m.email}`} className="text-[#143824] underline-offset-2 hover:underline">{m.email}</a>{" · "}</>}تلفن:{" "}
               <span className={m.phone ? "text-[#143824]" : "text-[#8a958d]"}>
                 {m.phone ? (
                   <a href={`tel:${m.phone.replace(/\s/g, "")}`} className="underline-offset-2 hover:underline" dir="ltr">{m.phone}</a>
@@ -47,7 +46,7 @@ export default async function AdminMessagesPage() {
                 {m.address || "ثبت نشده"}
               </p>
             )}
-            <p className="mt-2.5 whitespace-pre-line border-t border-[#eef1ee] pt-2.5 text-sm leading-6 text-[#1d2420]">{m.message}</p>
+            {m.message && <p className="mt-2.5 whitespace-pre-line border-t border-[#eef1ee] pt-2.5 text-sm leading-6 text-[#1d2420]">{m.message}</p>}
           </li>
         ))}
         {messages.length === 0 && (

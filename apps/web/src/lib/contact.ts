@@ -9,15 +9,12 @@ export const contactSchema = z.object({
 
   name: z.string().trim().min(2).max(120),
   lastName: z.string().trim().max(120).optional().or(z.literal("")),
-  email: z.string().trim().email().max(200),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^\+?[0-9\s\-()]{7,20}$/)
-    .optional()
-    .or(z.literal("")),
+  email: z.string().trim().email().max(200).optional().transform(value => value ?? ""),
+  phone: z.string().trim().max(24)
+    .transform(value => value.replace(/[۰-۹٠-٩]/g, digit => String(digit.charCodeAt(0) & 15)).replace(/ /g, ""))
+    .pipe(z.string().regex(/^\+?\d{7,15}$/)),
   address: z.string().trim().max(500).optional().or(z.literal("")),
-  message: z.string().trim().min(10).max(2000),
+  message: z.string().trim().max(2000).default(""),
   consent: z.literal(true),
   locale: z.enum(["fa", "en", "ru"]),
 });
