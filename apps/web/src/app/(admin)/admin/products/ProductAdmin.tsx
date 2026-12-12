@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { categoryImage } from "@/lib/category-images";
 import { useRouter } from "next/navigation";
 
 // Product rows editor — per-locale name/short intro + publish status.
@@ -42,7 +43,7 @@ function ProductRow({ row }: { row: Row }) {
   const [introEn, setIntroEn] = useState(row.introEn);
   const [introRu, setIntroRu] = useState(row.introRu);
   const [status, setStatus] = useState(row.status);
-  const [price, setPrice] = useState(row.priceToman ? String(row.priceToman) : "");
+  const [price, setPrice] = useState(row.priceToman?.toString() ?? "");
   const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState("");
   const [saving, setSaving] = useState(false);
@@ -55,21 +56,21 @@ function ProductRow({ row }: { row: Row }) {
         : Number.isFinite(Number(price))
           ? Math.max(0, Math.round(Number(price)))
           : null;
-      await fetch("/api/admin/products/", {
+      if (!(await fetch("/api/admin/products/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: row.id, locale: "fa", name: nameFa, shortIntro: introFa, status, priceToman }),
-      });
-      await fetch("/api/admin/products/", {
+      })).ok) throw new Error("Save failed");
+      if (!(await fetch("/api/admin/products/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: row.id, locale: "en", name: nameEn, shortIntro: introEn, status }),
-      });
-      await fetch("/api/admin/products/", {
+      })).ok) throw new Error("Save failed");
+      if (!(await fetch("/api/admin/products/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: row.id, locale: "ru", name: nameRu, shortIntro: introRu, status }),
-      });
+      })).ok) throw new Error("Save failed");
       setMsg("ذخیره شد ✓");
     } catch {
       setMsg("خطا در ذخیره");
@@ -281,7 +282,16 @@ function AddProductForm({
 
   return (
     <div className="mt-4 rounded-2xl border border-[#cdd6cd] bg-[#fbfcfb] p-4">
-      <h2 className="text-sm font-extrabold text-[#143824]">محصول جدید</h2>
+      <h2 className="text-lg font-extrabold text-[#143824]">محصول جدید</h2>
+      <section aria-label="پیش‌نمایش محصول" className="mt-4 flex items-center gap-4 rounded-xl bg-[#143824] p-4 text-white">
+        <img src={categoryImage(categorySlug)} alt="" className="h-20 w-20 shrink-0 rounded-lg object-cover" />
+        <div className="min-w-0">
+          <p className="text-xs text-white/75">پیش‌نمایش · {categories.find(c => c.slug === categorySlug)?.name}</p>
+          <p className="mt-1 break-words font-bold">{nameFa.trim() || "نام محصول"}</p>
+          {shortIntro && <p className="line-clamp-2 break-words text-sm text-white/85">{shortIntro}</p>}
+          <p className="mt-2 text-xs text-[#e3c978]">{hasPrice && priceToman ? Number(priceToman).toLocaleString("fa-IR") + " تومان / تن" : "استعلام قیمت"}</p>
+        </div>
+      </section>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label className={labelCls}>نام فارسی</label>
@@ -327,7 +337,7 @@ function AddProductForm({
         <button
           type="button"
           onClick={submit}
-          disabled={busy || !nameFa.trim() || !categorySlug}
+          disabled={busy || !nameFa.trim() || !categorySlug || (hasPrice && (!priceToman.trim() || Number(priceToman) < 0))}
           className="rounded-xl bg-[#143824] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#1d5236] disabled:opacity-50"
         >
           {busy ? "…" : "ساختن محصول"}

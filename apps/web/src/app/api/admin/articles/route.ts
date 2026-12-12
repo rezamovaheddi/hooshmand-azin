@@ -43,7 +43,7 @@ export async function POST(request: Request) {
   await db.articleTranslation.upsert({
     where: { articleId_locale: { articleId: body.id, locale: body.locale } },
     update: data,
-    create: { articleId: body.id, locale: body.locale, title: data.title ?? "بدون عنوان", status: data.status ?? "Draft" },
+    create: { ...data, articleId: body.id, locale: body.locale, title: data.title ?? "بدون عنوان", status: data.status ?? "Draft" },
   });
 
   await db.auditLog.create({

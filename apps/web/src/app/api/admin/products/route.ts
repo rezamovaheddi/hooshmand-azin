@@ -144,7 +144,7 @@ export async function POST(request: Request) {
   await db.productTranslation.upsert({
     where: { productId_locale: { productId: body.id, locale: body.locale } },
     update: data,
-    create: { productId: body.id, locale: body.locale, name: data.name ?? "بدون نام", status: data.status ?? "Draft" },
+    create: { ...data, productId: body.id, locale: body.locale, name: data.name ?? "بدون نام", status: data.status ?? "Draft" },
   });
 
   if (body.status || priceToman !== undefined) {
