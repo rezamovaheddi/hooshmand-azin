@@ -141,7 +141,7 @@
   --color-badge-text: var(--c-badge-text);
 
   /* radius — soft edges everywhere (owner feedback 2026-11-22) */
-  --radius-sm: 4px;
+  --radius-sm: var(--radius-md);
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
