@@ -20,7 +20,7 @@ export default function CategoryShowcase({ locale, items }: { locale: Locale; it
 
   return (
     <div
-      className="flex h-[380px] overflow-hidden sm:h-[440px] md:h-[460px] max-md:grid max-md:grid-cols-2 max-md:overflow-visible max-md:h-auto"
+      className="flex h-[380px] overflow-hidden sm:h-[440px] md:h-[460px] max-md:grid max-md:grid-cols-2 max-md:gap-2 max-md:overflow-visible max-md:h-auto"
       role="list"
       aria-label={ui.home.categoriesTitle[l]}
     >
@@ -46,7 +46,7 @@ export default function CategoryShowcase({ locale, items }: { locale: Locale; it
                 setActive(null);
               }
             }}
-            className={`group relative block overflow-hidden transition-all duration-500 ease-out max-md:aspect-[4/3] max-md:rounded-2xl grow ${
+            className={`group relative block overflow-hidden transition-all duration-500 ease-out max-md:aspect-square max-md:rounded-2xl grow ${
               isExpanded ? "md:grow-[3]" : shrink ? "md:grow-[0.72]" : ""
             }`}
           >
@@ -67,7 +67,7 @@ export default function CategoryShowcase({ locale, items }: { locale: Locale; it
             />
             <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 p-3 text-center">
               <span
-                className={`font-bold text-white transition-all duration-500 ${isExpanded ? "text-2xl sm:text-3xl" : "text-base sm:text-lg"}`}
+                className={`font-bold leading-tight text-white transition-all duration-500 ${isExpanded ? "text-base sm:text-lg md:text-2xl lg:text-3xl" : "text-sm sm:text-base md:text-lg"}`}
               >
                 {item.name}
               </span>

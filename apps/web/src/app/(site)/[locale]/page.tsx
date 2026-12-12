@@ -140,7 +140,7 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
             {ui.home.categoriesTitle[l]}
           </h2>
         </Reveal>
-        <Reveal className="relative z-10 mt-10">
+        <Reveal className="relative z-10 mt-10 max-md:px-4">
           <CategoryShowcase
             locale={l}
             items={categories.map((c) => ({
