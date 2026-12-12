@@ -27,11 +27,9 @@ export default async function Page({ params }: { params: Promise<{id:string}> })
     if (upload) imagePath = imageUrl;
     if (imagePath && imagePath !== imageUrl && !Object.values(CATEGORY_IMAGES).includes(imagePath)) throw new Error("تصویر نامعتبر است");
     if (priced && (!amount || !Number.isInteger(priceToman) || Number(priceToman)<0 || Number(priceToman)>2147483647 || !["kg","ton"].includes(String(priceBasis)))) throw new Error("مبلغ و واحد قیمت لازم است");
-    await db.$transaction(async tx => {
-      if (upload) await tx.setting.upsert({where:{key}, create:{key,value:upload}, update:{value:upload}});
-      else if (imagePath !== imageUrl) await tx.setting.deleteMany({where:{key}});
-      await tx.product.update({where:{id,deletedAt:null},data:{imagePath,priceToman,priceBasis}});
-    });
+    if (upload) await db.setting.upsert({where:{key}, create:{key,value:upload}, update:{value:upload}});
+    else if (imagePath !== imageUrl) await db.setting.deleteMany({where:{key}});
+    await db.product.update({where:{id,deletedAt:null},data:{imagePath,priceToman,priceBasis}});
     revalidatePath("/[locale]", "layout");
     redirect("/admin/products/");
   }

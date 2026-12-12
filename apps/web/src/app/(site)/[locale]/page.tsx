@@ -42,31 +42,28 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
 
   return (
     <div className="home-continuum relative overflow-hidden">
-      {/* THE ONE CONTINUOUS PHOTO — top slice = hero, tail flows to the footer */}
-      <img
-        src={images.hero}
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover object-top"
-        fetchPriority="high"
-      />
-      <div
-        className="absolute inset-0"
-        style={{ background: "linear-gradient(100deg, var(--c-hero-tint-from) 0%, var(--c-hero-tint-from) 45%, var(--c-hero-tint-to) 100%)" }}
-        aria-hidden="true"
-      />
-      {/* top scrim — overlay header readability */}
-      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" aria-hidden="true" />
-      {/* gentle readability scrim over the content zone — texture stays visible */}
-      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/45 via-black/20 to-transparent" aria-hidden="true" />
 
       {/* FULL-SCREEN HERO — glass over the continuum */}
       <section
-        className="relative flex min-h-svh flex-col border-b border-white/10 bg-white/[0.04]"
+        className="relative flex min-h-svh flex-col overflow-hidden border-b border-white/10 bg-white/[0.04]"
         aria-labelledby="hero-title"
       >
+        <img
+          src={images.hero}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          sizes="100vw"
+          fetchPriority="high"
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(115deg, var(--c-hero-tint-from) 0%, rgba(15,36,24,0.68) 52%, var(--c-hero-tint-to) 100%)" }}
+          aria-hidden="true"
+        />
+        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/50 to-transparent" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 bg-white/[0.06]" aria-hidden="true" />
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-24 text-center">
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pb-8 pt-24 text-center sm:pb-10">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/80">
             {ui.brandPlaceholder[l]}
           </p>
@@ -87,6 +84,39 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
           </div>
         </div>
 
+        <div id="cats" className="relative z-10 mx-auto w-full max-w-[1440px] scroll-mt-20 pb-20">
+          <h2 className="text-center text-xl font-bold text-white sm:text-2xl">
+            {tr(l, "محصولات و غلات", "Products and grains", "Продукты и зерно")}
+          </h2>
+          <div className="mt-5">
+            <ProductSwiper
+              locale={l}
+              items={products.slice(0, 4).map((p) => ({
+                slug: p.slug,
+                categorySlug: p.category?.slug ?? null,
+                name: p.translations[0]?.name ?? p.slug,
+                subtitle: p.translations[0]?.shortIntro ?? null,
+                categoryName: p.category?.translations[0]?.name ?? null,
+                photo: p.imagePath ?? categoryImage(p.category?.slug ?? "other"),
+                alt: p.translations[0]?.name ?? p.slug,
+                registrationNumber: p.registrationNumber,
+              }))}
+            />
+          </div>
+          <div className="mx-auto mt-6 max-w-6xl px-4 sm:px-6 lg:px-8">
+            <CategoryShowcase
+              locale={l}
+              items={categories.map((c) => ({
+                slug: c.slug,
+                name: c.translations[0]?.name ?? c.slug,
+                photo: categoryImage(c.slug),
+                alt: categoryAlt(c.slug, l),
+                count: c.products.length,
+              }))}
+            />
+          </div>
+        </div>
+
         {/* scroll cue */}
         <Link
           href="#cats"
@@ -99,62 +129,6 @@ export default async function LocaleHome({ params }: { params: Promise<{ locale:
         </Link>
       </section>
 
-      {/* PRODUCTS SHOWCASE — Shazam-style horizontal swipe, glass over the continuum */}
-      <section
-        id="products-showcase"
-        className="relative flex min-h-svh scroll-mt-20 flex-col justify-center overflow-hidden border-y border-white/10 bg-white/[0.04] py-16 sm:py-20"
-        aria-labelledby="products-showcase-title"
-      >
-        <div className="pointer-events-none absolute inset-0 bg-white/[0.06]" aria-hidden="true" />
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 md:px-10">
-          <h2 id="products-showcase-title" className="text-center text-2xl font-bold text-white sm:text-3xl">
-            {tr(l, "محصولات", "Products", "Продукция")}
-          </h2>
-        </div>
-        <div className="relative z-10 mt-10 w-full">
-          <ProductSwiper
-            locale={l}
-            items={products.slice(0, 4).map((p) => ({
-              slug: p.slug,
-              categorySlug: p.category?.slug ?? null,
-              name: p.translations[0]?.name ?? p.slug,
-              subtitle: p.translations[0]?.shortIntro ?? null,
-              categoryName: p.category?.translations[0]?.name ?? null,
-              photo: p.imagePath ?? categoryImage(p.category?.slug ?? "other"),
-              alt: p.translations[0]?.name ?? p.slug,
-              registrationNumber: p.registrationNumber,
-            }))}
-          />
-        </div>
-      </section>
-
-      {/* CATEGORIES — glass panel over the continuum */}
-      <section
-        id="cats"
-        className="relative scroll-mt-20 border-y border-white/10 bg-white/[0.04] py-20 sm:py-24"
-        aria-labelledby="cats-title"
-      >
-        <div className="pointer-events-none absolute inset-0 bg-white/[0.06]" aria-hidden="true" />
-        <Reveal className="relative z-10 mx-auto max-w-6xl px-4">
-          <h2 id="cats-title" className="flex items-center justify-center gap-4 text-2xl font-bold text-white sm:text-3xl
-            before:h-px before:w-14 before:bg-gradient-to-r before:from-transparent before:to-[#e3c978] rtl:before:rotate-180
-            after:h-px after:w-14 after:bg-gradient-to-l after:from-transparent after:to-[#e3c978] rtl:after:rotate-180">
-            {ui.home.categoriesTitle[l]}
-          </h2>
-        </Reveal>
-        <Reveal className="relative z-10 mt-7 px-4 sm:mt-10 lg:px-8">
-          <CategoryShowcase
-            locale={l}
-            items={categories.map((c) => ({
-              slug: c.slug,
-              name: c.translations[0]?.name ?? c.slug,
-              photo: categoryImage(c.slug),
-              alt: categoryAlt(c.slug, l),
-              count: c.products.length,
-            }))}
-          />
-        </Reveal>
-      </section>
 
       {/* INTRO — split panel: feed photo on the physical left, who-we-are on the right */}
       <section className="relative scroll-mt-20 border-y border-white/10 bg-white/[0.04] py-16 sm:py-20" aria-labelledby="intro-title">
