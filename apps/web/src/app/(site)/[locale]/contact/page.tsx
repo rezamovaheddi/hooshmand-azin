@@ -61,7 +61,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" aria-hidden="true" />
         <div
           className="absolute inset-x-0 bottom-0 h-36"
-          style={{ background: "linear-gradient(to bottom, transparent, var(--c-page))" }}
+          style={{ background: "linear-gradient(to bottom, transparent, color-mix(in srgb, var(--c-surface) 45%, transparent) 55%, var(--c-surface) 96%)" }}
           aria-hidden="true"
         />
         <div className="relative mx-auto flex min-h-[70svh] w-full max-w-6xl flex-col justify-center px-4 py-24 text-center">
