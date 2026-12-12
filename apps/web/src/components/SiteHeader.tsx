@@ -38,18 +38,22 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
     { href: `/${l}/contact/`, label: ui.nav.contact[l] },
   ];
 
-  const shell = overHero
+  const lightText = overHero || scrolled;
+  const shell = scrolled
+    ? "rounded-2xl border border-white/15 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.22)]"
+    : overHero
     ? "bg-transparent border-b border-transparent"
     : "bg-surface/80 border-b border-line backdrop-blur-md";
-  const logoText = overHero ? "text-white" : "text-heading";
-  const navLink = overHero
+  const logoText = lightText ? "text-white" : "text-heading";
+  const navLink = lightText
     ? "text-white/90 hover:text-white"
     : "text-body hover:text-heading";
-  const underline = overHero ? "bg-white" : "bg-cta";
+  const underline = lightText ? "bg-white" : "bg-cta";
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${shell} ${scrolled ? "shadow-1" : ""}`}
+      className={`fixed z-50 transition-all duration-300 ${shell} ${scrolled ? "inset-x-3 top-3 sm:inset-x-5" : "inset-x-0 top-0"}`}
+      style={scrolled ? { backgroundColor: "color-mix(in srgb, var(--c-footer) 75%, #080808 25%)", opacity: 0.96 } : undefined}
     >
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
         <Link href={`/${l}/`} className="flex items-center gap-2" aria-label={ui.brandPlaceholder[l]}>
@@ -98,7 +102,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
             aria-label={ui.search.title[l]}
             title={ui.search.title[l]}
             className={`flex h-9 w-9 items-center justify-center rounded-full transition ${
-              overHero ? "text-white/85 hover:bg-white/10 hover:text-white" : "text-body hover:bg-page hover:text-heading"
+              lightText ? "text-white/85 hover:bg-white/10 hover:text-white" : "text-body hover:bg-page hover:text-heading"
             }`}
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
@@ -106,9 +110,9 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
               <path d="M16 16l4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
             </svg>
           </Link>
-          <ThemeSwitcher locale={l} onHero={overHero} />
+          <ThemeSwitcher locale={l} onHero={lightText} />
           {/* language switcher — plain FA|EN|RU text, no box */}
-          <div className={`flex items-center gap-1 text-sm font-bold ${overHero ? "text-white" : "text-heading"}`}>
+          <div className={`flex items-center gap-1 text-sm font-bold ${lightText ? "text-white" : "text-heading"}`}>
             <Link
               href="/fa/"
               className={`transition ${l === "fa" ? "" : "opacity-55 hover:opacity-100"}`}
