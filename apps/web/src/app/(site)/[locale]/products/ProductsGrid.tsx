@@ -4,10 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { tr, type Locale } from "@/lib/i18n";
 
-// Product tiles — edge-to-edge, ~1mm gaps; hover/tap raises the soft BLACK HALO
-// with the texts stacked VERTICALLY on it (name → latin → spec list, one per
-// line) — never a bottom bar. Photo stays visible through the halo.
-
 type Item = {
   slug: string;
   name: string;
@@ -23,86 +19,44 @@ export default function ProductsShowcase({ locale, products }: { locale: Locale;
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
 
   return (
-    <div className="flex flex-wrap gap-[4px]">
+    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 py-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {products.map((p) => {
-        const isExpanded = activeSlug === p.slug;
+        const href = `/${l}/products/${p.categorySlug}/${p.slug}/`;
+        const expanded = activeSlug === p.slug;
         return (
-          <Link
-            key={p.slug}
-            href={`/${l}/products/${p.categorySlug}/${p.slug}/`}
-            aria-label={p.name}
-            onClick={(e) => {
-              // first tap (touch) raises the halo + vertical texts; second tap opens the product
-              if (!isExpanded) {
-                e.preventDefault();
-                setActiveSlug(p.slug);
-              } else {
-                setActiveSlug(null);
-              }
-            }}
-            className="group relative block overflow-hidden grow basis-full sm:basis-[calc(50%-2px)] md:basis-[calc(33.333%-2.7px)] lg:basis-[calc(20%-3.2px)] h-[380px] sm:h-[420px]"
-          >
-            <img
-              src={p.photo}
-              alt={p.photoAlt}
-              loading="lazy"
-              className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ${
-                isExpanded ? "scale-110" : "scale-100 group-hover:scale-105"
-              }`}
-            />
-            <span
-              className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/20 to-black/10"
-              aria-hidden="true"
-            />
-
-            {/* soft black halo on hover/tap — photo remains visible through it */}
-            <span
-              className={`absolute inset-0 transition-opacity duration-500 ${
-                isExpanded ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-              }`}
-              style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.4) 55%, transparent 82%)" }}
-              aria-hidden="true"
-            />
-
-            {/* vertical text stack on the halo: name → latin → specs (one per line) */}
-            <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 p-3 text-center">
-              <span
-                className={`font-bold text-white transition-all duration-500 ${
-                  isExpanded ? "text-3xl sm:text-4xl" : "text-lg group-hover:text-2xl"
-                }`}
-              >
-                {p.name}
-              </span>
-              <span
-                className={`text-white/85 transition-all duration-500 ${
-                  isExpanded ? "text-sm" : "text-xs opacity-85 group-hover:opacity-100"
-                }`}
-                dir="ltr"
-              >
-                {p.latinName}
-              </span>
-
-              {/* spec list — vertical column, fades/slides in with motion */}
+          <article key={p.slug} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-page shadow-sm">
+            <div className="relative aspect-square overflow-hidden">
+              <img src={p.photo} alt={p.photoAlt} loading="lazy" className="h-full w-full object-cover" />
+              <Link
+                href={href}
+                aria-label={p.name}
+                onClick={(event) => {
+                  if (!expanded && window.matchMedia("(hover: none)").matches && p.specs.length) {
+                    event.preventDefault();
+                    setActiveSlug(p.slug);
+                  }
+                }}
+                className="absolute inset-0 focus-visible:outline-offset-[-4px]"
+              />
               {p.specs.length > 0 && (
-                <span
-                  className={`flex flex-col items-center gap-0.5 overflow-hidden transition-all duration-500 ease-out ${
-                    isExpanded
-                      ? "mt-3 max-h-52 opacity-100 translate-y-0"
-                      : "max-h-0 opacity-0 translate-y-3 group-hover:mt-3 group-hover:max-h-52 group-hover:opacity-100 group-hover:translate-y-0"
-                  }`}
-                >
-                  <span className="text-[10px] font-bold uppercase tracking-wide text-gold-300">
-                    {tr(l, "مشخصات", "Specifications", "Характеристики")}
-                  </span>
-                  {p.specs.map((s) => (
-                    <span key={s} className="text-[11px] leading-5 text-white/90">
-                      {s}
-                    </span>
-                  ))}
-                </span>
+                <div className={`pointer-events-none absolute inset-0 flex flex-col justify-end gap-1 bg-linear-to-t from-black/90 to-transparent p-5 text-start text-white motion-safe:transition-opacity ${expanded ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"}`}>
+                  <p className="font-bold">{tr(l, "مشخصات", "Specifications", "Характеристики")}</p>
+                  <ul className="text-sm leading-6">
+                    {p.specs.slice(0, 3).map((spec) => <li key={spec}>{spec}</li>)}
+                  </ul>
+                </div>
               )}
-            </span>
-          </Link>
+            </div>
+            <div className="flex flex-1 flex-col items-center px-4 py-5 text-center">
+              <h2 className="text-lg font-bold text-heading">{p.name}</h2>
+              {p.latinName && p.latinName !== p.name && <p dir="ltr" className="mt-1 text-sm text-muted">{p.latinName}</p>}
+              <div className="mt-auto pt-4">
+                <Link href={href} aria-label={`${tr(l, "مشاهده محصول", "View product", "Посмотреть товар")} — ${p.name}`} className="inline-flex min-h-11 items-center rounded-full bg-cta px-6 text-sm font-bold text-white transition-colors hover:bg-cta-hover">
+                  {tr(l, "مشاهده محصول", "View product", "Посмотреть товар")}
+                </Link>
+              </div>
+            </div>
+          </article>
         );
       })}
     </div>
