@@ -53,7 +53,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   return (
     <header
       className={`fixed z-50 transition-all duration-300 ${shell} ${scrolled ? "inset-x-3 top-3 sm:inset-x-5" : "inset-x-0 top-0"}`}
-      style={scrolled ? { backgroundColor: "color-mix(in srgb, var(--c-footer) 75%, #080808 25%)", opacity: 0.96 } : undefined}
+      style={scrolled ? { backgroundColor: "color-mix(in srgb, color-mix(in srgb, var(--c-footer) 75%, #080808 25%) 88%, transparent)" } : undefined}
     >
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
         <Link href={`/${l}/`} className="flex items-center gap-2" aria-label={ui.brandPlaceholder[l]}>
