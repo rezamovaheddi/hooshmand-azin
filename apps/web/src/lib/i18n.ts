@@ -85,7 +85,7 @@ export const ui = {
       en: "A supplier showcase — short introductions, easy choices.",
       ru: "Витрина поставщика — краткие описания, лёгкий выбор.",
     },
-    categoriesTitle: { fa: "محصولات", en: "Products", ru: "Продукция" },
+    categoriesTitle: { fa: "دسته بندی محصولات", en: "Products Category", ru: "Продукция" },
     introTitle: { fa: "ما که هستیم؟", en: "Who we are", ru: "Кто мы" },
     // Owner-provided fact (2026-11-22): a trading company in animal feed
     // ingredients and related products — three lines, no fabricated claims.
