@@ -74,7 +74,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           <div className="mt-8">
             <Link
               href={`tel:${contact.phone.replace(/\s/g, "")}`}
-              className="inline-block bg-accent-solid px-9 py-3.5 font-bold text-heading transition hover:scale-[1.03]"
+              className="inline-block rounded-sm bg-accent-solid px-9 py-3.5 font-bold text-heading transition hover:scale-[1.03]"
             >
               {ui.cta.callUs[l]}
             </Link>
@@ -87,7 +87,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         <Reveal>
           <div className="grid grid-cols-1 gap-[4px] sm:grid-cols-2 lg:grid-cols-4">
             {cards.map((c) => (
-              <div key={c.label} className="flex h-full flex-col items-center justify-center gap-1 bg-page p-6 text-center">
+              <div key={c.label} className="flex h-full flex-col items-center justify-center gap-1 rounded-sm bg-page p-6 text-center">
                 <span className="text-2xl" aria-hidden="true">{c.icon}</span>
                 <span className="text-xs font-bold uppercase tracking-wide text-accent-text">{c.label}</span>
                 {c.href ? (
