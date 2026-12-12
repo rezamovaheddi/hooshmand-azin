@@ -14,10 +14,10 @@
     "db:studio": "prisma studio"
   },
   "dependencies": {
-    "@neshan-maps-platform/mapbox-gl": "1.1.5",
     "@prisma/adapter-libsql": "6.19.3",
     "@prisma/client": "6.19.3",
     "jose": "^6.1.0",
+    "leaflet": "1.9.4",
     "next": "15.5.29",
     "react": "19.1.10",
     "react-dom": "19.1.10",
@@ -26,6 +26,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
+    "@types/leaflet": "1.9.21",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",

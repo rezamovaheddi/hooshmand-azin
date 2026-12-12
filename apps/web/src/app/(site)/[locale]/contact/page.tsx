@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { isLocale, ui, tr, type Locale } from "@/lib/i18n";
 import { getSiteContent, getSiteImages } from "@/lib/content";
 import Reveal from "@/components/Reveal";
-import NeshanMap from "./NeshanMap";
+import ContactMap from "./ContactMap";
 import ContactForm from "./ContactForm";
 
 // Contact page — the most detailed page. Full-bleed photo banner (same design
@@ -131,7 +131,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           </aside>
         </div>
       </section>
-      <NeshanMap locale={l} mapKey={process.env.NESHAN_WEB_MAP_KEY} />
+      <ContactMap locale={l} />
     </>
   );
 }
