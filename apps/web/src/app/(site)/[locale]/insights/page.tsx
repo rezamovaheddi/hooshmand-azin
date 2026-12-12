@@ -6,7 +6,20 @@ import { formatDate, isLocale, ui, tr, type Locale } from "@/lib/i18n";
 import Reveal from "@/components/Reveal";
 import CtaBand from "@/components/CtaBand";
 
-// Insights listing (showcase D-016): minimal article cards.
+const covers: Record<string, string> = {
+  "storing-grains-and-meals": "/images/cat-corn-byproducts.webp",
+  "reading-a-certificate-of-analysis": "/images/cat-cereals.webp",
+  "choosing-the-right-protein-source": "/images/cat-meals.webp",
+};
+
+function articlePreview(excerpt: string | null, body: string | null) {
+  const summary = excerpt?.trim() ?? "";
+  const opening = body?.trim().replace(/\s+/g, " ") ?? "";
+  if (!summary || opening.startsWith(summary)) return opening;
+  if (!opening || summary.length >= 140 || summary.includes(opening)) return summary;
+  return [summary, opening].join(" ");
+}
+
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -43,7 +56,7 @@ export default async function InsightsPage({ params }: { params: Promise<{ local
 
   return (
     <>
-      <div className="mx-auto max-w-6xl px-4 pt-28">
+      <div className="px-4 pt-28 sm:px-8 lg:px-[5vw]">
         <nav aria-label="breadcrumb" className="mb-3 text-sm text-muted">
           <Link href={`/${l}/`} className="transition hover:text-cta">{tr(l, "خانه", "Home", "Главная")}</Link>
           <span className="mx-2">/</span>
@@ -55,32 +68,46 @@ export default async function InsightsPage({ params }: { params: Promise<{ local
         </Reveal>
       </div>
 
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <section className="px-4 py-9 sm:px-8 lg:px-[5vw]">
+        <div className="flex flex-wrap gap-6">
           {articles.map((a, i) => {
-            const t = a.translations.find((x) => x.locale === l);
-            if (!t) return null;
+            const t = a.translations[0];
+            const preview = articlePreview(t.excerpt, t.body);
             return (
-              <Reveal key={a.id} delay={i * 80}>
-                <Link
-                  href={`/${l}/insights/${a.slug}/`}
-                  className="group flex h-full flex-col rounded-sm border border-line bg-surface p-6 transition hover:-translate-y-1 hover:border-cta"
-                >
-                  <span className="text-xs font-bold uppercase tracking-wide text-accent-text">
-                    {a.articleType === "guide"
-                      ? tr(l, "راهنما", "Guide", "Руководство")
-                      : a.articleType === "market-analysis"
-                        ? tr(l, "تحلیل بازار", "Market analysis", "Анализ рынка")
-                        : tr(l, "خبر", "News", "Новость")}
-                  </span>
-                  <span className="mt-2 text-lg font-bold text-heading transition group-hover:text-cta">{t.title}</span>
-                  {t.excerpt && <span className="mt-2 line-clamp-2 text-sm leading-7 text-body">{t.excerpt}</span>}
-                  {a.publishedAt && (
-                    <span className="mt-auto pt-5 text-xs text-muted">
-                      {ui.insights.published[l]}: {formatDate(a.publishedAt, l)}
-                    </span>
-                  )}
-                </Link>
+              <Reveal
+                key={a.id}
+                delay={(i % 3) * 60}
+                className="min-w-0 grow basis-full sm:basis-[calc(50%-0.75rem)] md:basis-[calc(33.333%-1rem)]"
+              >
+                <article className="h-full">
+                  <Link
+                    href={`/${l}/insights/${a.slug}/`}
+                    className="group flex h-full flex-col overflow-hidden rounded-sm border border-line bg-surface transition-colors hover:border-accent-solid"
+                  >
+                    <div className="h-[clamp(12rem,17vw,21rem)] overflow-hidden">
+                      <img
+                        src={covers[a.slug] ?? "/images/wheat-dusk-hd.webp"}
+                        alt=""
+                        loading={i < 3 ? "eager" : "lazy"}
+                        className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-5 lg:p-7">
+                      <h2 className="text-xl font-bold leading-8 text-heading group-hover:text-cta">{t.title}</h2>
+                      {preview && <p className="mt-3 line-clamp-4 max-w-[52ch] leading-8 text-body">{preview}</p>}
+                      <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+                        {a.publishedAt && (
+                          <time dateTime={a.publishedAt.toISOString()} className="text-sm text-muted">
+                            {formatDate(a.publishedAt, l)}
+                          </time>
+                        )}
+                        <span className="ms-auto text-sm font-bold text-link group-hover:underline">
+                          {tr(l, "ادامه مطلب", "Read more", "Читать далее")}
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </article>
               </Reveal>
             );
           })}
